@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chapter 28 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Construction.">
+    <link rel="canonical" href="https://jehlp.net/notes/rh/28/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="jehlp.net">
+    <meta property="og:title" content="The Poincaré Map · Riemann Hypothesis">
+    <meta property="og:description" content="Chapter 28 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Construction.">
+    <meta property="og:url" content="https://jehlp.net/notes/rh/28/">
+    <meta property="og:image" content="https://jehlp.net/site-theme/v2/cards/notes.png">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="The Notes symbol">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>The Poincaré Map · Riemann Hypothesis · jehlp.net</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
+    <link rel="stylesheet" href="../styles.css?v=mxfu5z0r">
+    <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
+  </head>
+  <body data-site-tone="blue">
+    <a class="skip-link" href="#notes">Skip to the notes</a>
+    <header class="site-header site-header--identity">
+      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="../">Riemann Hypothesis</a></h1></div>
+      <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
+    </header>
+    <div class="rh-shell">
+      <nav class="rh-toc" aria-label="Contents">
+        <details open>
+          <summary>Contents</summary>
+          <ol>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../">The Question</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../"><span class="rh-toc-number">1</span><span>The Riemann Hypothesis</span></a></li>
+          <li class="rh-toc-note"><a href="../2/"><span class="rh-toc-number">2</span><span>Zeroes as Waves</span></a></li>
+          <li class="rh-toc-note"><a href="../3/"><span class="rh-toc-number">3</span><span>Characters and GRH</span></a></li>
+          <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>From Zeroes to an Inequality</span></a></li>
+          <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>One Side Is Enough</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../6/">The Strategy</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>Chebyshev's Principle</span></a></li>
+          <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>Integers in a Wider World</span></a></li>
+          <li class="rh-toc-note"><a href="../8/"><span class="rh-toc-number">8</span><span>The Lemniscate Sine</span></a></li>
+          <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The Sum over Inert Primes</span></a></li>
+          <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>Twisted Zeroes</span></a></li>
+          <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>The Blueprint</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../12/">The Tools</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>The Gram Determinant</span></a></li>
+          <li class="rh-toc-note"><a href="../13/"><span class="rh-toc-number">13</span><span>The Field E</span></a></li>
+          <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>Frobenius</span></a></li>
+          <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Why Inert Primes Divide</span></a></li>
+          <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>Theta Functions</span></a></li>
+          <li class="rh-toc-note"><a href="../17/"><span class="rh-toc-number">17</span><span>Thetas in Many Variables</span></a></li>
+          <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Jets and Ramps</span></a></li>
+          <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Size and the Period</span></a></li>
+          <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>The Lemniscate on the Scales</span></a></li>
+          <li class="rh-toc-note"><a href="../21/"><span class="rh-toc-number">21</span><span>The Accounting</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../22/">The Vectors</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>Hermitian Spaces</span></a></li>
+          <li class="rh-toc-note"><a href="../23/"><span class="rh-toc-number">23</span><span>A Lift You Already Know</span></a></li>
+          <li class="rh-toc-note"><a href="../24/"><span class="rh-toc-number">24</span><span>Lifts</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../25/">The Construction</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Two Routes</span></a></li>
+          <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>Source Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Target Forms</span></a></li>
+          <li class="rh-toc-note is-current"><a href="../28/" aria-current="page"><span class="rh-toc-number">28</span><span>The Poincaré Map</span></a>
+            <ul class="rh-toc-sections">
+              <li><a href="#what-the-map-has-to-do">What the Map Has to Do</a></li>
+              <li><a href="#the-classical-model">The Classical Model</a></li>
+              <li><a href="#the-ladder">The Ladder</a></li>
+              <li><a href="#the-generic-wave">The Generic Wave</a></li>
+              <li><a href="#the-poincare-map">The Poincaré Map</a></li>
+              <li><a href="#filling-the-target-space">Filling the Target Space</a></li>
+            </ul></li>
+          <li class="rh-toc-note"><a href="../29/"><span class="rh-toc-number">29</span><span>Closing the Loop</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../30/">Inside the Lifts</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Translations That Do Not Commute</span></a></li>
+          <li class="rh-toc-note"><a href="../31/"><span class="rh-toc-number">31</span><span>The Weil Representation</span></a></li>
+          <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>The Kernel and the Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../33/"><span class="rh-toc-number">33</span><span>Definite and Indefinite Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>Steering the Weights</span></a></li>
+          <li class="rh-toc-note"><a href="../35/"><span class="rh-toc-number">35</span><span>Twisted Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>The Prime N</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../37/">The Seesaw</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../37/"><span class="rh-toc-number">37</span><span>The Hinge</span></a></li>
+          <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">38</span><span>One Step Up</span></a></li>
+          <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">39</span><span>Two Steps Make a Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">40</span><span>No New Denominators</span></a></li>
+          <li class="rh-toc-note"><a href="../41/"><span class="rh-toc-number">41</span><span>Back on the Top Road</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../42/">Looking Back</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../42/"><span class="rh-toc-number">42</span><span>What Is Proved and What Is Owed</span></a></li>
+          <li class="rh-toc-note"><a href="../43/"><span class="rh-toc-number">43</span><span>Words and Letters</span></a></li>
+          </ol>
+        </li>
+          </ol>
+        </details>
+        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+      </nav>
+      <main id="notes" class="prose rh-notes" tabindex="-1">
+<h2 class="rh-title"><span class="rh-title-number">28</span> The Poincaré Map</h2>
+<section class="rh-section rh-lead">
+<p>One arrow on the map is still unexplained: the one that goes down, from the source forms on <math><msub><mi>X</mi><mn>0</mn></msub></math> to the target forms on <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>0</mn></msub></math>.</span> It is an idea more than a century old, the Poincaré series, in new clothes. This note tells the old story first, all of it, with the modular forms of <a href="../23/">A Lift You Already Know</a>. Then it upgrades the parts one at a time, using the toy chain of <a href="../25/">Two Routes</a> for pictures.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="what-the-map-has-to-do">
+<h3 id="what-the-map-has-to-do">What the Map Has to Do</h3>
+<p>The source forms live on a small group, <span class="rh-nobreak"><math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> and the target forms on a much larger one, <span class="rh-nobreak"><math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> which contains it. We need a linear map from the first kind to the second. And it cannot be just any map, because at the end the two routes must agree, so we will have to compute what the lifts do to the image. We need a map with a handle on it.</p>
+<div class="rh-box rh-box--idea" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Idea</span></p>
+<p>The trick, in the classical setting and here, is to define the map backwards: not by saying what it produces, but by saying how its output pairs with everything else.</p>
+</div>
+</section>
+
+<section class="rh-section" aria-labelledby="the-classical-model">
+<h3 id="the-classical-model">The Classical Model</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../23/">A Lift You Already Know</a>: a modular form of weight <math><mn>12</mn></math> is a function <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> on the upper half plane with <math><mrow><mi>f</mi><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mfrac><mrow><mi>a</mi><mi>τ</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi><mi>τ</mi><mo>+</mo><mi>d</mi></mrow></mfrac><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mi>c</mi><mi>τ</mi><mo>+</mo><mi>d</mi><msup><mo form="postfix" stretchy="false">)</mo><mn>12</mn></msup><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>τ</mi><mo form="postfix" stretchy="false">)</mo></mrow></math> for whole numbers with <span class="rh-nobreak"><math><mrow><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> The point <math><mi>τ</mi></math> stands for the lattice spanned by <math><mn>1</mn></math> and <span class="rh-nobreak"><math><mi>τ</mi></math>,</span> so <math><mi>f</mi></math> is a function of lattices.</p></aside>
+<p>In this section <math><mi>τ</mi></math> is a point of the upper half plane, not a label, and <math><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi></mrow></math> are the four whole numbers of a move, not the orders of <a href="../18/">Jets and Ramps</a>. The story has four parts.</p>
+<p><strong>A coefficient is an integral over one period.</strong> The move <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> says <span class="rh-nobreak"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> So, like any function that repeats, <math><mi>f</mi></math> is a sum of pure waves, <span class="rh-nobreak"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∑</mo><mi>n</mi></msub><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mi>τ</mi></mrow></msup></mrow></math>.</span> Write <span class="rh-nobreak"><math><mrow><mi>τ</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi></mrow></math>.</span> To pull out one coefficient, integrate across one period against the opposite wave. Every other wave turns a whole number of times and integrates to <span class="rh-nobreak"><math><mn>0</mn></math>:</span></p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msubsup><mo movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mi>x</mi></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>y</mi></mrow></msup></mrow></math></div>
+<p>The forms with <span class="rh-nobreak"><math><mrow><msub><mi>a</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>,</span> which die away at the top of the half plane, are called cusp forms.</p>
+<p><strong>A coefficient is a pairing.</strong> The cusp forms of weight <math><mn>12</mn></math> form a finite-dimensional space with an inner product (an integral of <math><mi>f</mi></math> times the conjugate of <math><mi>g</mi></math> over one tile, a region that the moves of <math><mi>τ</mi></math> copy until it covers the half plane). Taking the <span class="rh-nobreak"><math><mi>n</mi></math>th</span> coefficient is a linear function on that space. In a finite-dimensional space with an inner product, every linear function is “take the inner product with some fixed vector”. So there is a unique form <span class="rh-nobreak"><math><msub><mi>P</mi><mi>n</mi></msub></math>,</span> the <strong>Poincaré series</strong>, with <math><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>f</mi><mo separator="true">,</mo><msub><mi>P</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow></math> proportional to <math><mrow><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for every <span class="rh-nobreak"><math><mi>f</mi></math>.</span> <math><msub><mi>P</mi><mi>n</mi></msub></math> is defined by what it detects.</p>
+<p><strong><math><msub><mi>P</mi><mi>n</mi></msub></math> is a seed summed over cosets.</strong> That definition says what <math><msub><mi>P</mi><mi>n</mi></msub></math> does, not what it is. Here is what it is. Start from the seed <span class="rh-nobreak"><math><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mi>τ</mi></mrow></msup></math>.</span> It is a little symmetric: unchanged by the shifts <span class="rh-nobreak"><math><mrow><mi>τ</mi><mo>↦</mo><mi>τ</mi><mo>+</mo><mn>1</mn></mrow></math>.</span> It is not unchanged by the other moves. So add up its moved copies:</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>P</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>γ</mi></munder></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mi>τ</mi><mo>+</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>12</mn></mrow></msup><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mspace width="0.1667em"></mspace><mi>γ</mi><mi>τ</mi></mrow></msup></mrow></math></div>
+<aside class="rh-note rh-note--term"><p><strong>Coset.</strong> For a subgroup <math><mi>H</mi></math> of a group, the coset of an element <math><mi>γ</mi></math> is <span class="rh-nobreak"><math><mrow><mi>H</mi><mi>γ</mi></mrow></math>,</span> all the <math><mrow><mi>h</mi><mi>γ</mi></mrow></math> with <math><mi>h</mi></math> in <span class="rh-nobreak"><math><mi>H</mi></math>.</span> The cosets cut the group into disjoint pieces.</p></aside>
+<p>Here <math><mrow><mi>γ</mi><mi>τ</mi></mrow></math> is <math><mi>τ</mi></math> moved by <span class="rh-nobreak"><math><mrow><mi>γ</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> and the factor <math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mi>τ</mi><mo>+</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>12</mn></mrow></msup></math> makes each term obey the rule of weight <span class="rh-nobreak"><math><mn>12</mn></math>.</span> Two moves that differ by a shift give the same term, since the seed does not notice shifts. So the sum takes one move from each coset of the shifts (counting <math><mi>γ</mi></math> and <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mi>γ</mi></mrow></math>,</span> which give the same term, once), and not every move infinitely often.</p>
+<div class="rh-box rh-box--idea" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Idea</span></p>
+<p>It is the cheapest way there is to make something symmetric: take something that is a little symmetric, and average it over the symmetries it lacks.</p>
+</div>
+<p><strong>Unfolding joins the two descriptions.</strong> The simplest case first. For a function <math><mi>g</mi></math> on the line,</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>∈</mo><mi>ℤ</mi></mrow></munder></mrow><msubsup><mo movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mo movablelimits="false">∫</mo><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow></math></div>
+<p>The copies of <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math> moved by the whole numbers cover the line once, so a sum over moves of an integral over one piece is one integral over everything.</p>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Unfolding</span></p>
+<p>An integral over one tile of a sum over cosets can be rewritten as one integral over a bigger region, with the sum gone. The sum and the integral swallow each other.</p>
+</div>
+<p>Now pair a cusp form <math><mi>f</mi></math> with <span class="rh-nobreak"><math><msub><mi>P</mi><mi>n</mi></msub></math>.</span> The pairing is an integral over one tile, and <math><msub><mi>P</mi><mi>n</mi></msub></math> is a sum over cosets of the shifts. The tile moved by one move from each coset covers the strip <span class="rh-nobreak"><math><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></mrow></math>,</span> <span class="rh-nobreak"><math><mrow><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow></math>,</span> exactly once, up to its edges. So the pairing unfolds into one integral over the strip of <math><mi>f</mi></math> against the seed. Across the strip, the integral over <math><mi>x</mi></math> is the coefficient integral above: it gives <span class="rh-nobreak"><math><mrow><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>y</mi></mrow></msup></mrow></math>.</span> Up the strip, the integral over <math><mi>y</mi></math> only produces a constant:</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>f</mi><mo separator="true">,</mo><msub><mi>P</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><mfrac><mrow><mn>10</mn><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">!</mo></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mi>π</mi><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>11</mn></msup></mfrac></mrow></math></div>
+<p>(The <math><mn>10</mn></math> and the <math><mn>11</mn></math> come from the weight; we skip that bookkeeping.) So pairing with <math><msub><mi>P</mi><mi>n</mi></msub></math> reads off the <span class="rh-nobreak"><math><mi>n</mi></math>th</span> coefficient. The sum built <span class="rh-nobreak"><math><msub><mi>P</mi><mi>n</mi></msub></math>,</span> and unfolding shows that it is the <math><msub><mi>P</mi><mi>n</mi></msub></math> defined by pairing.</p>
+<p>Keep this argument in mind: <a href="../38/">One Step Up</a> to <a href="../40/">No New Denominators</a> are this argument stretched. Our map will be the same thing with every part upgraded:</p>
+<ul class="rh-list">
+  <li>the translations <math><mrow><mi>τ</mi><mo>↦</mo><mi>τ</mi><mo>+</mo><mn>1</mn></mrow></math> become a group of pushes, <span class="rh-nobreak"><math><mrow><mi>Up</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math>,</span> inside <span class="rh-nobreak"><math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>;</span></li>
+  <li>the wave <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mi>τ</mi></mrow></msup></math> becomes a wave on <span class="rh-nobreak"><math><mrow><mi>Up</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math>;</span></li>
+  <li>the index <math><mi>n</mi></math> becomes a source form <span class="rh-nobreak"><math><mi>φ</mi></math>.</span></li>
+</ul>
+</section>
+
+<section class="rh-section" aria-labelledby="the-ladder">
+<h3 id="the-ladder">The Ladder</h3>
+<p>The translations of the half plane slide along one direction. To find their analogue in <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> we need a sense of direction, and the string of <math><msub><mi>Y</mi><mn>0</mn></msub></math> gives one.</p>
+<aside class="rh-note rh-note--recall"><p>From <a href="../25/">Two Routes</a>: <math><msub><mi>Y</mi><mn>0</mn></msub></math> is <math><msub><mi>X</mi><mn>0</mn></msub></math> plus a string of <math><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></math> vectors: <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>m</mi><mo>−</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></math> hyperbolic pairs and one vector <math><mi>z</mi></math> of length <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mi>N</mi></mrow></math>.</span> Here <math><mi>z</mi></math> is a vector, not a complex variable.</p></aside>
+<p>Take the toy chain, <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>=</mo><mn>4</mn></mrow></math>.</span> Its string is three vectors, <span class="rh-nobreak"><math><msub><mi>e</mi><mn>1</mn></msub></math>,</span> <span class="rh-nobreak"><math><mi>z</mi></math>,</span> <span class="rh-nobreak"><math><msubsup><mi>e</mi><mn>1</mn><mo form="prefix" stretchy="false" class="tml-sml-pad">∗</mo></msubsup></math>.</span> The pair <math><mrow><msub><mi>e</mi><mn>1</mn></msub><mo separator="true">,</mo><msubsup><mi>e</mi><mn>1</mn><mo form="prefix" stretchy="false" class="tml-sml-pad">∗</mo></msubsup></mrow></math> is hyperbolic: each has length <span class="rh-nobreak"><math><mn>0</mn></math>,</span> and their inner product is <span class="rh-nobreak"><math><mn>1</mn></math>.</span> Give every vector a grade:</p>
+<ul class="rh-list">
+  <li>the vectors of <math><msub><mi>X</mi><mn>0</mn></msub></math> and the middle vector <math><mi>z</mi></math> have grade <span class="rh-nobreak"><math><mn>0</mn></math>;</span></li>
+  <li><math><msub><mi>e</mi><mn>1</mn></msub></math> has grade <math><mn>2</mn></math> and its twin <math><msubsup><mi>e</mi><mn>1</mn><mo form="prefix" stretchy="false" class="tml-sml-pad">∗</mo></msubsup></math> has grade <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>2</mn></mrow></math>.</span></li>
+</ul>
+<p>In general the <math><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></math> string vectors, in order, get the grades <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>−</mo><mn>2</mn><mo separator="true">,</mo><mi>m</mi><mo>−</mo><mn>4</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>m</mi><mo>−</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> going down in steps of <span class="rh-nobreak"><math><mn>2</mn></math>,</span> with <math><mi>z</mi></math> in the middle at grade <span class="rh-nobreak"><math><mn>0</mn></math>.</span> For <math><mrow><mi>m</mi><mo>=</mo><mn>8</mn></mrow></math> that is <span class="rh-nobreak"><math><mrow><mn>6</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>4</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>6</mn></mrow></math>.</span></p>
+<div class="rh-box rh-box--analogy" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Analogy</span></p>
+<p>Picture the string as a ladder, with <math><msub><mi>e</mi><mn>1</mn></msub></math> on the top rung and <math><msubsup><mi>e</mi><mn>1</mn><mo form="prefix" stretchy="false" class="tml-sml-pad">∗</mo></msubsup></math> on the bottom.</p>
+</div>
+<figure class="rh-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="The string of the toy case as a ladder with three rungs: e 1 at grade 2, z at grade 0 next to the box X 0, and e 1 star at grade minus 2. On the left, arrows of the shift go one rung down each, from e 1 to z, from z to e 1 star, and from e 1 star to zero. On the right, arrows of a push go up only: from z and from X 0 to e 1, and from e 1 star to z and to e 1.">
+  <defs>
+    <marker id="ladder4-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="fig-fill-ink" d="M0 1 L9 5 L0 9 Z"/>
+    </marker>
+    <marker id="ladder4-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="fig-fill-accent" d="M0 1 L9 5 L0 9 Z"/>
+    </marker>
+  </defs>
+  <g class="fig-faint" stroke-width="1" fill="none">
+    <line x1="150" y1="50" x2="150" y2="250"/>
+    <line x1="370" y1="50" x2="370" y2="250"/>
+  </g>
+  <g class="fig-ink" stroke-width="1.6" fill="none">
+    <line x1="150" y1="60" x2="370" y2="60"/>
+    <line x1="150" y1="150" x2="370" y2="150"/>
+    <line x1="150" y1="240" x2="370" y2="240"/>
+  </g>
+  <rect class="fig-fill-soft" x="430" y="128" width="100" height="44"/>
+  <rect class="fig-line" x="430" y="128" width="100" height="44" fill="none" stroke-width="1"/>
+  <g font-size="17" class="fig-muted" text-anchor="end">
+    <text x="128" y="66">grade 2</text>
+    <text x="128" y="156">grade 0</text>
+    <text x="128" y="246">grade −2</text>
+  </g>
+  <g font-size="19" class="fig-math" text-anchor="middle">
+    <text x="260" y="50">e<tspan font-size="13" dy="5" font-style="normal">1</tspan></text>
+    <text x="260" y="140">z</text>
+    <text x="260" y="230">e<tspan font-size="13" dy="5" font-style="normal">1</tspan><tspan font-size="13" dy="-12" font-style="normal">*</tspan></text>
+    <text x="480" y="157">X<tspan font-size="13" dy="5" font-style="normal">0</tspan></text>
+  </g>
+  <g class="fig-ink" stroke-width="1.3" fill="none" marker-end="url(#ladder4-arrow)">
+    <line x1="185" y1="66" x2="185" y2="142"/>
+    <line x1="185" y1="156" x2="185" y2="232"/>
+    <line x1="185" y1="246" x2="185" y2="280"/>
+  </g>
+  <text x="200" y="290" font-size="17" class="fig-muted">0</text>
+  <text x="200" y="110" font-size="17" class="fig-muted">shift</text>
+  <g class="fig-accent" stroke-width="1.3" fill="none" marker-end="url(#ladder4-arrow-accent)">
+    <line x1="335" y1="144" x2="335" y2="68"/>
+    <line x1="315" y1="234" x2="315" y2="158"/>
+    <path d="M355 234 Q 395 150 355 68"/>
+    <path d="M440 126 Q 420 80 378 62"/>
+  </g>
+  <text x="560" y="96" font-size="17" class="fig-accent-text" text-anchor="middle">push</text>
+</svg>
+<figcaption>The toy string as a ladder. The shift (left) moves each vector one rung down. A push (right) only ever moves vectors up.</figcaption>
+</figure>
+<p>Now the analogue of the translations. In the classical case, write the move <math><mrow><mi>τ</mi><mo>↦</mo><mi>τ</mi><mo>+</mo><mi>β</mi></mrow></math> as the matrix with rows <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>β</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>,</span> acting on two basis vectors, the first of grade <math><mn>1</mn></math> and the second of grade <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>.</span> Subtract the identity matrix. What is left sends the second vector to <math><mi>β</mi></math> times the first, and the first to <span class="rh-nobreak"><math><mn>0</mn></math>.</span> It moves things up, and only up.</p>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Pushes</span></p>
+<p>A <strong>push</strong> is a symmetry <math><mi>u</mi></math> of <math><msub><mi>Y</mi><mn>0</mn></msub></math> such that <math><mrow><mi>u</mi><mo>−</mo><mn>1</mn></mrow></math> (<math><mi>u</mi></math> minus the identity) sends every vector to a combination of vectors of strictly higher grade. The pushes form a group, <span class="rh-nobreak"><math><mrow><mi>Up</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math>.</span></p>
+</div>
+<p>For the toy string, with the columns saying where <span class="rh-nobreak"><math><msub><mi>e</mi><mn>1</mn></msub></math>,</span> <math><mi>z</mi></math> and <math><msubsup><mi>e</mi><mn>1</mn><mo form="prefix" stretchy="false" class="tml-sml-pad">∗</mo></msubsup></math> go, a push looks like this:</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>u</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mi>α</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mi>β</mi></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mrow><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>/</mi><mi>N</mi></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>1</mn></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<p>It sends <math><mi>z</mi></math> to <span class="rh-nobreak"><math><mrow><mi>z</mi><mo>+</mo><mi>α</mi><msub><mi>e</mi><mn>1</mn></msub></mrow></math>,</span> one rung up, and <math><msubsup><mi>e</mi><mn>1</mn><mo form="prefix" stretchy="false" class="tml-sml-pad">∗</mo></msubsup></math> to <span class="rh-nobreak"><math><mrow><msubsup><mi>e</mi><mn>1</mn><mo form="prefix" stretchy="false" class="tml-sml-pad">∗</mo></msubsup><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>/</mi><mi>N</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>z</mi><mo>+</mo><mi>β</mi><msub><mi>e</mi><mn>1</mn></msub></mrow></math>.</span> A push may also tip the vectors of <math><msub><mi>X</mi><mn>0</mn></msub></math> towards <span class="rh-nobreak"><math><msub><mi>e</mi><mn>1</mn></msub></math>,</span> as it tips <span class="rh-nobreak"><math><mi>z</mi></math>;</span> the matrix leaves that out. The entries are not free. Keeping every length forces the entry <span class="rh-nobreak"><math><mrow><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>/</mi><mi>N</mi></mrow></math>,</span> and the real part of <math><mi>β</mi></math> must be <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>α</mi><msup><mi>|</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mi>N</mi></mrow></math>.</span> So a push of the string is fixed by <math><mi>α</mi></math> and the imaginary part of <span class="rh-nobreak"><math><mi>β</mi></math>.</span></p>
+<p>This is where the vectors of length <math><mn>0</mn></math> are needed. The push adds <math><mrow><mi>α</mi><msub><mi>e</mi><mn>1</mn></msub></mrow></math> to <span class="rh-nobreak"><math><mi>z</mi></math>,</span> and the length of <math><mrow><mi>z</mi><mo>+</mo><mi>α</mi><msub><mi>e</mi><mn>1</mn></msub></mrow></math> is the length of <math><mi>z</mi></math> only because <math><msub><mi>e</mi><mn>1</mn></msub></math> has length <math><mn>0</mn></math> and is orthogonal to <span class="rh-nobreak"><math><mi>z</mi></math>.</span> On a definite space every nonzero vector has positive length, there is no ladder, and there are no pushes.</p>
+<p>Three groups sit inside <span class="rh-nobreak"><math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>:</span></p>
+<ol class="rh-list">
+  <li><span class="rh-nobreak"><math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> the symmetries of <span class="rh-nobreak"><math><msub><mi>X</mi><mn>0</mn></msub></math>,</span> which leave the whole string alone;</li>
+  <li><span class="rh-nobreak"><math><mrow><mi>Up</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math>,</span> the pushes;</li>
+  <li>the <strong>Bessel subgroup</strong> <span class="rh-nobreak"><math><mrow><mi>B</mi><mo>=</mo><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋉</mo><mi>Up</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math>:</span> every element is a symmetry of <math><msub><mi>X</mi><mn>0</mn></msub></math> together with a push. (The sign <math><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">⋉</mo></math> records that the two halves do not commute. A symmetry of <math><msub><mi>X</mi><mn>0</mn></msub></math> followed by a push is another push followed by the same symmetry of <span class="rh-nobreak"><math><msub><mi>X</mi><mn>0</mn></msub></math>.)</span></li>
+</ol>
+</section>
+
+<section class="rh-section" aria-labelledby="the-generic-wave">
+<h3 id="the-generic-wave">The Generic Wave</h3>
+<p>Next, the analogue of the wave <span class="rh-nobreak"><math><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mi>x</mi></mrow></msup></math>.</span> A wave on a group turns products into products: <span class="rh-nobreak"><math><mrow><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><msup><mi>x</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mi>x</mi></mrow></msup><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><msup><mi>x</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></mrow></msup></mrow></math>.</span> Books call such a function a character of the group; here we say a wave.</p>
+<aside class="rh-note rh-note--aside"><p><math><mi>ψ</mi></math> is a fixed wave on the numbers themselves, the analogue of <span class="rh-nobreak"><math><mrow><mi>x</mi><mo>↦</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>x</mi></mrow></msup></mrow></math>.</span> It is not the prime count <math><mrow><mi>ψ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> of <a href="../4/">From Zeroes to an Inequality</a>.</p></aside>
+<p>The <strong>shift</strong> is a fixed matrix that kills <math><msub><mi>X</mi><mn>0</mn></msub></math> and moves each string vector to a multiple of the one a rung below: <math><msub><mi>e</mi><mn>1</mn></msub></math> to <span class="rh-nobreak"><math><mi>z</mi></math>,</span> <math><mi>z</mi></math> to <span class="rh-nobreak"><math><msubsup><mi>e</mi><mn>1</mn><mo form="prefix" stretchy="false" class="tml-sml-pad">∗</mo></msubsup></math>,</span> and <math><msubsup><mi>e</mi><mn>1</mn><mo form="prefix" stretchy="false" class="tml-sml-pad">∗</mo></msubsup></math> to <span class="rh-nobreak"><math><mn>0</mn></math>.</span> The <strong>generic wave</strong> <math><msub><mi>ψ</mi><mrow><mi>Up</mi><mo>⁡</mo></mrow></msub></math> is <math><mi>ψ</mi></math> applied to a fixed multiple of the trace of <math><mrow><mtext>shift</mtext><mo>⋅</mo><mi>u</mi></mrow></math> (the trace of a matrix is the sum of its diagonal entries).</p>
+<p>What does that trace see? The shift goes one rung down and <math><mi>u</mi></math> goes up, so the diagonal of <math><mrow><mtext>shift</mtext><mo>⋅</mo><mi>u</mi></mrow></math> picks out exactly the part of <math><mi>u</mi></math> that climbs a single rung. For the toy push above, the trace is a fixed multiple of <math><mi>α</mi></math> plus a fixed multiple of <span class="rh-nobreak"><math><mrow><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>/</mi><mi>N</mi></mrow></math>.</span> It depends on <math><mi>α</mi></math> alone, and not on <span class="rh-nobreak"><math><mi>β</mi></math>,</span> which climbs two rungs. So the generic wave is a wave in the one entry <span class="rh-nobreak"><math><mi>α</mi></math>.</span> The wave only listens to the single-rung moves.</p>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Bessel period</span></p>
+<p>For a target form <math><mi>F</mi></math> and a source form <span class="rh-nobreak"><math><mi>φ</mi></math>,</span> the <strong>Bessel period</strong> is the integral of <math><mi>F</mi></math> against the seed <math><msub><mi>W</mi><mi>φ</mi></msub></math> over the Bessel subgroup, where</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>W</mi><mi>φ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>ψ</mi><mrow><mi>Up</mi><mo>⁡</mo></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>φ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>for a push <math><mi>u</mi></math> and a symmetry <math><mi>h</mi></math> of <span class="rh-nobreak"><math><msub><mi>X</mi><mn>0</mn></msub></math>.</span> The integral runs over one period: the Bessel subgroup modulo its elements with entries in <span class="rh-nobreak"><math><mi>E</mi></math>,</span> as the coefficient integral ran over <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math> and not the whole line.</p>
+</div>
+<p>This is the coefficient integral again. Across one period, <math><mi>F</mi></math> is integrated against a wave in the push direction and against <math><mi>φ</mi></math> in the <math><msub><mi>X</mi><mn>0</mn></msub></math> direction. So a target form has one “coefficient” for every source form, as a modular form has one for every <span class="rh-nobreak"><math><mi>n</mi></math>.</span> (This “period” is an integral over a period. It is not the period <math><mrow><mi mathvariant="normal">Ω</mi><mspace></mspace></mrow></math> of <a href="../19/">Size and the Period</a>.)</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-poincare-map">
+<h3 id="the-poincare-map">The Poincaré Map</h3>
+<p>Our Poincaré map does what <math><msub><mi>P</mi><mi>n</mi></msub></math> does, with the Bessel period in place of the coefficient. For a source form <span class="rh-nobreak"><math><mi>φ</mi></math>,</span> <math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the unique target form with</p>
+<div class="ui-equation rh-key" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>F</mi><mo separator="true">,</mo><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><mtext>Bessel period of </mtext><mi>F</mi><mtext> against </mtext><mi>φ</mi></mrow></math></div>
+<p>for every target form <span class="rh-nobreak"><math><mi>F</mi></math>.</span></p>
+<div class="rh-box rh-box--idea" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Idea</span></p>
+<p>That is the handle. We may know very little about what <math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> looks like, but we know exactly how it pairs with every other form, and pairings are all a Gram determinant ever asks about.</p>
+</div>
+<p>And, as for <span class="rh-nobreak"><math><msub><mi>P</mi><mi>n</mi></msub></math>,</span> there is a second description: a seed summed over cosets.</p>
+<aside class="rh-note rh-note--recall"><p>From <a href="../22/">Hermitian Spaces</a>: a symmetry with entries in <math><mi>E</mi></math> moves a lattice at every place at once; the whole group also has moves that change a lattice at one place at a time.</p></aside>
+<p><strong>The seed lives on the whole group.</strong> On the Bessel subgroup it is <span class="rh-nobreak"><math><msub><mi>W</mi><mi>φ</mi></msub></math>,</span> times a factor at the infinite places (a Bessel function of the discrete series of <a href="../27/">Target Forms</a>, chosen so that the result has the staircase type; take that factor on trust). The source form <math><mi>φ</mi></math> is a list of values, one for each class of lattices of <span class="rh-nobreak"><math><msub><mi>X</mi><mn>0</mn></msub></math>,</span> and the symmetries of <math><msub><mi>X</mi><mn>0</mn></msub></math> inside <math><mi>B</mi></math> already run over all of those classes. So with no twist the seed is placed on <math><mi>B</mi></math> itself, and is <math><mn>0</mn></math> everywhere else. A twist (<a href="../35/">Twisted Lifts</a>) respects a smaller level at its own primes, and then the seed is read on finitely many moved copies <math><mrow><mi>B</mi><msub><mi>g</mi><mn>0</mn></msub></mrow></math> of the Bessel subgroup. That is why <a href="../38/">One Step Up</a> meets a finite sum over points <span class="rh-nobreak"><math><msub><mi>g</mi><mn>0</mn></msub></math>.</span></p>
+<p><strong>The seed is a little symmetric.</strong> It is unchanged by the elements of <math><mi>B</mi></math> with entries in <span class="rh-nobreak"><math><mi>E</mi></math>:</span> the wave <math><mi>ψ</mi></math> is <math><mn>1</mn></math> at the numbers of <span class="rh-nobreak"><math><mi>E</mi></math>,</span> as <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>x</mi></mrow></msup></math> is <math><mn>1</mn></math> at the whole numbers, and <span class="rh-nobreak"><math><mi>φ</mi></math>,</span> being a form, is unchanged by the symmetries of <math><msub><mi>X</mi><mn>0</mn></msub></math> with entries in <span class="rh-nobreak"><math><mi>E</mi></math>.</span></p>
+<p><strong>Sum it over the symmetries it lacks.</strong> Add up the seed moved by the symmetries of <math><msub><mi>Y</mi><mn>0</mn></msub></math> with entries in <span class="rh-nobreak"><math><mi>E</mi></math>,</span> one from each coset of those that lie in <span class="rh-nobreak"><math><mi>B</mi></math>.</span> Then keep only the target forms, with the filter <math><msub><mi>e</mi><mn>0</mn></msub></math> of <a href="../27/">Target Forms</a>. The result is <span class="rh-nobreak"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Pair it with a target form <math><mi>F</mi></math> and unfold, exactly as for <span class="rh-nobreak"><math><msub><mi>P</mi><mi>n</mi></msub></math>:</span> the sum and the integral swallow each other, and what is left is the Bessel period of <math><mi>F</mi></math> against <span class="rh-nobreak"><math><mi>φ</mi></math>,</span> one term for each copy <span class="rh-nobreak"><math><mrow><mi>B</mi><msub><mi>g</mi><mn>0</mn></msub></mrow></math>.</span></p>
+<p>That is how a definition by summing a seed turns into a statement about pairings, and it is how we will follow <math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> through the lifts. <a href="../33/">Definite and Indefinite Lifts</a> gives the outline, and <a href="../38/">One Step Up</a> takes the steps one at a time.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="filling-the-target-space">
+<h3 id="filling-the-target-space">Filling the Target Space</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../21/">The Accounting</a>: a floor for the volume exists only for a family that nearly fills its space. A few vectors can sit far below the baseline.</p></aside>
+<p>The lower bound needs nearly <math><mi>D</mi></math> independent target forms. One linear map can produce at most <math><mrow><mrow><mi>dim</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>Src</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> independent forms, one for each dimension of the space of source forms, and <math><mrow><mrow><mi>dim</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>Src</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> is far less than <span class="rh-nobreak"><math><mi>D</mi></math>.</span> So we make copies.</p>
+<p>The copies come from the finite group <math><msub><mi>G</mi><mi>M</mi></msub></math> of <a href="../27/">Target Forms</a>: matrices over the finite fields at the chosen primes above <span class="rh-nobreak"><math><mi>M</mi></math>.</span> A target form is allowed to see a little more than the lattice at those primes (that is its level): roughly, a basis of the lattice modulo the prime. A matrix of <math><msub><mi>G</mi><mi>M</mi></msub></math> changes that basis, and the translate <math><mrow><mi>g</mi><mi>F</mi></mrow></math> is the form read after the change.</p>
+<p>Do the copies keep the double life of <a href="../29/">Closing the Loop</a>? They do. The chain of lifts commutes with <span class="rh-nobreak"><math><msub><mi>G</mi><mi>M</mi></msub></math>,</span> and the filter <math><msub><mi>e</mi><mn>0</mn></msub></math> is built from <span class="rh-nobreak"><math><msub><mi>G</mi><mi>M</mi></msub></math>,</span> so the lift of a translate is the translate of the lift. Theorem A’s ceiling on the length of a lift is proved for every translate, at every embedding (<a href="../26/">Source Forms</a>).</p>
+<div class="rh-box rh-box--analogy" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Analogy</span></p>
+<p>Think of the image of the Poincaré map as one small tile, and of the translates as copies of the tile laid at different angles. The question is how many copies it takes to cover the floor.</p>
+</div>
+<p>At the very least <math><mrow><mi>D</mi><mi>/</mi><mrow><mspace width="0.1667em"></mspace><mi>dim</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>Src</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> copies, since each covers at most <math><mrow><mrow><mi>dim</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>Src</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> dimensions. Theorem B says that not many more are needed.</p>
+<div class="rh-box rh-box--theorem" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">Theorem B</span></p>
+<p>At most <math><mrow><mn>5</mn><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>D</mi><mi>/</mi><mrow><mspace width="0.1667em"></mspace><mi>dim</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>Src</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> translates of the image together span all but a fraction <math><mrow><mn>4</mn><mi>/</mi><msup><mi>b</mi><mn>2</mn></msup></mrow></math> of the target space.</p>
+</div>
+<p>Here <math><mi>b</mi></math> is the helper number of <a href="../18/">Jets and Ramps</a>. With numbers: if <math><mi>D</mi></math> were a million, <math><mrow><mrow><mi>dim</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>Src</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> a thousand and <span class="rh-nobreak"><math><mrow><mi>b</mi><mo>=</mo><mn>10</mn></mrow></math>,</span> at most about <math><mrow><mn>26</mn><mspace width="0.1667em"></mspace><mn>500</mn></mrow></math> translates would cover all but <math><mn>4</mn></math> percent, against the bare minimum of <span class="rh-nobreak"><math><mn>1000</mn></math>.</span> In the proof <math><mi>b</mi></math> is enormous, so the part left over is tiny and the extra factor is only a logarithm.</p>
+<p>In terms of tiles: the copies hardly overlap. That is a statement that the translates point in genuinely different directions, and it is proved by computing how much, on average, two of them have in common. That average is again computed by unfolding the Poincaré series.</p>
+</section>
+<aside class="rh-questions" aria-label="Questions and answers">
+<dl>
+<dt>How do you read off the <span class="rh-nobreak"><math><mi>n</mi></math>th</span> coefficient of a modular form with an integral, and with a pairing?</dt>
+<dd>Integrate <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> against <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mi>x</mi></mrow></msup></math> across one period, <math><mi>x</mi></math> from <math><mn>0</mn></math> to <span class="rh-nobreak"><math><mn>1</mn></math>:</span> every other wave integrates to <span class="rh-nobreak"><math><mn>0</mn></math>,</span> and what is left is <span class="rh-nobreak"><math><mrow><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn><mi>π</mi><mi>n</mi><mi>y</mi></mrow></msup></mrow></math>.</span> Or pair <math><mi>f</mi></math> with the Poincaré series <span class="rh-nobreak"><math><msub><mi>P</mi><mi>n</mi></msub></math>:</span> the pairing is <math><mrow><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> times a constant. Unfolding shows that the second is the first, integrated once more up the strip.</dd>
+<dt>Check the simplest unfolding with <span class="rh-nobreak"><math><mrow><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>|</mi><mi>x</mi><mi>|</mi></mrow></msup></mrow></math>.</span> What do both sides give?</dt>
+<dd>The right side is the integral of <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>|</mi><mi>x</mi><mi>|</mi></mrow></msup></math> over the whole line, which is <span class="rh-nobreak"><math><mn>2</mn></math>.</span> On the left, the pieces <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math> for <math><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math> give <math><mn>1</mn></math> in all, and those for <math><mrow><mi>n</mi><mo>&lt;</mo><mn>0</mn></mrow></math> give <math><mn>1</mn></math> more. The copies of <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math> cover the line once, so the sum of the integrals is the one integral.</dd>
+<dt>What is a push, and why does it need vectors of length <span class="rh-nobreak"><math><mn>0</mn></math>?</span></dt>
+<dd>A symmetry <math><mi>u</mi></math> of <math><msub><mi>Y</mi><mn>0</mn></msub></math> such that <math><mrow><mi>u</mi><mo>−</mo><mn>1</mn></mrow></math> moves every vector strictly up the ladder of grades, the analogue of the translation <span class="rh-nobreak"><math><mrow><mi>τ</mi><mo>↦</mo><mi>τ</mi><mo>+</mo><mi>β</mi></mrow></math>.</span> A push adds a multiple of <math><msub><mi>e</mi><mn>1</mn></msub></math> to <span class="rh-nobreak"><math><mi>z</mi></math>,</span> and that keeps the length of <math><mi>z</mi></math> only because <math><msub><mi>e</mi><mn>1</mn></msub></math> has length <math><mn>0</mn></math> and is orthogonal to <span class="rh-nobreak"><math><mi>z</mi></math>.</span> A definite space has no such vectors, so it has no pushes.</dd>
+<dt>Which part of a push does the generic wave listen to?</dt>
+<dd>Only the part that climbs a single rung. The shift moves each string vector one rung down, so the trace of <math><mrow><mtext>shift</mtext><mo>⋅</mo><mi>u</mi></mrow></math> picks out the single-rung entries of <span class="rh-nobreak"><math><mi>u</mi></math>.</span> For the toy push it depends on <math><mi>α</mi></math> alone and ignores <span class="rh-nobreak"><math><mi>β</mi></math>,</span> which climbs two rungs.</dd>
+<dt>How is <math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> built, and why does pairing with it give the Bessel period?</dt>
+<dd>Its seed is <math><mrow><msub><mi>ψ</mi><mrow><mi>Up</mi><mo>⁡</mo></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>φ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> on the Bessel subgroup, times a factor at the infinite places, read on <math><mi>B</mi></math> moved by a point <math><msub><mi>g</mi><mn>0</mn></msub></math> of each class that a twist cuts the level into, with one point and one term when there is no twist. The seed is unchanged by the elements of <math><mi>B</mi></math> with entries in <span class="rh-nobreak"><math><mi>E</mi></math>,</span> so it is summed over the symmetries of <math><msub><mi>Y</mi><mn>0</mn></msub></math> with entries in <span class="rh-nobreak"><math><mi>E</mi></math>,</span> one from each coset, and filtered by <span class="rh-nobreak"><math><msub><mi>e</mi><mn>0</mn></msub></math>.</span> Pairing the sum with <math><mi>F</mi></math> unfolds it, as for <span class="rh-nobreak"><math><msub><mi>P</mi><mi>n</mi></msub></math>,</span> into the Bessel period of <math><mi>F</mi></math> against <span class="rh-nobreak"><math><mi>φ</mi></math>.</span></dd>
+<dt>Why are translates needed, and why do they keep the double life?</dt>
+<dd>One linear map gives at most <math><mrow><mrow><mi>dim</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>Src</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> independent forms, far fewer than the nearly <math><mi>D</mi></math> the lower bound needs, so the image is translated by the finite group <span class="rh-nobreak"><math><msub><mi>G</mi><mi>M</mi></msub></math>.</span> The chain of lifts commutes with <span class="rh-nobreak"><math><msub><mi>G</mi><mi>M</mi></msub></math>,</span> so the lift of a translate is the translate of the lift, and Theorem A’s ceiling holds for every translate. Theorem B says about <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>b</mi></mrow></math> times <math><mrow><mi>D</mi><mi>/</mi><mrow><mspace width="0.1667em"></mspace><mi>dim</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>Src</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> translates cover all but a fraction <math><mrow><mn>4</mn><mi>/</mi><msup><mi>b</mi><mn>2</mn></msup></mrow></math> of the target space.</dd>
+</dl>
+</aside>
+<nav class="rh-pager" aria-label="Notes before and after"><a class="rh-pager-previous" rel="prev" href="../27/"><span aria-hidden="true">←</span> Target Forms</a><a class="rh-pager-next" rel="next" href="../29/">Closing the Loop <span aria-hidden="true">→</span></a></nav>
+      </main>
+    </div>
+  </body>
+</html>

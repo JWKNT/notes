@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" role="img" aria-label="Two pictures of the same slanted grid of points. On the left the points are the zeroes of sigma: they are the lattice points, one of them is the origin, and one tile of the lattice is shaded. On the right the points are the zeroes of theta: the whole grid has moved half a step along its rows, so the origin, marked by a ring, lies midway between two zeroes.">
+  <defs>
+    <marker id="sigma-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="fig-fill-accent" d="M0 1 L9 5 L0 9 Z"/>
+    </marker>
+  </defs>
+  <g class="fig-faint" stroke-width="1" fill="none">
+    <line x1="36" y1="122" x2="304" y2="122"/>
+    <line x1="170" y1="25.9" x2="170" y2="218.1"/>
+    <line x1="336" y1="122" x2="604" y2="122"/>
+    <line x1="470" y1="25.9" x2="470" y2="218.1"/>
+  </g>
+  <path class="fig-fill-soft" stroke="none" d="M170 122 L226 122 L254 47.9 L198 47.9 Z"/>
+  <path class="fig-line" fill="none" stroke-width="1.2" d="M170 122 L226 122 L254 47.9 L198 47.9 Z"/>
+  <g class="fig-fill-ink" stroke="none">
+    <circle cx="86" cy="196.1" r="4.5"/><circle cx="142" cy="196.1" r="4.5"/><circle cx="198" cy="196.1" r="4.5"/><circle cx="254" cy="196.1" r="4.5"/><circle cx="58" cy="122" r="4.5"/><circle cx="114" cy="122" r="4.5"/><circle cx="170" cy="122" r="4.5"/><circle cx="226" cy="122" r="4.5"/><circle cx="282" cy="122" r="4.5"/><circle cx="86" cy="47.9" r="4.5"/><circle cx="142" cy="47.9" r="4.5"/><circle cx="198" cy="47.9" r="4.5"/><circle cx="254" cy="47.9" r="4.5"/>
+    <circle cx="358" cy="196.1" r="4.5"/><circle cx="414" cy="196.1" r="4.5"/><circle cx="470" cy="196.1" r="4.5"/><circle cx="526" cy="196.1" r="4.5"/><circle cx="582" cy="196.1" r="4.5"/><circle cx="386" cy="122" r="4.5"/><circle cx="442" cy="122" r="4.5"/><circle cx="498" cy="122" r="4.5"/><circle cx="554" cy="122" r="4.5"/><circle cx="358" cy="47.9" r="4.5"/><circle cx="414" cy="47.9" r="4.5"/><circle cx="470" cy="47.9" r="4.5"/><circle cx="526" cy="47.9" r="4.5"/><circle cx="582" cy="47.9" r="4.5"/>
+  </g>
+  <circle class="fig-fill-paper" cx="470" cy="122" r="5" stroke="none"/>
+  <circle class="fig-accent" cx="470" cy="122" r="5" fill="none" stroke-width="1.6"/>
+  <line class="fig-accent" x1="477" y1="122" x2="492" y2="122" fill="none" stroke-width="1.6" marker-end="url(#sigma-arrow)"/>
+  <g font-size="17" class="fig-symbol">
+    <text x="162" y="144" text-anchor="end">0</text>
+    <text x="226" y="144" text-anchor="middle">1</text>
+    <text x="462" y="144" text-anchor="end">0</text>
+  </g>
+  <g font-size="18" class="fig-math">
+    <text x="188" y="37.9" text-anchor="end">ω<tspan font-size="13" dy="5" font-style="normal">0</tspan></text>
+    <text class="fig-accent-text" x="484" y="112" text-anchor="middle">t</text>
+  </g>
+  <g font-size="15" text-anchor="middle" class="fig-muted">
+    <text x="170" y="250">the zeroes of σ</text>
+    <text x="470" y="250">the zeroes of θ</text>
+  </g>
+</svg>

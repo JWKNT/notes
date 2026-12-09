@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chapter 40 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Seesaw.">
+    <link rel="canonical" href="https://jehlp.net/notes/rh/40/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="jehlp.net">
+    <meta property="og:title" content="No New Denominators · Riemann Hypothesis">
+    <meta property="og:description" content="Chapter 40 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Seesaw.">
+    <meta property="og:url" content="https://jehlp.net/notes/rh/40/">
+    <meta property="og:image" content="https://jehlp.net/site-theme/v2/cards/notes.png">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="The Notes symbol">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>No New Denominators · Riemann Hypothesis · jehlp.net</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
+    <link rel="stylesheet" href="../styles.css?v=mxfu5z0r">
+    <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
+  </head>
+  <body data-site-tone="blue">
+    <a class="skip-link" href="#notes">Skip to the notes</a>
+    <header class="site-header site-header--identity">
+      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="../">Riemann Hypothesis</a></h1></div>
+      <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
+    </header>
+    <div class="rh-shell">
+      <nav class="rh-toc" aria-label="Contents">
+        <details open>
+          <summary>Contents</summary>
+          <ol>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../">The Question</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../"><span class="rh-toc-number">1</span><span>The Riemann Hypothesis</span></a></li>
+          <li class="rh-toc-note"><a href="../2/"><span class="rh-toc-number">2</span><span>Zeroes as Waves</span></a></li>
+          <li class="rh-toc-note"><a href="../3/"><span class="rh-toc-number">3</span><span>Characters and GRH</span></a></li>
+          <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>From Zeroes to an Inequality</span></a></li>
+          <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>One Side Is Enough</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../6/">The Strategy</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>Chebyshev's Principle</span></a></li>
+          <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>Integers in a Wider World</span></a></li>
+          <li class="rh-toc-note"><a href="../8/"><span class="rh-toc-number">8</span><span>The Lemniscate Sine</span></a></li>
+          <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The Sum over Inert Primes</span></a></li>
+          <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>Twisted Zeroes</span></a></li>
+          <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>The Blueprint</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../12/">The Tools</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>The Gram Determinant</span></a></li>
+          <li class="rh-toc-note"><a href="../13/"><span class="rh-toc-number">13</span><span>The Field E</span></a></li>
+          <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>Frobenius</span></a></li>
+          <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Why Inert Primes Divide</span></a></li>
+          <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>Theta Functions</span></a></li>
+          <li class="rh-toc-note"><a href="../17/"><span class="rh-toc-number">17</span><span>Thetas in Many Variables</span></a></li>
+          <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Jets and Ramps</span></a></li>
+          <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Size and the Period</span></a></li>
+          <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>The Lemniscate on the Scales</span></a></li>
+          <li class="rh-toc-note"><a href="../21/"><span class="rh-toc-number">21</span><span>The Accounting</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../22/">The Vectors</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>Hermitian Spaces</span></a></li>
+          <li class="rh-toc-note"><a href="../23/"><span class="rh-toc-number">23</span><span>A Lift You Already Know</span></a></li>
+          <li class="rh-toc-note"><a href="../24/"><span class="rh-toc-number">24</span><span>Lifts</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../25/">The Construction</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Two Routes</span></a></li>
+          <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>Source Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Target Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../28/"><span class="rh-toc-number">28</span><span>The Poincaré Map</span></a></li>
+          <li class="rh-toc-note"><a href="../29/"><span class="rh-toc-number">29</span><span>Closing the Loop</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../30/">Inside the Lifts</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Translations That Do Not Commute</span></a></li>
+          <li class="rh-toc-note"><a href="../31/"><span class="rh-toc-number">31</span><span>The Weil Representation</span></a></li>
+          <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>The Kernel and the Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../33/"><span class="rh-toc-number">33</span><span>Definite and Indefinite Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>Steering the Weights</span></a></li>
+          <li class="rh-toc-note"><a href="../35/"><span class="rh-toc-number">35</span><span>Twisted Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>The Prime N</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../37/">The Seesaw</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../37/"><span class="rh-toc-number">37</span><span>The Hinge</span></a></li>
+          <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">38</span><span>One Step Up</span></a></li>
+          <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">39</span><span>Two Steps Make a Lift</span></a></li>
+          <li class="rh-toc-note is-current"><a href="../40/" aria-current="page"><span class="rh-toc-number">40</span><span>No New Denominators</span></a>
+            <ul class="rh-toc-sections">
+              <li><a href="#what-is-still-an-integral">What Is Still an Integral</a></li>
+              <li><a href="#from-an-integral-to-a-sum">From an Integral to a Sum</a></li>
+              <li><a href="#why-the-sum-is-finite">Why the Sum Is Finite</a></li>
+              <li><a href="#the-exception">The Exception</a></li>
+              <li><a href="#why-the-weights-are-harmless">Why the Weights Are Harmless</a></li>
+              <li><a href="#the-datum-assembled">The Datum, Assembled</a></li>
+              <li><a href="#where-we-stand">Where We Stand</a></li>
+            </ul></li>
+          <li class="rh-toc-note"><a href="../41/"><span class="rh-toc-number">41</span><span>Back on the Top Road</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../42/">Looking Back</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../42/"><span class="rh-toc-number">42</span><span>What Is Proved and What Is Owed</span></a></li>
+          <li class="rh-toc-note"><a href="../43/"><span class="rh-toc-number">43</span><span>Words and Letters</span></a></li>
+          </ol>
+        </li>
+          </ol>
+        </details>
+        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+      </nav>
+      <main id="notes" class="prose rh-notes" tabindex="-1">
+<h2 class="rh-title"><span class="rh-title-number">40</span> No New Denominators</h2>
+<section class="rh-section rh-lead">
+<p>After <math><mi>m</mi></math> stages of unfolding, the number we wanted is an inner product on <math><msub><mi>Y</mi><mi>m</mi></msub></math> with the top road in it. But the top road in that formula still depends on the outer variables, and they have not been summed or integrated yet. This note deals with them. They turn out to be where the ramified condition does its work.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="what-is-still-an-integral">
+<h3 id="what-is-still-an-integral">What Is Still an Integral</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../38/">One Step Up</a>: at each stage the inner variable runs over the Bessel subgroup, and the outer variable <math><msub><mi>g</mi><mi>j</mi></msub></math> says where the Bessel subgroup has been moved to. At the first stage <math><msub><mi>g</mi><mn>0</mn></msub></math> takes finitely many values. At the later stages <math><msub><mi>g</mi><mi>j</mi></msub></math> is integrated.</p></aside>
+<p>Put the last two notes into one formula. For any form <math><msub><mi>F</mi><mi>m</mi></msub></math> on <span class="rh-nobreak"><math><msub><mi>Y</mi><mi>m</mi></msub></math>,</span></p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">⟨</mo><msub><mi>Bot</mi><mi>ϑ</mi></msub><mo>⁡</mo><mo form="prefix" stretchy="false">(</mo><mi>P</mi><mi>φ</mi><mo form="postfix" stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><msub><mi>F</mi><mi>m</mi></msub><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">⟩</mo></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mspace width="1em"></mspace><mo>=</mo><mi>C</mi><mo movablelimits="false">∫</mo><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">⟨</mo><mspace width="0.1667em"></mspace><mspace width="0.1667em"></mspace><msubsup><mi>Top</mi><mi>ϑ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">(</mo><mi>g</mi><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow></msubsup><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>φ</mi><mspace width="0.1667em"></mspace><msub><mrow><mo fence="false" stretchy="true" symmetric="true" minsize="1.2em" maxsize="1.2em">|</mo><mrow></mrow></mrow><msub><mi>Y</mi><mi>m</mi></msub></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>F</mi><mi>m</mi></msub><mspace width="0.1667em"></mspace><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">⟩</mo><mspace width="0.2778em"></mspace><mi>d</mi><mi>g</mi></mrow></mtd></mtr></mtable></math></div>
+<p>Here <math><mi>C</mi></math> is the constant of <a href="../39/">Two Steps Make a Lift</a>, and <math><mrow><msubsup><mi>Top</mi><mi>ϑ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msubsup><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> is the top road with a datum that depends on the outer variables <span class="rh-nobreak"><math><mrow><msub><mi>g</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>g</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math>.</span> The integral sign stands for all of them: the finite sum over <span class="rh-nobreak"><math><msub><mi>g</mi><mn>0</mn></msub></math>,</span> and an integral over each of the others. Each <math><msub><mi>g</mi><mi>j</mi></msub></math> has a part at the infinite places and a part at the primes, and the two parts behave differently.</p>
+<aside class="rh-note rh-note--aside"><p>Each lift is multiplied by the index of its level: the number of pieces into which the level cuts the group of symmetries of the standard lattice (<a href="../27/">Target Forms</a>: the level is the group of symmetries a form must respect at a prime). These are the whole numbers of <a href="../38/">One Step Up</a>.</p></aside>
+<ul class="rh-list">
+  <li><strong>The part at the infinite places</strong> enters only through a factor that is the same for every source form and every twist. Integrated, it gives a number, and nobody computes that number. It goes into the constant <span class="rh-nobreak"><math><msub><mi>c</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub></math>,</span> together with <span class="rh-nobreak"><math><mi>C</mi></math>.</span> Take this on trust: it is a computation at the infinite places that these notes do not open. The polynomials that choose the jets are not affected, because they sit in the datum, and the datum is combined only at the primes (<a href="../37/">The Hinge</a>).</li>
+  <li><strong>The part at the primes</strong> moves the lattices in the data. It is the part that needs care.</li>
+</ul>
+<p>Why does one constant serve every twist? Because nothing that goes into it knows about the twist. A twist does nothing at the infinite places (<a href="../35/">Twisted Lifts</a>). A few more constants will join <math><msub><mi>c</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub></math> below, and none of them depends on the twist either.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="from-an-integral-to-a-sum">
+<h3 id="from-an-integral-to-a-sum">From an Integral to a Sum</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../24/">Lifts</a>: the definite lift is a sum over lattice classes <span class="rh-nobreak"><math><msub><mi>L</mi><mi>i</mi></msub></math>,</span> each weighted by <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mi>|</mi><mspace width="0.1667em"></mspace><mi>Aut</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>L</mi><mi>i</mi></msub><mi>|</mi></mrow></math>,</span> where <math><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Aut</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>L</mi><mi>i</mi></msub><mi>|</mi></mrow></math> is the number of symmetries that preserve <span class="rh-nobreak"><math><msub><mi>L</mi><mi>i</mi></msub></math>.</span></p></aside>
+<p>We have met this problem before, in its simplest form. The honest sum in a definite lift runs over all lattices, and there are infinitely many. But a lift does not change when a lattice is moved by a symmetry, so the lattices fall into finitely many classes, and the sum becomes one term per class. The price is the weight <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mi>|</mi><mspace width="0.1667em"></mspace><mi>Aut</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>L</mi><mi>i</mi></msub><mi>|</mi></mrow></math>:</span> a class whose lattice many symmetries leave in place has fewer distinct copies, so it counts for less.</p>
+<p>The same thing happens to the outer variables. At the primes the integrand does not change when <math><msub><mi>g</mi><mi>j</mi></msub></math> is moved a little. It depends only on the lattice that <math><msub><mi>g</mi><mi>j</mi></msub></math> stands for, and on a little more at a few primes. That lattice is its position. And the inner integrals have already dealt with everything the Bessel subgroup can do, so two positions that the Bessel subgroup moves one to the other count as the same. The Bessel subgroup plays the part that the symmetries played for the classes.</p>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Cut and multiplicity</span></p>
+<p>A cut is a finite list of positions for one outer variable, such that the Bessel subgroup can move every position that matters to one on the list. Copies of the cut are made by moving the whole list by elements of the Bessel subgroup, where two elements that differ only by an element of the level count as one. The multiplicity of a position on the list is the number of copies of the cut that contain it. The integral over the outer variable equals a constant times the sum over the cut, with each term divided by its multiplicity.</p>
+</div>
+<p>If the cut is chosen with exactly one position from each class, a copy of the cut contains the position <math><mi>t</mi></math> only when the element that made the copy fixes <span class="rh-nobreak"><math><mi>t</mi></math>.</span> Then the multiplicity of <math><mi>t</mi></math> is the number of elements of the Bessel subgroup that fix <span class="rh-nobreak"><math><mi>t</mi></math>,</span> counted up to the level. That is the exact analogue of <span class="rh-nobreak"><math><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Aut</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>L</mi><mi>i</mi></msub><mi>|</mi></mrow></math>.</span> A cut that contains a class more than once is allowed, and the multiplicity then also corrects for the repeats.</p>
+<p>Two things could go wrong. The list could be infinite. And dividing by the multiplicities could put denominators into the datum, which would defeat the purpose of the whole part. Neither happens.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="why-the-sum-is-finite">
+<h3 id="why-the-sum-is-finite">Why the Sum Is Finite</h3>
+<p>The first danger is real. A lattice can be stretched without limit, so at first sight an outer variable ranges over infinitely many positions. What saves the day is that the seed is <math><mn>0</mn></math> at almost all of them. The set where a function is not <math><mn>0</mn></math> is called its support, and the claim is that the supports of the seeds are bounded.</p>
+<aside class="rh-note rh-note--term"><p><strong><span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math>,</span> <math><msup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math> and <span class="rh-nobreak"><math><mi>q</mi></math>.</span></strong> <math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math> is the standard lattice of <span class="rh-nobreak"><math><msub><mi>Y</mi><mi>j</mi></msub></math>,</span> and <math><msup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math> is the lattice at the position in question. The letter <math><mi>L</mi></math> is kept for the lattices of the definite spaces. And <math><mi>q</mi></math> is a number of <math><mi>E</mi></math> whose prime factors are exactly the twist’s own primes, with conjugate <span class="rh-nobreak"><math><mover><mi>q</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">‾</mo></mover></math>.</span> With no twist, <span class="rh-nobreak"><math><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow></math>.</span></p></aside>
+<p>The bound is on one part of the lattice only. The string part of a lattice, written <span class="rh-nobreak"><math><msub><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext></msub></math>,</span> is the set of its vectors that lie in the span of the string. Why only that part? Because the Bessel subgroup contains every symmetry of the definite part <span class="rh-nobreak"><math><msub><mi>X</mi><mi>j</mi></msub></math>,</span> and so it can put the part of the lattice in <math><msub><mi>X</mi><mi>j</mi></msub></math> back where it belongs. What it cannot undo is how the lattice sits along the string.</p>
+<div class="rh-box rh-box--theorem" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">The support bound</span></p>
+<p>Let the source form be ramified. Wherever the seed after <math><mi>j</mi></math> stages is not <span class="rh-nobreak"><math><mn>0</mn></math>,</span> the lattice at that position satisfies</p>
+<div class="ui-equation rh-key" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mover><mi>q</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">‾</mo></mover><mrow><mspace width="0.1667em"></mspace><mi>j</mi></mrow></msup><mspace width="0.1667em"></mspace><msub><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext></msub><mtext> </mtext><mo>⊆</mo><mtext> </mtext><msubsup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msubsup><mtext> </mtext><mo>⊆</mo><mtext> </mtext><msup><mi>q</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>j</mi></mrow></msup><mspace width="0.1667em"></mspace><msub><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext></msub></mrow></math></div>
+</div>
+<aside class="rh-note rh-note--figure"><figure class="rh-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 230" role="img" aria-label="Three nested squares. The outer one is the standard lattice scaled up by j steps, the inner one is the standard lattice scaled down by j steps, and the lattice at the position lies between them.">
+  <rect class="fig-line" x="14" y="14" width="232" height="202" rx="4" fill="none" stroke-width="1.2"/>
+  <rect class="fig-fill-soft" x="52" y="52" width="156" height="126" rx="4"/>
+  <rect class="fig-accent" x="52" y="52" width="156" height="126" rx="4" fill="none" stroke-width="1.8"/>
+  <rect class="fig-fill-paper" x="92" y="100" width="76" height="46" rx="4"/>
+  <rect class="fig-ink" x="92" y="100" width="76" height="46" rx="4" fill="none" stroke-width="1.2"/>
+  <g font-size="17" text-anchor="middle" class="fig-math">
+    <text x="130" y="40">q<tspan font-size="12" dy="-7" font-style="normal">−</tspan><tspan font-size="12">j</tspan><tspan dy="7"> Λ</tspan></text>
+    <text x="130" y="82">Λ′</text>
+    <text x="130" y="129">q̄<tspan font-size="12" dy="-7">j</tspan><tspan dy="7"> Λ</tspan></text>
+  </g>
+</svg>
+<figcaption>The string part of the lattice is caught between two copies of the standard one.</figcaption>
+</figure></aside>
+<p>The lattice is sandwiched. With no twist it is pinned exactly: the string part of <math><msup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math> is the string part of <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math>.</span> With a twist it can move, but only at the twist’s own primes, and by at most one step for each lift. The step is there because the data of a twisted lift see a little more than the lattice at the twist’s primes (<a href="../35/">Twisted Lifts</a>). A sandwiched lattice has finitely many possibilities, so the cuts can be taken finite.</p>
+<p>Where does the sandwich come from? We need one more word. The shadow of a lattice on the string is what is left of each of its vectors when its part in <math><msub><mi>X</mi><mi>j</mi></msub></math> is forgotten. The string part lies inside the shadow: a vector that is already in the string is its own shadow. But the shadow can be bigger, as we shall see.</p>
+<p>The two bounds are proved together, one stage at a time. Suppose both hold after <math><mi>j</mi></math> stages.</p>
+<ol class="rh-list">
+  <li><strong>The lower bound one stage on.</strong> The piece of the kernel that survives a stage is the piece at the string map (<a href="../38/">One Step Up</a>). It is not <math><mn>0</mn></math> only where the string map carries the shadow of the old lattice into the string part of the new one, up to one factor <span class="rh-nobreak"><math><mover><mi>q</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">‾</mo></mover></math>.</span> By duality the upper bound after <math><mi>j</mi></math> stages says the shadow is at least a known lattice. So the string part of the new lattice must contain a known lattice: that is the lower bound after <math><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></math> stages, with one more power of <span class="rh-nobreak"><math><mover><mi>q</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">‾</mo></mover></math>.</span></li>
+  <li><strong>The upper bound from the lower one.</strong> A lattice has a dual: the vectors that pair to an integer with every vector of the lattice. A bigger lattice has a smaller dual, so duality turns an inclusion around, and a lower bound on the new lattice becomes an upper bound.</li>
+</ol>
+<p>The second step has a catch. Duality does not give back the string part of a lattice. Inside the string, the dual of the string part of a lattice like the standard one is its shadow, and the dual of the shadow is the string part. So the upper bound comes out with the shadow of <math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math> where the string part of <math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math> should be. If the two were the same, that would be the end. They are not quite the same, and the ramified condition is about the difference.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-exception">
+<h3 id="the-exception">The Exception</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../39/">Two Steps Make a Lift</a>: for an odd string, the standard lattice of <math><msub><mi>Y</mi><mi>j</mi></msub></math> is tied together at the primes above <math><mi>N</mi></math> by the vector <span class="rh-nobreak"><math><mrow><mi>e</mi><mi>/</mi><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub><mo>+</mo><mi>u</mi><mspace width="0.1667em"></mspace><mi>z</mi><mi>/</mi><mi>N</mi></mrow></math>,</span> where <math><mi>e</mi></math> is the last basis vector of the definite part. Here <math><mi>z</mi></math> is a vector, not a complex variable.</p></aside>
+<p>Look at the tie. Its shadow on the string is <span class="rh-nobreak"><math><mrow><mi>u</mi><mspace width="0.1667em"></mspace><mi>z</mi><mi>/</mi><mi>N</mi></mrow></math>,</span> and that is not a vector of the lattice. So at the primes above <math><mi>N</mi></math> the shadow of the standard lattice is bigger than its string part, by just that one vector. Everywhere else the two agree.</p>
+<p>Here is the same thing in a plane, with real numbers and thirds in place of the arithmetic of <span class="rh-nobreak"><math><mi>N</mi></math>.</span> Let the horizontal axis be the definite part and the vertical axis the string. Take the lattice spanned by the string vector <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and the tie <span class="rh-nobreak"><math><mrow><mi>t</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo separator="true">,</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p>
+<ul class="rh-list">
+  <li>Its string part is the whole numbers on the vertical axis. A point <math><mrow><mi>k</mi><mspace width="0.1667em"></mspace><mi>t</mi><mo>+</mo><mi>n</mi><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is on that axis only when <span class="rh-nobreak"><math><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math>.</span></li>
+  <li>Its shadow is the thirds on the vertical axis: the shadow of <math><mi>t</mi></math> is <span class="rh-nobreak"><math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></math>.</span></li>
+  <li>Neither half of the tie is in the lattice. Only the sum is.</li>
+</ul>
+<figure class="rh-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Two lattices in a plane whose horizontal axis is the definite part and whose vertical axis is the string. On the left a tied lattice, spanned by the string vector of length 1 and the tie, the vector one third along each axis; its string part is the whole numbers on the vertical axis, its shadow the thirds marked there, and its mirror image under turning the definite axis round, drawn as rings, is a different lattice. On the right a split lattice, thirds along the definite axis and whole numbers along the string; its mirror image is itself, so every dot sits in its ring.">
+  <defs>
+    <marker id="tied-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="fig-fill-accent" d="M0 1 L9 5 L0 9 Z"/>
+    </marker>
+  </defs>
+  <line class="fig-faint" x1="57.5" y1="150" x2="282.5" y2="150" stroke-width="1"/>
+  <line class="fig-faint" x1="170" y1="33" x2="170" y2="267" stroke-width="1"/>
+  <text class="fig-muted" font-size="15" x="282.5" y="172" text-anchor="end">definite</text>
+  <text class="fig-muted" font-size="15" x="178" y="37">string</text>
+  <line class="fig-ink" x1="164" y1="240" x2="176" y2="240" stroke-width="1.3"/>
+  <line class="fig-ink" x1="164" y1="210" x2="176" y2="210" stroke-width="1.3"/>
+  <line class="fig-ink" x1="164" y1="180" x2="176" y2="180" stroke-width="1.3"/>
+  <line class="fig-ink" x1="164" y1="150" x2="176" y2="150" stroke-width="1.3"/>
+  <line class="fig-ink" x1="164" y1="120" x2="176" y2="120" stroke-width="1.3"/>
+  <line class="fig-ink" x1="164" y1="90" x2="176" y2="90" stroke-width="1.3"/>
+  <line class="fig-ink" x1="164" y1="60" x2="176" y2="60" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="260" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="260" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="260" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="230" cy="210" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="230" cy="120" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="200" cy="180" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="200" cy="90" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="170" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="170" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="170" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="140" cy="210" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="140" cy="120" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="110" cy="180" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="110" cy="90" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="80" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="80" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-ink" cx="80" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="80" cy="240" r="3.6"/>
+  <circle class="fig-fill-ink" cx="80" cy="150" r="3.6"/>
+  <circle class="fig-fill-ink" cx="80" cy="60" r="3.6"/>
+  <circle class="fig-fill-ink" cx="110" cy="210" r="3.6"/>
+  <circle class="fig-fill-ink" cx="110" cy="120" r="3.6"/>
+  <circle class="fig-fill-ink" cx="140" cy="180" r="3.6"/>
+  <circle class="fig-fill-ink" cx="140" cy="90" r="3.6"/>
+  <circle class="fig-fill-ink" cx="170" cy="240" r="3.6"/>
+  <circle class="fig-fill-ink" cx="170" cy="150" r="3.6"/>
+  <circle class="fig-fill-ink" cx="170" cy="60" r="3.6"/>
+  <circle class="fig-fill-ink" cx="200" cy="210" r="3.6"/>
+  <circle class="fig-fill-ink" cx="200" cy="120" r="3.6"/>
+  <circle class="fig-fill-ink" cx="230" cy="180" r="3.6"/>
+  <circle class="fig-fill-ink" cx="230" cy="90" r="3.6"/>
+  <circle class="fig-fill-ink" cx="260" cy="240" r="3.6"/>
+  <circle class="fig-fill-ink" cx="260" cy="150" r="3.6"/>
+  <circle class="fig-fill-ink" cx="260" cy="60" r="3.6"/>
+  <line class="fig-accent" x1="170" y1="150" x2="197" y2="123" stroke-width="2.2" marker-end="url(#tied-arrow)"/>
+  <text class="fig-math fig-accent-text" font-size="18" x="209" y="116">t</text>
+  <line class="fig-faint" x1="357.5" y1="150" x2="582.5" y2="150" stroke-width="1"/>
+  <line class="fig-faint" x1="470" y1="33" x2="470" y2="267" stroke-width="1"/>
+  <text class="fig-muted" font-size="15" x="582.5" y="172" text-anchor="end">definite</text>
+  <text class="fig-muted" font-size="15" x="478" y="37">string</text>
+  <circle class="fig-ink" cx="380" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="380" cy="240" r="3.6"/>
+  <circle class="fig-ink" cx="380" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="380" cy="150" r="3.6"/>
+  <circle class="fig-ink" cx="380" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="380" cy="60" r="3.6"/>
+  <circle class="fig-ink" cx="410" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="410" cy="240" r="3.6"/>
+  <circle class="fig-ink" cx="410" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="410" cy="150" r="3.6"/>
+  <circle class="fig-ink" cx="410" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="410" cy="60" r="3.6"/>
+  <circle class="fig-ink" cx="440" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="440" cy="240" r="3.6"/>
+  <circle class="fig-ink" cx="440" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="440" cy="150" r="3.6"/>
+  <circle class="fig-ink" cx="440" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="440" cy="60" r="3.6"/>
+  <circle class="fig-ink" cx="470" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="470" cy="240" r="3.6"/>
+  <circle class="fig-ink" cx="470" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="470" cy="150" r="3.6"/>
+  <circle class="fig-ink" cx="470" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="470" cy="60" r="3.6"/>
+  <circle class="fig-ink" cx="500" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="500" cy="240" r="3.6"/>
+  <circle class="fig-ink" cx="500" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="500" cy="150" r="3.6"/>
+  <circle class="fig-ink" cx="500" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="500" cy="60" r="3.6"/>
+  <circle class="fig-ink" cx="530" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="530" cy="240" r="3.6"/>
+  <circle class="fig-ink" cx="530" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="530" cy="150" r="3.6"/>
+  <circle class="fig-ink" cx="530" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="530" cy="60" r="3.6"/>
+  <circle class="fig-ink" cx="560" cy="240" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="560" cy="240" r="3.6"/>
+  <circle class="fig-ink" cx="560" cy="150" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="560" cy="150" r="3.6"/>
+  <circle class="fig-ink" cx="560" cy="60" r="7" fill="none" stroke-width="1.3"/>
+  <circle class="fig-fill-ink" cx="560" cy="60" r="3.6"/>
+  <text class="fig-muted" font-size="17" x="170" y="288" text-anchor="middle">tied</text>
+  <text class="fig-muted" font-size="17" x="470" y="288" text-anchor="middle">split</text>
+</svg>
+<figcaption>Left, a tied lattice (dots) and its image when the definite axis is turned round (rings); the tie is the arrow, and the short marks on the string axis are the shadow. Right, a split lattice, which the same turn leaves in place.</figcaption>
+</figure>
+<p>Now turn the definite axis round, <span class="rh-nobreak"><math><mrow><mi>x</mi><mo>↦</mo><mo form="prefix" stretchy="false">−</mo><mi>x</mi></mrow></math>,</span> and leave the string alone. The tie goes to <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo separator="true">,</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>,</span> which is not in the lattice, so the lattice moves: the rings on the left are not on the dots. Next to it is a lattice with no tie, thirds along the definite axis and whole numbers along the string. It contains its own shadow, and the same turn maps it to itself. (With halves in place of thirds the tied lattice would be left in place too, since <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mi>t</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> That is a small accident of the number <span class="rh-nobreak"><math><mn>2</mn></math>,</span> and the real proof’s <math><mi>N</mi></math> is a large prime.)</p>
+<p>So the upper bound can fail in only one way: the string part of <math><msup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math> reaches as far as that extra vector. And a lattice that does so contains its whole shadow. Here is why, at a prime <math><mi>w</mi></math> dividing <math><msub><mi>π</mi><mi>N</mi></msub></math> (the twist’s primes are away from <span class="rh-nobreak"><math><mi>N</mi></math>,</span> so <math><mi>q</mi></math> is no factor there).</p>
+<ul class="rh-list">
+  <li>The lower bound gives <span class="rh-nobreak"><math><mrow><msub><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext></msub><mo>⊆</mo><msubsup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msubsup></mrow></math>,</span> and duality turns it into an upper bound for the shadow of <span class="rh-nobreak"><math><msup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math>:</span> it lies in the shadow of <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math>.</span> So <math><msubsup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msubsup></math> lies between the string part of <math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math> and its shadow.</li>
+  <li>Those two differ by the one vector <span class="rh-nobreak"><math><mrow><mi>u</mi><mspace width="0.1667em"></mspace><mi>z</mi><mi>/</mi><mi>N</mi></mrow></math>,</span> and <math><msub><mi>π</mi><mi>N</mi></msub></math> times that vector is back in the string part. So there is nothing strictly between them, in the way that there is nothing between the whole numbers and the multiples of a prime. So <math><msubsup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msubsup></math> is one or the other.</li>
+  <li>If it is the string part of <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math>,</span> the upper bound holds. If it is the shadow of <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math>,</span> take duals once more: the shadow of <math><msup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math> is then the dual of the shadow of <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math>,</span> which is the string part of <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow></math>,</span> and that lies in <span class="rh-nobreak"><math><msup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math>.</span> (Duality at a prime dividing <math><msub><mi>π</mi><mi>N</mi></msub></math> pairs it with its conjugate prime, so strictly the lattice splits first at the conjugate, and then, the proof shows, at both.)</li>
+</ul>
+<p>So the lattice has come untied.</p>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Splitting along <math><mi>X</mi></math></span></p>
+<p>A lattice comes apart along <math><mi>X</mi></math> at a prime if, at that prime, its shadow on the string lies in the lattice. It is then the plain sum of a lattice in the definite part and a lattice along the string, with no tie between the two. (Lattices that split are a different use of the word from primes that split.)</p>
+</div>
+<p>That leaves two cases. Either the upper bound holds, or the string is odd and <math><msup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math> comes apart along <math><mi>X</mi></math> at a prime dividing <span class="rh-nobreak"><math><msub><mi>π</mi><mi>N</mi></msub></math>.</span></p>
+<p>What is special about a lattice that comes apart? Scale the definite part by a unit at <span class="rh-nobreak"><math><mi>w</mi></math>,</span> a number that the prime does not divide, and leave the string alone. A lattice with a tie notices, because the tie joins a vector that was scaled to one that was not. A lattice that splits does not notice at all. The scaling maps it to itself. It is the picture above, with a unit at <math><mi>w</mi></math> in place of <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>.</span></p>
+<aside class="rh-note rh-note--recall"><p>From <a href="../36/">The Prime N</a>: a term that cannot see the mark sees only the average of the form over the scalings. For a ramified form that average is <span class="rh-nobreak"><math><mn>0</mn></math>.</span></p></aside>
+<p>This is the same scaling that moves the mark on the top road (<a href="../36/">The Prime N</a>). It is no coincidence: the vector <math><mi>e</mi></math> in the tie is the vector whose class modulo <math><mi>N</mi></math> is the mark. A scaling moves the tie on the bottom road and the mark on the top road.</p>
+<p>Now recall what the seed is at an even stage: the generic wave times the top road applied to <math><mi>φ</mi></math> (<a href="../39/">Two Steps Make a Lift</a>). A scaling passes straight through a lift, because a lift is built on the maps between two spaces, and scaling the space at the end does the same to those maps as scaling the space at the start. So scaling the definite part at the end of the top road is the same as scaling the source form at its start.</p>
+<p>Put the two together at a position whose lattice comes apart. Scaling the position changes nothing, since the lattice has not moved. But scaling the position is scaling <span class="rh-nobreak"><math><mi>φ</mi></math>.</span> So the seed has the same value for <math><mi>φ</mi></math> and for each of its scaled copies. It is linear in <span class="rh-nobreak"><math><mi>φ</mi></math>,</span> so it sees only the average of <math><mi>φ</mi></math> over the scalings. And <math><mi>φ</mi></math> is ramified.</p>
+<div class="rh-box rh-box--theorem" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">Where the lattice comes apart, the seed vanishes</span></p>
+<p>For a ramified source form, the seed after an even number of stages is <math><mn>0</mn></math> at every position whose lattice comes apart along <math><mi>X</mi></math> at a prime dividing <span class="rh-nobreak"><math><msub><mi>π</mi><mi>N</mi></msub></math>.</span></p>
+</div>
+<p>Only the even stages come into it. At an odd stage the string is even, with no middle vector and no tie. So the exception is gone, and the support bound holds wherever the seed is alive.</p>
+<div class="rh-box rh-box--idea" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Idea</span> <span class="rh-box-title">What ramification buys</span></p>
+<p>Bounded supports. So the cuts are finite, and finite sums stand in place of the integrals. The sum of roots of unity in <a href="../36/">The Prime N</a> is still the right intuition: the positions that a scaling leaves fixed are the ones that drop out.</p>
+</div>
+</section>
+
+<section class="rh-section" aria-labelledby="why-the-weights-are-harmless">
+<h3 id="why-the-weights-are-harmless">Why the Weights Are Harmless</h3>
+<p>Now the second danger, the divisions by the multiplicities.</p>
+<aside class="rh-note rh-note--recall"><p>From <a href="../7/">Integers in a Wider World</a>: the norm of a number of <math><mi>E</mi></math> is the product of its copies, one for each embedding, and for an algebraic integer it is a whole number. A prime number <math><mi>p</mi></math> lies under a prime <math><mi>w</mi></math> of <math><mi>E</mi></math> when <math><mi>w</mi></math> divides <span class="rh-nobreak"><math><mi>p</mi></math>.</span></p></aside>
+<div class="rh-box rh-box--theorem" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">The multiplicities divide powers of <math><mi>q</mi></math></span></p>
+<p>Every multiplicity in a cut divides a power of the norm of <span class="rh-nobreak"><math><mi>q</mi></math>,</span> a whole number whose prime factors are the primes under the twist’s own primes.</p>
+</div>
+<p>The reason is elementary, and it is about the level. A multiplicity counts the elements of the Bessel subgroup that fix a position, up to the level. Those elements are the level itself, moved to that position: they are the symmetries that a twisted form respects there.</p>
+<p>Away from the twist’s primes these elements lie in the level. At most primes that is because the positions in a cut are integral there: as matrices, they have no denominators at those primes. At the primes above <math><mi>M</mi></math> we take it on trust. At one of the twist’s own primes <math><mi>r</mi></math> the level is small: its matrices are the identity modulo <span class="rh-nobreak"><math><mi>r</mi></math>.</span> That is the “little more than the lattice” which twisted forms see (<a href="../35/">Twisted Lifts</a>). And a matrix that is the identity modulo <math><mi>r</mi></math> gets closer to the identity each time it is raised to the power <span class="rh-nobreak"><math><mi>r</mi></math>:</span></p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>r</mi></msup><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>r</mi><mn class="tml-sml-pad">2</mn></msup><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>⋯</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>Moving the level to the position spoils this by a bounded amount, because the position is sandwiched: its denominators at <math><mi>r</mi></math> are at most a fixed power of <span class="rh-nobreak"><math><mi>r</mi></math>.</span> Each extra power of <math><mi>r</mi></math> wins one more factor of <span class="rh-nobreak"><math><mi>r</mi></math>,</span> so a high enough power of the norm of <math><mi>q</mi></math> brings every one of these elements back into the level.</p>
+<aside class="rh-note rh-note--aside"><p>Behind the last step are Sylow’s theorems: a finite group has a subgroup whose size is the full power of any given prime in the size of the group.</p></aside>
+<p>And if every element of a group lands in a subgroup when it is raised to a power of one whole number, then the index of the subgroup has no prime factors but those of that number. That is all that is used.</p>
+<p>So dividing by a multiplicity can put in denominators only at the twist’s own primes. And with no twist, <span class="rh-nobreak"><math><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow></math>:</span> every multiplicity is <span class="rh-nobreak"><math><mn>1</mn></math>,</span> and nothing is divided at all.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-datum-assembled">
+<h3 id="the-datum-assembled">The Datum, Assembled</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../37/">The Hinge</a>: a chain datum is a finite combination of translated vacua, glued in pairs at <span class="rh-nobreak"><math><mi>N</mi></math>,</span> with one translation for each lift. The vacuum of a lattice is its indicator: <math><mn>1</mn></math> on the lattice and <math><mn>0</mn></math> off it.</p></aside>
+<p>Here is where each piece of the chain datum comes from. Start with the data of the bottom road. At most primes they are vacua. At the primes above <span class="rh-nobreak"><math><mi>M</mi></math>,</span> where the target forms have their level, and at the twist’s own primes, they are simple combinations of translated vacua; take that on trust. Each double stage of <a href="../39/">Two Steps Make a Lift</a> averages two of these data into one datum for a pair of lifts of the top road. The proof checks that a translated vacuum, moved to a position and averaged, is again a finite combination of translated vacua, now glued in pairs at <math><mi>N</mi></math> as in <a href="../39/">Two Steps Make a Lift</a>. Its coefficients have one fixed power of <math><mi>M</mi></math> in their denominators, and nothing else away from the twist’s primes. Where exactly that power comes from is not opened here. That is the datum at one position of the outer variables. The outer variables are then disposed of as above: their parts at the infinite places give one constant, and their parts at the primes become sums over the cuts, each term divided by its multiplicity. Move the fixed power of <math><mi>M</mi></math> out of the data and into the constant. The weighted sum is then the chain datum:</p>
+<div class="ui-equation rh-key" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mrow><mi mathvariant="normal">Ψ</mi><mspace></mspace></mrow><mi>ϑ</mi></msub><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mtext>positions</mtext></munder></mrow><mtext> </mtext><mfrac><mtext>the datum there</mtext><mtext>its multiplicities</mtext></mfrac></mrow></math></div>
+<aside class="rh-note rh-note--aside"><p>So <math><msub><mi>c</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub></math> is made of the number from the infinite places, the constant <span class="rh-nobreak"><math><mi>C</mi></math>,</span> and a few constants that no twist can change, the power of <math><mi>M</mi></math> among them. Its being different from <math><mn>0</mn></math> is free, as <a href="../37/">The Hinge</a> said. What is owed is that the vectors themselves are not <span class="rh-nobreak"><math><mn>0</mn></math>.</span></p></aside>
+<p>It is a finite sum, because the cuts are finite. Its coefficients are integral away from the twist’s own primes, for three reasons: the positions in a cut are integral away from those primes, the multiplicities divide powers of <span class="rh-nobreak"><math><mi>q</mi></math>,</span> and the one other denominator, the power of <span class="rh-nobreak"><math><mi>M</mi></math>,</span> has gone into the constant. With no twist the total size of the coefficients has an explicit bound, a power of <span class="rh-nobreak"><math><mi>M</mi></math>.</span></p>
+<p>And the top road with this datum, restricted to <span class="rh-nobreak"><math><msub><mi>Y</mi><mi>m</mi></msub></math>,</span> pairs with every form <math><msub><mi>F</mi><mi>m</mi></msub></math> exactly as <math><mrow><msub><mi>Bot</mi><mi>ϑ</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> does, up to the constant. Since <math><msub><mi>F</mi><mi>m</mi></msub></math> was arbitrary, that is the seesaw identity of <a href="../37/">The Hinge</a>, fine print included.</p>
+<div class="rh-box rh-box--careful" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Careful</span></p>
+<p>Nobody chose the datum <span class="rh-nobreak"><math><msub><mrow><mi mathvariant="normal">Ψ</mi><mspace></mspace></mrow><mi>ϑ</mi></msub></math>.</span> It is whatever the unfolding produces. The work was in showing that what it produces is a chain datum: finite, integral, and of bounded size for the plain chain.</p>
+</div>
+<p>Which of this was known before? The Lean proof’s files (<a href="../">The Riemann Hypothesis</a>) say. Passing a period through a single lift was known (the step of <a href="../38/">One Step Up</a>), and so was writing periods on definite groups as finite sums over cosets weighted by the reciprocals of the sizes of stabilizers, and using that for integrality (Gross 1999, Hsieh and Namikawa 2015, X. Zhang 2022), and the classical seesaw (Kudla 1984). For the chain of <math><mi>m</mi></math> lifts, the double stages with the isotropic stacked string map, the support bound from the ramified condition and the count of denominators through the cuts, the files cite no source, and they make no claim of novelty.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="where-we-stand">
+<h3 id="where-we-stand">Where We Stand</h3>
+<div class="rh-box rh-box--recap" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">The story so far</span></p>
+<p>What each earlier piece was for, now that the identity is in place:</p>
+<ul class="rh-list">
+  <li><strong>The grading, the generic wave and the string map</strong> (<a href="../28/">The Poincaré Map</a>, <a href="../38/">One Step Up</a>) pick out the pieces of the kernel that survive each stage.</li>
+  <li><strong>The hyperbolic pairs</strong> (<a href="../27/">Target Forms</a>, <a href="../39/">Two Steps Make a Lift</a>) are the room that is averaged away. The string loses one of them for each pair of lifts but the last.</li>
+  <li><strong>The ramified condition</strong> (<a href="../26/">Source Forms</a>, <a href="../40/">this note</a>) bounds the supports.</li>
+  <li><strong>The lifts, their adjoints, the twists and the data at <math><mi>N</mi></math></strong> (<a href="../32/">The Kernel and the Lift</a>, <a href="../35/">Twisted Lifts</a>, <a href="../36/">The Prime N</a>) are what gets unfolded. The glued pairs at <math><mi>N</mi></math> are what the averaging makes of the tied lattices.</li>
+  <li><strong>The definite lifts as tables of jets</strong> (<a href="../33/">Definite and Indefinite Lifts</a>) are what the right side computes.</li>
+</ul>
+</div>
+<p>The hinge is in. One thing is left before the part closes. The top road came out of the unfolding glued in pairs at <span class="rh-nobreak"><math><mi>N</mi></math>,</span> and a glued pair is not yet a table of jets. <a href="../41/">Back on the Top Road</a> takes the glue apart and follows the vectors back to Theorem A.</p>
+</section>
+<aside class="rh-questions" aria-label="Questions and answers">
+<dl>
+<dt>What is left to do after the <math><mi>m</mi></math> stages of unfolding?</dt>
+<dd>The outer variables <span class="rh-nobreak"><math><mrow><msub><mi>g</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>g</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math>:</span> a finite sum over the first and an integral over each of the others. Their parts at the infinite places give a number that goes into <math><msub><mi>c</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub></math> and does not depend on the twist. Their parts at the primes move lattices and have to be turned into finite sums.</dd>
+<dt>What is a cut, and what is the multiplicity of a position?</dt>
+<dd>A cut is a finite list of positions for one outer variable, such that the Bessel subgroup can move every position that matters to one on it. The multiplicity of a position is the number of copies of the cut, made by the Bessel subgroup, that contain it. With one position per class it counts the elements that fix the position, like <math><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Aut</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>L</mi><mi>i</mi></msub><mi>|</mi></mrow></math> in a definite lift.</dd>
+<dt>In the plane picture, the lattice is spanned by <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and <span class="rh-nobreak"><math><mrow><mi>t</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo separator="true">,</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Is <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo separator="true">,</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> in it?</dt>
+<dd>No. A point <math><mrow><mi>k</mi><mspace width="0.1667em"></mspace><mi>t</mi><mo>+</mo><mi>n</mi><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> has first coordinate <span class="rh-nobreak"><math><mrow><mi>k</mi><mi>/</mi><mn>3</mn></mrow></math>,</span> so <span class="rh-nobreak"><math><mrow><mi>k</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>,</span> and then the second coordinate is <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>+</mo><mi>n</mi></mrow></math>,</span> which is never <span class="rh-nobreak"><math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></math>.</span> So turning the definite axis round moves this tied lattice, while the split lattice next to it stays put.</dd>
+<dt>What does the ramified condition do, concretely?</dt>
+<dd>It bounds the supports. Where the seed is not <span class="rh-nobreak"><math><mn>0</mn></math>,</span> the string part of the lattice is sandwiched, <span class="rh-nobreak"><math><mrow><msup><mover><mi>q</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">‾</mo></mover><mrow><mspace width="0.1667em"></mspace><mi>j</mi></mrow></msup><msub><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext></msub><mo>⊆</mo><msubsup><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msubsup><mo>⊆</mo><msup><mi>q</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>j</mi></mrow></msup><msub><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mtext>str</mtext></msub></mrow></math>.</span> The argument for the upper bound could fail only at a lattice that comes apart along <math><mi>X</mi></math> at a prime dividing <span class="rh-nobreak"><math><msub><mi>π</mi><mi>N</mi></msub></math>.</span> A scaling maps such a lattice to itself, so there the seed sees only the average of the source form over the scalings, which is <math><mn>0</mn></math> for a ramified form.</dd>
+<dt>Why do the divisions by multiplicities not spoil integrality?</dt>
+<dd>Every multiplicity divides a power of the norm of <span class="rh-nobreak"><math><mi>q</mi></math>,</span> a whole number made from the twist’s own primes. The reason is that the level at a twist’s own prime <math><mi>r</mi></math> consists of matrices that are the identity modulo <span class="rh-nobreak"><math><mi>r</mi></math>,</span> and powers of <math><mi>r</mi></math> bring those ever closer to the identity. So denominators can appear only at the twist’s primes, and with no twist every multiplicity is <span class="rh-nobreak"><math><mn>1</mn></math>.</span></dd>
+<dt>Where does the datum <math><msub><mrow><mi mathvariant="normal">Ψ</mi><mspace></mspace></mrow><mi>ϑ</mi></msub></math> come from, and what goes into <span class="rh-nobreak"><math><msub><mi>c</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub></math>?</span></dt>
+<dd>Nobody chooses the datum. It is the sum over the cuts of the data that the double stages produce, each divided by its multiplicities: a finite combination of translated vacua, glued in pairs at <span class="rh-nobreak"><math><mi>N</mi></math>,</span> with coefficients integral away from the twist’s primes. The constant collects the number from the infinite places, the constant <math><mi>C</mi></math> of the last stage, and a fixed power of <math><mi>M</mi></math> that the averaging leaves in the denominators, and nothing in it depends on the twist.</dd>
+</dl>
+</aside>
+<nav class="rh-pager" aria-label="Notes before and after"><a class="rh-pager-previous" rel="prev" href="../39/"><span aria-hidden="true">←</span> Two Steps Make a Lift</a><a class="rh-pager-next" rel="next" href="../41/">Back on the Top Road <span aria-hidden="true">→</span></a></nav>
+      </main>
+    </div>
+  </body>
+</html>

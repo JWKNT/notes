@@ -1,0 +1,2 @@
+STIX Two Text and STIX Two Math. Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts).
+Licensed under the SIL Open Font License, Version 1.1: https://scripts.sil.org/OFL

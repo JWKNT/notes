@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chapter 33 of 43 of the notes on the Riemann hypothesis and its proof, in the part Inside the Lifts.">
+    <link rel="canonical" href="https://jehlp.net/notes/rh/33/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="jehlp.net">
+    <meta property="og:title" content="Definite and Indefinite Lifts · Riemann Hypothesis">
+    <meta property="og:description" content="Chapter 33 of 43 of the notes on the Riemann hypothesis and its proof, in the part Inside the Lifts.">
+    <meta property="og:url" content="https://jehlp.net/notes/rh/33/">
+    <meta property="og:image" content="https://jehlp.net/site-theme/v2/cards/notes.png">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="The Notes symbol">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>Definite and Indefinite Lifts · Riemann Hypothesis · jehlp.net</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
+    <link rel="stylesheet" href="../styles.css?v=mxfu5z0r">
+    <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
+  </head>
+  <body data-site-tone="blue">
+    <a class="skip-link" href="#notes">Skip to the notes</a>
+    <header class="site-header site-header--identity">
+      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="../">Riemann Hypothesis</a></h1></div>
+      <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
+    </header>
+    <div class="rh-shell">
+      <nav class="rh-toc" aria-label="Contents">
+        <details open>
+          <summary>Contents</summary>
+          <ol>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../">The Question</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../"><span class="rh-toc-number">1</span><span>The Riemann Hypothesis</span></a></li>
+          <li class="rh-toc-note"><a href="../2/"><span class="rh-toc-number">2</span><span>Zeroes as Waves</span></a></li>
+          <li class="rh-toc-note"><a href="../3/"><span class="rh-toc-number">3</span><span>Characters and GRH</span></a></li>
+          <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>From Zeroes to an Inequality</span></a></li>
+          <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>One Side Is Enough</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../6/">The Strategy</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>Chebyshev's Principle</span></a></li>
+          <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>Integers in a Wider World</span></a></li>
+          <li class="rh-toc-note"><a href="../8/"><span class="rh-toc-number">8</span><span>The Lemniscate Sine</span></a></li>
+          <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The Sum over Inert Primes</span></a></li>
+          <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>Twisted Zeroes</span></a></li>
+          <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>The Blueprint</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../12/">The Tools</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>The Gram Determinant</span></a></li>
+          <li class="rh-toc-note"><a href="../13/"><span class="rh-toc-number">13</span><span>The Field E</span></a></li>
+          <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>Frobenius</span></a></li>
+          <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Why Inert Primes Divide</span></a></li>
+          <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>Theta Functions</span></a></li>
+          <li class="rh-toc-note"><a href="../17/"><span class="rh-toc-number">17</span><span>Thetas in Many Variables</span></a></li>
+          <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Jets and Ramps</span></a></li>
+          <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Size and the Period</span></a></li>
+          <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>The Lemniscate on the Scales</span></a></li>
+          <li class="rh-toc-note"><a href="../21/"><span class="rh-toc-number">21</span><span>The Accounting</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../22/">The Vectors</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>Hermitian Spaces</span></a></li>
+          <li class="rh-toc-note"><a href="../23/"><span class="rh-toc-number">23</span><span>A Lift You Already Know</span></a></li>
+          <li class="rh-toc-note"><a href="../24/"><span class="rh-toc-number">24</span><span>Lifts</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../25/">The Construction</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Two Routes</span></a></li>
+          <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>Source Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Target Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../28/"><span class="rh-toc-number">28</span><span>The Poincaré Map</span></a></li>
+          <li class="rh-toc-note"><a href="../29/"><span class="rh-toc-number">29</span><span>Closing the Loop</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../30/">Inside the Lifts</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Translations That Do Not Commute</span></a></li>
+          <li class="rh-toc-note"><a href="../31/"><span class="rh-toc-number">31</span><span>The Weil Representation</span></a></li>
+          <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>The Kernel and the Lift</span></a></li>
+          <li class="rh-toc-note is-current"><a href="../33/" aria-current="page"><span class="rh-toc-number">33</span><span>Definite and Indefinite Lifts</span></a>
+            <ul class="rh-toc-sections">
+              <li><a href="#when-the-integral-is-a-sum">When the Integral Is a Sum</a></li>
+              <li><a href="#when-it-is-not">When It Is Not</a></li>
+              <li><a href="#why-the-two-roads-agree">Why the Two Roads Agree</a></li>
+              <li><a href="#designed-in-advance">Designed in Advance</a></li>
+            </ul></li>
+          <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>Steering the Weights</span></a></li>
+          <li class="rh-toc-note"><a href="../35/"><span class="rh-toc-number">35</span><span>Twisted Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>The Prime N</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../37/">The Seesaw</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../37/"><span class="rh-toc-number">37</span><span>The Hinge</span></a></li>
+          <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">38</span><span>One Step Up</span></a></li>
+          <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">39</span><span>Two Steps Make a Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">40</span><span>No New Denominators</span></a></li>
+          <li class="rh-toc-note"><a href="../41/"><span class="rh-toc-number">41</span><span>Back on the Top Road</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../42/">Looking Back</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../42/"><span class="rh-toc-number">42</span><span>What Is Proved and What Is Owed</span></a></li>
+          <li class="rh-toc-note"><a href="../43/"><span class="rh-toc-number">43</span><span>Words and Letters</span></a></li>
+          </ol>
+        </li>
+          </ol>
+        </details>
+        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+      </nav>
+      <main id="notes" class="prose rh-notes" tabindex="-1">
+<h2 class="rh-title"><span class="rh-title-number">33</span> Definite and Indefinite Lifts</h2>
+<section class="rh-section rh-lead">
+<p>The formula for a lift is the same on both roads: integrate a form against the kernel. What that integral <em>is</em> could hardly be more different. On the top road it is a finite sum that can be written out term by term. On the bottom road it is an integral that the proof never computes, not once. This note is about how much can still be known about something you never compute. It answers the first and third questions of <a href="../30/">Translations That Do Not Commute</a>, then previews why the two roads arrive at the same vectors, and ends with the plan that makes all of it possible.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="when-the-integral-is-a-sum">
+<h3 id="when-the-integral-is-a-sum">When the Integral Is a Sum</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../22/">Hermitian Spaces</a>: on a definite space there are finitely many lattice classes, and an automorphic form is a list of numbers, one for each class.</p></aside>
+<p>Take both spaces definite. Then the space <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math> comes down to a finite set of classes <span class="rh-nobreak"><math><mrow><msub><mi>L</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>L</mi><mn>2</mn></msub><mo separator="true">,</mo><mi>…</mi></mrow></math>,</span> and the integral in the lift is a sum:</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>lift</mtext><mspace width="0.1667em"></mspace><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><mfrac><mn>1</mn><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Aut</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>L</mi><mi>i</mi></msub><mi>|</mi></mrow></mfrac><mspace width="0.2778em"></mspace><msub><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mrow><mi mathvariant="normal">Ψ</mi><mspace></mspace></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>L</mi><mi>i</mi></msub><mo separator="true">,</mo><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.2778em"></mspace><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>L</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>That is the formula of <a href="../24/">Lifts</a>, with the entry <math><mrow><mi>J</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>L</mi><mi>i</mi></msub><mo separator="true">,</mo><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> of the table now given its real name, <span class="rh-nobreak"><math><mrow><msub><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mrow><mi mathvariant="normal">Ψ</mi><mspace></mspace></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>L</mi><mi>i</mi></msub><mo separator="true">,</mo><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> The factor <math><mrow><mn>1</mn><mi>/</mi><mi>|</mi><mspace width="0.1667em"></mspace><mi>Aut</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>L</mi><mi>i</mi></msub><mi>|</mi></mrow></math> is what “counted once” comes to for a lattice that has symmetries. So what is the entry?</p>
+<p>Unwind the definition of the kernel, using four things from the last two notes.</p>
+<ol class="rh-list">
+  <li>The pair <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo separator="true">,</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> stands for the two lattices <math><msub><mi>L</mi><mi>i</mi></msub></math> and <span class="rh-nobreak"><math><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math>,</span> and moving the datum by it moves the marker at the primes from the standard lattices to these (<a href="../32/">The Kernel and the Lift</a>). So the rational points that the datum sees are the maps from <math><msub><mi>L</mi><mi>i</mi></msub></math> into <span class="rh-nobreak"><math><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math>.</span></li>
+  <li>At the infinite places the datum <math><mrow><mi mathvariant="normal">Ψ</mi><mspace></mspace></mrow></math> is a polynomial <math><mi>P</mi></math> times the vacuum (<a href="../32/">The Kernel and the Lift</a>).</li>
+  <li>Summed over the rational points, the vacuum of a lattice is its theta function, as the bell curve summed at the integers was <math><mi>θ</mi></math> (<a href="../32/">The Kernel and the Lift</a>). Here it is the big theta of the lattice of maps from <math><msub><mi>L</mi><mi>i</mi></msub></math> to <span class="rh-nobreak"><math><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math>.</span></li>
+  <li>In the writing by theta functions the sum is “evaluate the theta function at <math><mn>0</mn></math>” (<a href="../32/">The Kernel and the Lift</a>), and a polynomial in front of the vacuum turns into derivatives (<a href="../31/">The Weil Representation</a>).</li>
+</ol>
+<p>Put together: a polynomial in the derivatives, applied to a big theta, at <span class="rh-nobreak"><math><mn>0</mn></math>.</span> That is a jet.</p>
+<aside class="rh-note rh-note--aside"><p>This is classical, and it goes back to work of Kashiwara and Vergne, Howe, and Gross. The proof checks it in the form it needs: the integral equals the finite sum, up to a constant.</p></aside>
+<div class="rh-box rh-box--theorem" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">The kernel between definite spaces</span></p>
+<p><math><mrow><msub><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mrow><mi mathvariant="normal">Ψ</mi><mspace></mspace></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>L</mi><mi>i</mi></msub><mo separator="true">,</mo><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is a jet of the big theta function of the lattice of maps from <math><msub><mi>L</mi><mi>i</mi></msub></math> to <span class="rh-nobreak"><math><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math>.</span> The polynomial of the datum says which jet.</p>
+</div>
+<aside class="rh-note rh-note--aside"><p>Two polynomials meet in an entry: the value of the form, in variables of its own, and the polynomial of the datum, fixed once for the lift by the weights on the two sides. The value of a source form is what carries the order <math><mi>a</mi></math> (<a href="../24/">Lifts</a>).</p></aside>
+<p>A detail we have been skating over: the value of a form at a class is itself a polynomial, so an entry of the table is really a small table of jets, one for each pair of coefficients, the one going in and the one coming out. The pairing of <a href="../31/">The Weil Representation</a> is what makes “polynomial against polynomial” a number.</p>
+<p>So the table of <a href="../24/">Lifts</a> was the truth, and now we know where it comes from. That answers the first question of <a href="../30/">Translations That Do Not Commute</a>. Everything the Tools proved about jets applies to every entry:</p>
+<ul class="rh-list">
+  <li>inert primes divide it, along the ramps of <a href="../18/">Jets and Ramps</a>;</li>
+  <li>its size is known exactly, through the Gaussian norm and the period <math><mrow><mi mathvariant="normal">Ω</mi><mspace></mspace></mrow></math> of <a href="../19/">Size and the Period</a>.</li>
+</ul>
+<p>A chain of lifts between definite spaces is a product of such tables, and each table brings the divisibility once more. That is why the top road exists.</p>
+<p>It is easy to mix up two kinds of “many” at this point.</p>
+<div class="rh-box rh-box--careful" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Careful</span></p>
+<p>The little thetas inside a big theta handle the many variables of one lattice of maps (<a href="../17/">Thetas in Many Variables</a>). They do not handle the many vectors. The Gram determinant has about <math><mi>D</mi></math> vectors, and each of them is sent through the lift separately. The table is the same for all of them.</p>
+</div>
+</section>
+
+<section class="rh-section" aria-labelledby="when-it-is-not">
+<h3 id="when-it-is-not">When It Is Not</h3>
+<p>Now let the first space be indefinite, like <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>0</mn></msub></math>.</span></p>
+<aside class="rh-note rh-note--aside"><p>The classical picture: a lattice in the plane, up to scaling and rotation, is spanned by <math><mn>1</mn></math> and a point <math><mi>τ</mi></math> of the upper half plane. So the lattices form a surface, not a list.</p></aside>
+<p>The classes no longer form a finite list. The turned positions of a lattice form a continuum, as the lattices in the plane do, and an automorphic form is a function on that continuum. The lift is a genuine integral over it. The kernel is no longer a table of jets either: at the infinite places the group cannot be confined to a bounded region, and the datum gets stretched without limit as <math><mi>g</mi></math> runs off.</p>
+<p>Nobody can evaluate that integral, and the proof does not try.</p>
+<div class="rh-box rh-box--analogy" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Analogy</span></p>
+<p>A letter passing through a chain of post offices. You cannot read it on the way. But every office stamps the envelope, so you know where it has been. And at the last office it is opened and compared with a copy that came by an open road.</p>
+</div>
+<aside class="rh-note rh-note--aside"><p>“Period” in these notes: the period <math><mrow><mi mathvariant="normal">Ω</mi><mspace></mspace></mrow></math> of <a href="../19/">Size and the Period</a> is the scale of a lattice. From <a href="../28/">The Poincaré Map</a> on, a period of a form is an integral of the form over a smaller group, like the Bessel period. Here it is the second sense.</p></aside>
+<p>Here is what the proof does know about the lifts of the bottom road. That answers the third question of <a href="../30/">Translations That Do Not Commute</a>.</p>
+<ol class="rh-list">
+  <li><strong>The address of each output.</strong> Which kind of form comes out of each lift: its type at the infinite places and its level at the primes, in the sense of <a href="../27/">Target Forms</a>. <a href="../34/">Steering the Weights</a> says how the types are kept on course.</li>
+  <li><strong>The length of the whole chain, up to one constant.</strong> Going up the whole chain and back down (<a href="../32/">The Kernel and the Lift</a>) is compared with <math><mi>m</mi></math> simpler lifts, one for each step: the single lifts that the lower bound of <a href="../29/">Closing the Loop</a> breaks into. The steps of the chain go between spaces of different dimensions, so their lengths do not simply multiply, and they are not known one at a time. And one constant, the same for the plain chain and for each of its twisted variants of <a href="../35/">Twisted Lifts</a>, is never computed. <a href="../35/">Twisted Lifts</a> shows how the proof lives with that.</li>
+  <li><strong>What happens to periods.</strong> A period of a lift, the lift integrated over a smaller group, can be rewritten as a period of the form that was lifted. The next section shows how.</li>
+  <li><strong>The final values.</strong> After the last lift the space is definite, and the seesaw identity of <a href="../29/">Closing the Loop</a> says that the result is a constant times what came along the top road. The values at the end are sums of jets after all.</li>
+</ol>
+<div class="rh-box rh-box--idea" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Idea</span> <span class="rh-box-title">Know the ends, not the middle</span></p>
+<p>The proof knows where each lift on the bottom road lands, how the length of the whole chain compares with that of a variant, and what the chain equals at the very end. It never knows a single value in between, and it never needs one.</p>
+</div>
+</section>
+
+<section class="rh-section" aria-labelledby="why-the-two-roads-agree">
+<h3 id="why-the-two-roads-agree">Why the Two Roads Agree</h3>
+<p>Items 3 and 4 are one story, and it answers the question of <a href="../25/">Two Routes</a>: why would two different roads end at the same vectors? This section is a preview. The Seesaw part, from <a href="../37/">The Hinge</a> to <a href="../40/">No New Denominators</a>, gives the proof; here is its shape, and the smallest case worked through.</p>
+<p>The proof is called unfolding, the word of <a href="../28/">The Poincaré Map</a> and <a href="../29/">Closing the Loop</a>. Each of its moves changes the order in which two things are integrated or summed, and none of them evaluates anything. One of these moves we already have: the adjoint trick of <a href="../32/">The Kernel and the Lift</a>. The other is a trade of periods, and it is the same kind of swap.</p>
+<p><strong>One trade.</strong> Suppose one space of maps carries two dual pairs, nested crosswise: a group <math><mi>G</mi></math> with a smaller group <math><mi>H</mi></math> inside it on one side, and a group <math><msup><mi>G</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> inside a larger <math><msup><mi>H</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math> on the other, with <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><msup><mi>G</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> one dual pair and <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>H</mi><mo separator="true">,</mo><msup><mi>H</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> the other. Both pairs act on the same space of maps, so they share one kernel. Take a form <math><msup><mi>F</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> on <math><msup><mi>G</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> and a form <math><mi>f</mi></math> on <span class="rh-nobreak"><math><mi>H</mi></math>.</span> Lift <math><msup><mi>F</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> up to <math><mi>G</mi></math> and integrate it against <math><mi>f</mi></math> over the smaller group <span class="rh-nobreak"><math><mi>H</mi></math>:</span> that is a period of a lift. Written out, it is a double integral over <math><mi>H</mi></math> and <math><msup><mi>G</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> of the kernel against <math><mi>f</mi></math> and <span class="rh-nobreak"><math><msup><mi>F</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math>.</span> Do the integral over <math><mi>H</mi></math> first instead, and what comes out is the lift of <math><mi>f</mi></math> to <span class="rh-nobreak"><math><msup><mi>H</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math>,</span> read on <span class="rh-nobreak"><math><msup><mi>G</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math>:</span></p>
+<div class="ui-equation rh-key" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">⟨</mo><mo form="prefix" stretchy="false">(</mo><mtext>lift</mtext><mspace width="0.1667em"></mspace><msup><mi>F</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo form="postfix" stretchy="false">)</mo><msub><mi>|</mi><mi>H</mi></msub><mo separator="true">,</mo><mtext> </mtext><mi>f</mi><msub><mrow><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">⟩</mo><mrow></mrow></mrow><mi>H</mi></msub><mo>=</mo><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">⟨</mo><msup><mi>F</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo separator="true">,</mo><mtext> </mtext><mo form="prefix" stretchy="false">(</mo><mtext>lift</mtext><mspace width="0.1667em"></mspace><mi>f</mi><mo form="postfix" stretchy="false">)</mo><msub><mi>|</mi><msup><mi>G</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></msub><msub><mrow><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">⟩</mo><mrow></mrow></mrow><msup><mi>G</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></msub></mrow></math></div>
+<p>Rows against columns again. The diagram of the four groups looks like a seesaw, which is where the name comes from (<a href="../37/">The Hinge</a>).</p>
+<aside class="rh-note rh-note--recall"><p>From <a href="../25/">Two Routes</a>: <math><msub><mi>Y</mi><mi>j</mi></msub></math> is <math><msub><mi>X</mi><mi>j</mi></msub></math> plus a string of <math><mrow><mi>m</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>j</mi></mrow></math> vectors, and <math><msub><mi>Y</mi><mi>m</mi></msub></math> is <math><msub><mi>X</mi><mi>m</mi></msub></math> with one basis vector left out.</p></aside>
+<p><strong>The smallest chain, <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow></math>.</span></strong> The real <math><mi>m</mi></math> is about <span class="rh-nobreak"><math><msqrt><mrow><mi>x</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></math>,</span> but two lifts are enough to see the top road appear. The spaces are these.</p>
+<ul class="rh-list">
+  <li><span class="rh-nobreak"><math><msub><mi>X</mi><mn>0</mn></msub></math>,</span> <span class="rh-nobreak"><math><msub><mi>X</mi><mn>1</mn></msub></math>,</span> <span class="rh-nobreak"><math><msub><mi>X</mi><mn>2</mn></msub></math>:</span> the definite spaces of the top road.</li>
+  <li><span class="rh-nobreak"><math><msub><mi>Y</mi><mn>0</mn></msub></math>:</span> <math><msub><mi>X</mi><mn>0</mn></msub></math> plus a string of one vector, <span class="rh-nobreak"><math><mi>z</mi></math>,</span> of length <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mi>N</mi></mrow></math>.</span> (Here <math><mi>z</mi></math> is a vector, not a complex variable.)</li>
+  <li><span class="rh-nobreak"><math><msub><mi>Y</mi><mn>1</mn></msub></math>:</span> <math><msub><mi>X</mi><mn>1</mn></msub></math> itself, with an empty string.</li>
+  <li><span class="rh-nobreak"><math><msub><mi>Y</mi><mn>2</mn></msub></math>:</span> <math><msub><mi>X</mi><mn>2</mn></msub></math> with one basis vector left out.</li>
+</ul>
+<p>Take a source form <math><mi>φ</mi></math> on <math><msub><mi>X</mi><mn>0</mn></msub></math> and any form <math><msub><mi>F</mi><mn>2</mn></msub></math> on <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>2</mn></msub></math>.</span> We want the number <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>Bot</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><msub><mi>F</mi><mn>2</mn></msub><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow></math>,</span> where <math><mrow><mi>Bot</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> is the chain of lifts of the bottom road and <span class="rh-nobreak"><math><mrow><mi>Top</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math>,</span> below, that of the top road.</p>
+<ol class="rh-list">
+  <li><strong>Down, by the adjoint trick.</strong> Bring <math><msub><mi>F</mi><mn>2</mn></msub></math> down twice: <math><msub><mi>F</mi><mn>1</mn></msub></math> is its descent to <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>1</mn></msub></math>,</span> and <math><msub><mi>F</mi><mn>0</mn></msub></math> the descent of <math><msub><mi>F</mi><mn>1</mn></msub></math> to <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>0</mn></msub></math>.</span> Moving the two lifts across the pairing gives <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>P</mi><mi>φ</mi><mo separator="true">,</mo><msub><mi>F</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow></math>.</span></li>
+  <li><strong>The Poincaré map.</strong> Pairing with <math><mrow><mi>P</mi><mi>φ</mi></mrow></math> gives the Bessel period of <math><msub><mi>F</mi><mn>0</mn></msub></math> against <math><mi>φ</mi></math> (<a href="../28/">The Poincaré Map</a>). With a string of one vector there are no pushes, so here the Bessel period is simply <math><msub><mi>F</mi><mn>0</mn></msub></math> integrated against <math><mi>φ</mi></math> over the copy of <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> inside <span class="rh-nobreak"><math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></li>
+  <li><strong>One swap.</strong> <math><msub><mi>F</mi><mn>0</mn></msub></math> is the descent of <span class="rh-nobreak"><math><msub><mi>F</mi><mn>1</mn></msub></math>,</span> so its period over <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is a double integral, over <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and over <span class="rh-nobreak"><math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> of one kernel against <math><mi>φ</mi></math> and <span class="rh-nobreak"><math><msub><mi>F</mi><mn>1</mn></msub></math>.</span> <math><msub><mi>Y</mi><mn>0</mn></msub></math> is <math><msub><mi>X</mi><mn>0</mn></msub></math> plus the line of <span class="rh-nobreak"><math><mi>z</mi></math>,</span> and the kernel of an orthogonal sum is the product of the kernels. The symmetries of <math><msub><mi>X</mi><mn>0</mn></msub></math> leave the line alone. So the kernel is the kernel from <math><msub><mi>X</mi><mn>0</mn></msub></math> to <math><msub><mi>Y</mi><mn>1</mn></msub></math> times a theta function of the line of <math><mi>z</mi></math> with <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>1</mn></msub></math>.</span> Do the integral over <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> first. Out comes <math><mi>φ</mi></math> lifted from <math><msub><mi>X</mi><mn>0</mn></msub></math> to <span class="rh-nobreak"><math><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub></mrow></math>,</span> times that theta function. So the number is <math><msub><mi>F</mi><mn>1</mn></msub></math> paired with (<math><mi>φ</mi></math> lifted to <span class="rh-nobreak"><math><msub><mi>X</mi><mn>1</mn></msub></math>)</span> times (a theta function). The first lift of the top road has appeared.</li>
+  <li><strong>Up, by the adjoint trick, and one more swap.</strong> <math><msub><mi>F</mi><mn>1</mn></msub></math> is the descent of <span class="rh-nobreak"><math><msub><mi>F</mi><mn>2</mn></msub></math>,</span> so the number is <math><msub><mi>F</mi><mn>2</mn></msub></math> paired with the lift of that product from <math><msub><mi>X</mi><mn>1</mn></msub></math> to <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>2</mn></msub></math>.</span> Multiplying by a theta function of a line and then lifting into <math><msub><mi>Y</mi><mn>2</mn></msub></math> is the same as lifting into the line plus <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>2</mn></msub></math>,</span> and then reading the result on <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>2</mn></msub></math>:</span> the kernel of an orthogonal sum is the product of the kernels. And the line of <span class="rh-nobreak"><math><mi>z</mi></math>,</span> with the sign of its length turned, has length <span class="rh-nobreak"><math><mi>N</mi></math>.</span> So <math><mrow><mi>z</mi><mi>/</mi><msub><mi>π</mi><mi>N</mi></msub></mrow></math> has length <span class="rh-nobreak"><math><mn>1</mn></math>,</span> where <math><msub><mi>π</mi><mi>N</mi></msub></math> is the number of <math><mi>E</mi></math> with <math><mrow><msub><mi>π</mi><mi>N</mi></msub><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub><mo>=</mo><mi>N</mi></mrow></math> (<a href="../36/">The Prime N</a>), and the line together with <math><msub><mi>Y</mi><mn>2</mn></msub></math> is a copy of <math><msub><mi>X</mi><mn>2</mn></msub></math> (<a href="../39/">Two Steps Make a Lift</a>).</li>
+</ol>
+<p>Step 3 is the trade of periods above, with the symmetries of the line left out. The full trade would also average over them, and the proof does not need to (<a href="../39/">Two Steps Make a Lift</a>).</p>
+<figure class="rh-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="The seesaw for the smallest chain. On the left, the group of Y 0 stands above the group of X 0 times the group of the line of z, which it contains. On the right, two copies of the group of Y 1 stand above one copy, which sits inside them as the pairs of equal elements. Two slanted lines cross in the middle: the group of Y 0 is paired with the group of Y 1, and the group of X 0 times that of the line is paired with the two copies.">
+  <g class="fig-ink" stroke-width="1.3" fill="none">
+    <line x1="170" y1="78" x2="170" y2="176"/>
+    <line x1="470" y1="78" x2="470" y2="176"/>
+  </g>
+  <g class="fig-accent" stroke-width="1.8" fill="none">
+    <line x1="214" y1="70" x2="426" y2="186"/>
+    <line x1="292" y1="186" x2="402" y2="72"/>
+  </g>
+  <g font-size="19" text-anchor="middle" class="fig-math">
+    <text x="170" y="62">U(Y₀)</text>
+    <text x="170" y="208">U(X₀) × U(line of z)</text>
+    <text x="470" y="62">U(Y₁) × U(Y₁)</text>
+    <text x="470" y="208">U(Y₁)</text>
+  </g>
+  <g font-size="15" class="fig-muted">
+    <text x="154" y="132" text-anchor="end">contains</text>
+    <text x="486" y="132" text-anchor="start">contains</text>
+    <text x="320" y="246" text-anchor="middle">each slanted line is a dual pair</text>
+  </g>
+</svg>
+<figcaption>The seesaw of step 3. On the left <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> contains <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> times the symmetries of the line of <span class="rh-nobreak"><math><mi>z</mi></math>.</span> On the right two copies of <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> contain one copy. The slanted lines are the two dual pairs.</figcaption>
+</figure>
+<p>What is left is <math><msub><mi>F</mi><mn>2</mn></msub></math> paired with <math><mi>φ</mi></math> lifted along the top road, <span class="rh-nobreak"><math><mrow><msub><mi>X</mi><mn>0</mn></msub><mo>→</mo><msub><mi>X</mi><mn>1</mn></msub><mo>→</mo><msub><mi>X</mi><mn>2</mn></msub></mrow></math>,</span> and read on <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>2</mn></msub></math>.</span> Since <math><msub><mi>F</mi><mn>2</mn></msub></math> was any form at all, the two outputs are equal, up to a constant. That is the seesaw identity, <span class="rh-nobreak"><math><mrow><mi>Bot</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>c</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><mspace width="0.1667em"></mspace><mspace width="0.1667em"></mspace><mi>Top</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> for <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow></math>.</span></p>
+<p>This preview swept three things under the rug, and <a href="../37/">The Hinge</a> to <a href="../40/">No New Denominators</a> lift it. The lattices at the primes above <math><mi>N</mi></math> tie the line of <math><mi>z</mi></math> to <span class="rh-nobreak"><math><msub><mi>X</mi><mn>0</mn></msub></math>,</span> so the kernels do not quite split as products there. That is where the ramified condition comes in. The division by powers of <math><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub></math> comes from step 4, where <math><mrow><mi>z</mi><mi>/</mi><msub><mi>π</mi><mi>N</mi></msub></mrow></math> becomes a basis vector of <math><msub><mi>X</mi><mn>2</mn></msub></math> (<a href="../39/">Two Steps Make a Lift</a>, <a href="../41/">Back on the Top Road</a>). For a longer chain the string has hyperbolic pairs and the Bessel period has pushes and a generic wave, so each step must first sort the kernel by waves (<a href="../38/">One Step Up</a>). And two steps at a time use up one hyperbolic pair of the string and produce one pair of lifts on the top road (<a href="../39/">Two Steps Make a Lift</a>), which is why a chain of <math><mi>m</mi></math> lifts starts with a string of <math><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></math> vectors.</p>
+<div class="rh-box rh-box--idea" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Idea</span> <span class="rh-box-title">Nothing was computed</span></p>
+<p>Every step swapped the order of two integrations: as the adjoint trick on the way down, and as swaps of the same kind on the way up. No integral was evaluated.</p>
+</div>
+</section>
+
+<section class="rh-section" aria-labelledby="designed-in-advance">
+<h3 id="designed-in-advance">Designed in Advance</h3>
+<p>So the two roads use one machine in two regimes: on the top road a finite sum against a table of jets, where everything is computed; on the bottom road an integral that is never computed, where only the ends are known. The bottom road gets away with knowing so little because nothing on it is left to chance. The whole route is laid out beforehand, the way the stations and platforms of a journey with connections are printed before you leave home.</p>
+<p>For each of the <math><mi>m</mi></math> lifts, on each road, four things are fixed beforehand:</p>
+<ol class="rh-list">
+  <li>the two spaces (<a href="../25/">Two Routes</a>);</li>
+  <li>the type that the forms have at that stage (<a href="../27/">Target Forms</a>, <a href="../34/">Steering the Weights</a>);</li>
+  <li>the character of the lift (<a href="../32/">The Kernel and the Lift</a>), which the twists of <a href="../35/">Twisted Lifts</a> turn;</li>
+  <li>the datum at each prime, and above all, on the top road, at the prime <math><mi>N</mi></math> (<a href="../36/">The Prime N</a>).</li>
+</ol>
+<p>On the top road the plan could be checked as we go, because everything there is computed. On the bottom road it cannot. The plan has to be right because of theorems: the block rule of <a href="../34/">Steering the Weights</a> is what guarantees that the types come out as designed.</p>
+<p>And the plan is what keeps the four promises of <a href="../25/">Two Routes</a>, the things a lift must do to carry vectors for a Gram determinant:</p>
+<ul class="rh-list">
+  <li><strong>Keep them integral</strong> and <strong>add divisibility</strong>: kept on the top road, where every entry is a sum of jets, and carried to the bottom road by the seesaw identity.</li>
+  <li><strong>Leave the volume measurable</strong>: the length of the whole chain is known up to one constant, and twisting cancels that constant (<a href="../35/">Twisted Lifts</a>).</li>
+  <li><strong>Keep them independent</strong>: that is the lower bound, Theorem C of <a href="../29/">Closing the Loop</a>, proved for the target forms where the bottom road begins.</li>
+</ul>
+</section>
+<aside class="rh-questions" aria-label="Questions and answers">
+<dl>
+<dt>What is a lift between two definite spaces, concretely?</dt>
+<dd>A finite sum over lattice classes against a table of numbers. Unwinding the kernel, each entry is a polynomial in the derivatives applied to the big theta function of the lattice of maps, at <span class="rh-nobreak"><math><mn>0</mn></math>:</span> a jet. So the divisibility and the sizes from the Tools apply to every entry.</dd>
+<dt>What does the proof know about the lifts on the bottom road, which it never computes?</dt>
+<dd>The type and level of what comes out of each lift, the length of the whole chain up to one constant, how periods move through a lift, and the values at the very end. It never knows a single value in between.</dd>
+<dt>What is a trade of periods?</dt>
+<dd>Two dual pairs share one space of maps, nested crosswise. A period of a lift, integrated over the smaller group, is a double integral of the shared kernel. Doing the two integrals in the other order gives the pairing of the original form with a lift for the other pair. It is the same swap as the adjoint trick.</dd>
+<dt>In the chain with <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow></math>,</span> where does the top road appear?</dt>
+<dd>After the two lifts have been moved across as descents and the Poincaré map has turned the pairing into an integral over <span class="rh-nobreak"><math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> one swap turns that integral into <math><mi>φ</mi></math> lifted from <math><msub><mi>X</mi><mn>0</mn></msub></math> to <span class="rh-nobreak"><math><msub><mi>X</mi><mn>1</mn></msub></math>,</span> times a theta function of the line of <span class="rh-nobreak"><math><mi>z</mi></math>.</span> Lifting that product to <math><msub><mi>Y</mi><mn>2</mn></msub></math> is the second top-road lift, into <span class="rh-nobreak"><math><msub><mi>X</mi><mn>2</mn></msub></math>,</span> read on <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>2</mn></msub></math>,</span> because the line of <math><mi>z</mi></math> and <math><msub><mi>Y</mi><mn>2</mn></msub></math> together make <span class="rh-nobreak"><math><msub><mi>X</mi><mn>2</mn></msub></math>.</span></dd>
+<dt>Why is it not a disaster that the integral is unknown?</dt>
+<dd>The forms with a given type and level form a finite-dimensional space. So the output of each lift is some vector in a space whose address is known, and the address is decided by the settings of the lift, which were fixed in advance.</dd>
+</dl>
+</aside>
+<nav class="rh-pager" aria-label="Notes before and after"><a class="rh-pager-previous" rel="prev" href="../32/"><span aria-hidden="true">←</span> The Kernel and the Lift</a><a class="rh-pager-next" rel="next" href="../34/">Steering the Weights <span aria-hidden="true">→</span></a></nav>
+      </main>
+    </div>
+  </body>
+</html>

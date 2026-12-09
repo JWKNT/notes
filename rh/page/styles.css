@@ -1,0 +1,206 @@
+/* Riemann hypothesis notes: one page per note, laid out like a book page. The content uses
+   the same frame as the masthead. On a wide screen the list of notes sits in the left margin
+   and reminders, meanings of terms, asides and small drawings sit in the right margin; on a
+   narrow screen the list folds away above the text and the margin notes join the text.
+   Definitions, theorems, ideas, examples, analogies and cautions are set in boxes of their
+   own. The shared theme owns the colours and the frame.
+
+   Type: text and formulas use one family, STIX Two, so a letter looks the same in a sentence
+   and in a formula. The fonts come from the reader's system when it has them, and from fonts/ when it
+   does not; the theme's own reading and math fonts are the fallback. */
+@font-face { font-family: "STIX Two Text"; src: local("STIX Two Text"), local("STIXTwoText"), url(fonts/stix-two-text.woff) format("woff"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "STIX Two Text"; src: local("STIX Two Text Italic"), local("STIXTwoText-Italic"), url(fonts/stix-two-text-italic.woff) format("woff"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "STIX Two Math"; src: local("STIX Two Math"), local("STIXTwoMath"), url(fonts/stix-two-math.woff) format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  --rh-text: "STIX Two Text", "STIXTwoText", "STIX Two Math", var(--reading);
+  --rh-math: "STIX Two Math", "STIXTwoMath", var(--math);
+  --rh-toc: 13.5rem;
+  --rh-gap: 2.75rem;
+  --rh-margin: 15rem;
+}
+.site-title a { color: inherit; text-decoration: none; }
+.rh-shell { width: var(--site-frame-width, min(74rem, calc(100% - 5rem))); margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.25rem) 0 4rem; }
+
+/* The text column. */
+.rh-notes { max-width: 40rem; font-family: var(--rh-text); font-size: 1.1875rem; line-height: 1.58; font-variant-numeric: oldstyle-nums; }
+.rh-notes :is(h2, h3) { font-family: var(--rh-text); font-variant-numeric: lining-nums; }
+.rh-notes p { margin: 0 0 1rem; }
+.rh-notes math { font-family: var(--rh-math); font-size: 1em; font-variant-numeric: normal; }
+.rh-notes .ui-equation { margin: 1.05rem 0 1.25rem; }
+.rh-notes .ui-equation math { font-size: 1.06em; }
+.rh-notes strong { font-weight: 600; }
+.rh-nobreak { white-space: nowrap; }
+/* A bar over a formula, as in a complex conjugate. Browsers do not draw the element the typesetter writes for it, so the bar is drawn here. */
+.rh-notes menclose.tml-overline { padding: .1em 0 0; border-top: .065em solid; }
+
+/* The title of the note, with its number hanging in the gutter on a wide screen. */
+.rh-title { position: relative; margin: 0 0 1.1rem; font-size: clamp(1.9rem, 3.4vw, 2.45rem); font-weight: 600; line-height: 1.12; letter-spacing: -.015em; }
+.rh-title-number { color: var(--faint); font-weight: 400; margin-right: .35em; }
+
+/* The first note of a part opens with the part's name and what the part covers. */
+.rh-part { margin: 0 0 2.4rem; padding: .95rem 0 .15rem; border-block: 1px solid var(--line-strong); scroll-margin-top: 1.5rem; }
+.rh-notes .rh-part-head { margin: 0 0 .45rem; line-height: 1.3; text-align: left; }
+.rh-part-number { margin-right: .6em; color: var(--muted); font-size: .84em; font-variant: small-caps; font-variant-numeric: lining-nums; letter-spacing: .07em; text-transform: lowercase; }
+.rh-part-name { font-size: 1.17em; font-weight: 600; }
+.rh-notes .rh-part > p:not(.rh-part-head) { color: var(--muted-strong); font-size: .95em; line-height: 1.5; }
+
+/* The opening paragraphs say where the story stands; they are set a little larger. */
+.rh-lead { padding: 0 0 .6rem; }
+.rh-lead > p { font-size: 1.08em; line-height: 1.52; color: var(--muted-strong); }
+.rh-lead > p:first-child::first-letter { color: var(--ink); }
+
+/* Sections. */
+.rh-section { scroll-margin-top: 1.5rem; }
+.rh-section:not(.rh-lead) { padding: 1.5rem 0 .55rem; border-top: 1px solid var(--line); }
+.rh-section h3 { margin: 0 0 .8rem; font-size: 1.42rem; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.rh-list { margin: 0 0 1rem; padding-left: 1.5em; }
+.rh-list li { margin: .28rem 0; padding-left: .2em; }
+.rh-list li::marker { color: var(--muted); font-variant-numeric: lining-nums; }
+
+/* A formula the story rests on: a rule in the accent colour marks it. */
+.rh-notes .ui-equation.rh-key { padding: .85rem 1rem; border-left: 3px solid var(--site-accent, var(--blue)); background: var(--site-accent-soft, var(--surface-blue)); }
+
+/* A note beside the text. A reminder of an earlier note has a rule at its left; the meaning
+   of a term starts with the term in bold under a short rule; an aside has no rule and is set
+   in italics; a small drawing fills the width of the margin. */
+.rh-note { margin: 0 0 1rem; padding: .1rem 0 .1rem .9rem; border-left: 2px solid var(--line-strong); color: var(--muted-strong); font-size: .86em; line-height: 1.45; }
+.rh-notes .rh-note p { margin: 0; }
+.rh-note math { font-size: .98em; }
+.rh-note--term { border-left-color: var(--ink); }
+.rh-note--term strong { color: var(--ink); }
+.rh-note--aside { border-left-style: dotted; font-style: italic; }
+.rh-note--aside :is(math, em) { font-style: normal; }
+.rh-note--figure { border-left: 0; padding-left: 0; max-width: 21rem; margin-inline: auto; }
+.rh-note--figure .rh-figure { margin: .4rem 0 .2rem; }
+.rh-note--figure figcaption { font-size: 1em; }
+
+/* Boxes. Each kind has its own look, so a reader can tell a definition from a theorem, an
+   idea, an example, an analogy or a caution before reading a word of it. */
+.rh-box { margin: 1.2rem 0 1.35rem; padding: .8rem 1.1rem .1rem; }
+.rh-notes .rh-box-head { margin: 0 0 .3rem; color: var(--muted); font-size: .84em; line-height: 1.3; letter-spacing: .07em; font-variant: small-caps; font-variant-numeric: lining-nums; text-transform: lowercase; text-align: left; }
+.rh-box-title { margin-left: .3em; color: var(--ink); font-size: 1.17em; font-weight: 600; font-variant: normal; letter-spacing: 0; text-transform: none; }
+.rh-box > :last-child { margin-bottom: .75rem; }
+.rh-notes .rh-box .ui-equation { margin: .7rem 0 .9rem; }
+/* A definition: a heavy rule at the left, nothing else. */
+.rh-box--definition { padding-block: .15rem 0; border-left: 3px solid var(--ink); }
+.rh-box--definition > :last-child { margin-bottom: .2rem; }
+.rh-box--definition .rh-box-kind { color: var(--ink); }
+/* A theorem: a frame on a tinted ground. */
+.rh-box--theorem { border: 1px solid var(--line-strong); background: var(--surface); }
+.rh-box--theorem .rh-box-kind { color: var(--ink); font-weight: 600; }
+/* An idea: the accent colour, like a formula the story rests on. */
+.rh-box--idea { border-left: 3px solid var(--site-accent, var(--blue)); background: var(--site-accent-soft, var(--surface-blue)); }
+.rh-box--idea .rh-box-kind { color: var(--site-accent, var(--blue)); font-weight: 600; }
+/* An example: set in from the left and a little smaller. */
+.rh-box--example { margin-left: 1.1rem; padding: .1rem 0 0 1rem; border-left: 1px solid var(--line-strong); font-size: .95em; }
+.rh-box--example > :last-child { margin-bottom: .2rem; }
+/* An analogy: a dashed frame with round corners. */
+.rh-box--analogy { border: 1px dashed var(--line-strong); border-radius: .7rem; }
+.rh-box--analogy .rh-box-kind { color: var(--tone-plum, var(--muted)); }
+/* A caution: an ochre rule and ground. */
+.rh-box--careful { border-left: 3px solid var(--tone-ochre, var(--line-strong)); background: color-mix(in srgb, var(--tone-ochre, var(--line-strong)) 9%, var(--paper)); }
+.rh-box--careful .rh-box-kind { color: var(--tone-ochre, var(--ink)); font-weight: 600; }
+/* A recap: rules above and below, the full width of the column. */
+.rh-box--recap { padding-inline: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-strong); font-size: .96em; }
+.rh-box--recap .rh-box-kind { color: var(--ink); }
+
+/* Drawings. */
+.rh-figure { margin: 1.3rem 0 1.5rem; }
+.rh-figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rh-figure figcaption { margin-top: .55rem; color: var(--muted-strong); font-size: .86em; line-height: 1.45; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.rh-figure text { font-family: var(--rh-text); fill: currentColor; }
+.rh-figure .fig-math { font-family: var(--rh-math); font-style: italic; }
+.rh-figure .fig-symbol { font-family: var(--rh-math); }
+.rh-figure .fig-muted, .rh-figure .fig-muted text { fill: var(--muted); }
+.rh-figure .fig-accent-text, .rh-figure .fig-accent-text text { fill: var(--site-accent, var(--blue)); }
+.rh-figure .fig-ink { stroke: var(--ink); }
+.rh-figure .fig-line { stroke: var(--line-strong); }
+.rh-figure .fig-faint { stroke: var(--line); }
+.rh-figure .fig-accent { stroke: var(--site-accent, var(--blue)); }
+.rh-figure .fig-fill-accent { fill: var(--site-accent, var(--blue)); }
+.rh-figure .fig-fill-soft { fill: var(--site-accent-soft, var(--surface-blue)); }
+.rh-figure .fig-fill-ink { fill: var(--ink); }
+.rh-figure .fig-fill-paper { fill: var(--paper); }
+.rh-figure .fig-fill-surface { fill: var(--surface); }
+
+/* The questions and answers at the end of a page. */
+.rh-questions { margin: 1.6rem 0 0; padding: 1rem 1.25rem; border: 1px solid var(--line-strong); background: var(--surface); font-size: .95em; }
+.rh-questions dl { margin: 0; }
+.rh-questions dt { margin: 0 0 .15rem; color: var(--ink); font-weight: 600; text-wrap: pretty; }
+.rh-questions dd { margin: 0 0 .85rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.rh-questions dd:last-child { margin-bottom: 0; }
+
+/* The notes before and after this one. */
+.rh-pager { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 1.6rem; font-size: .95em; }
+.rh-pager a { color: var(--muted-strong); text-decoration: none; }
+.rh-pager a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); }
+.rh-pager-next { margin-left: auto; text-align: right; }
+
+/* The list of notes: groups, then a number and a name for each note. The note in view
+   also lists its sections. */
+.rh-toc { font: var(--text-ui)/1.4 var(--rh-text); font-variant-numeric: lining-nums tabular-nums; }
+.rh-toc ol, .rh-toc ul { margin: 0; padding: 0; list-style: none; }
+.rh-toc summary { padding: 0 0 .5rem; color: var(--muted-strong); font: inherit; }
+.rh-toc-part + .rh-toc-part { margin-top: .9rem; }
+.rh-toc-part-name { display: block; margin: 0 0 .25rem .7rem; color: var(--muted); font-variant: small-caps; letter-spacing: .06em; text-transform: lowercase; }
+.rh-toc-note { border-left: 2px solid transparent; padding: .14rem 0 .14rem .7rem; }
+.rh-toc-note.is-current { border-left-color: var(--ink); }
+.rh-toc-note > a { display: grid; grid-template-columns: 1.55rem 1fr; }
+.rh-toc-number { color: var(--faint); }
+.rh-toc a { color: var(--muted-strong); text-decoration: none; text-align: left; }
+.rh-toc a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); }
+.rh-toc a.rh-toc-part-name { color: var(--muted); }
+.rh-toc a.rh-toc-part-name:hover { color: var(--ink); }
+.rh-toc .is-current > a { color: var(--ink); font-weight: 600; }
+.rh-toc .is-current .rh-toc-number { color: var(--muted); font-weight: 400; }
+.rh-toc-sections { margin: .2rem 0 .35rem 1.55rem !important; }
+.rh-toc-sections li { margin: .16rem 0; font-size: .95em; }
+
+/* On a narrow screen the folded list of notes already ends in a rule, so the part's own top rule goes. */
+@media (max-width: 61.99rem) { .rh-part { padding-top: 0; border-top: 0; } }
+@media (min-width: 62rem) {
+  .rh-shell { display: grid; grid-template-columns: var(--rh-toc) minmax(0, 40rem); column-gap: var(--rh-gap); align-items: start; }
+  .rh-toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); margin-left: -.7rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .rh-toc summary { display: none; }
+}
+/* Room for the right margin: reminders leave the text and sit beside it. */
+@media (min-width: 72rem) {
+  :root { --rh-toc: 12rem; --rh-gap: 2.25rem; --rh-margin: 12.5rem; }
+  .rh-shell { grid-template-columns: var(--rh-toc) minmax(0, 40rem) var(--rh-margin); }
+  .rh-note { float: right; clear: right; width: var(--rh-margin); margin: .25rem calc(-1 * (var(--rh-margin) + var(--rh-gap))) 1rem 0; padding: 0 0 0 .8rem; font-size: .8em; }
+}
+@media (min-width: 79rem) {
+  :root { --rh-toc: 13.5rem; --rh-gap: 2.75rem; --rh-margin: 15rem; }
+}
+/* A wide screen gives the margin more room: the frame of the page widens with it, masthead
+   included, and the text column keeps its measure. */
+@media (min-width: 88rem) {
+  :root { --site-frame-page: 80rem; --rh-margin: 19rem; --rh-gap: 3rem; }
+}
+@media (min-width: 97rem) {
+  :root { --site-frame-page: 85rem; --rh-margin: 22.5rem; --rh-gap: 3.25rem; }
+}
+@media (max-width: 61.99rem) {
+  .rh-toc { margin: 0 0 1.4rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+  .rh-toc summary { cursor: pointer; }
+  .rh-toc details[open] summary { margin-bottom: .4rem; }
+}
+/* A figure shrinks with the column, so its labels are set larger on small screens. */
+@media (max-width: 34rem) {
+  .rh-figure svg text { font-size: 23px; }
+}
+@media (max-width: 38rem) {
+  .rh-notes { font-size: 1.0625rem; }
+  .rh-notes .ui-equation.rh-key { padding-inline: .7rem; }
+  .rh-notes .ui-equation math { font-size: .94em; }
+}
+@media (max-width: 38rem) {
+  .rh-box { padding-inline: .8rem; }
+  .rh-box--example { margin-left: 0; padding-inline: .8rem 0; }
+  .rh-box--recap { padding-inline: 0; }
+}
+@media print {
+  .rh-toc, .rh-pager { display: none; }
+  .rh-figure, .rh-box { break-inside: avoid; }
+  .rh-questions dt { break-after: avoid; }
+}

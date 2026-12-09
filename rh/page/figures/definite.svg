@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" role="img" aria-label="Two square grids of dots. On the left a small circle around the centre passes through four dots. On the right the two branches of a hyperbola run off towards the corners and pass through six dots, with more beyond the edge of the picture.">
+  <defs>
+    <marker id="definite-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="fig-fill-accent" d="M0 1 L9 5 L0 9 Z"/>
+    </marker>
+  </defs>
+  <g class="fig-faint" stroke-width="1">
+    <line x1="40" y1="138" x2="260" y2="138"/>
+    <line x1="150" y1="28" x2="150" y2="248"/>
+    <line x1="312" y1="138" x2="600" y2="138"/>
+    <line x1="456" y1="28" x2="456" y2="248"/>
+  </g>
+  <g class="fig-muted">
+    <circle cx="48" cy="240" r="2"/><circle cx="48" cy="206" r="2"/><circle cx="48" cy="172" r="2"/><circle cx="48" cy="138" r="2"/><circle cx="48" cy="104" r="2"/><circle cx="48" cy="70" r="2"/><circle cx="48" cy="36" r="2"/>
+    <circle cx="82" cy="240" r="2"/><circle cx="82" cy="206" r="2"/><circle cx="82" cy="172" r="2"/><circle cx="82" cy="138" r="2"/><circle cx="82" cy="104" r="2"/><circle cx="82" cy="70" r="2"/><circle cx="82" cy="36" r="2"/>
+    <circle cx="116" cy="240" r="2"/><circle cx="116" cy="206" r="2"/><circle cx="116" cy="172" r="2"/><circle cx="116" cy="138" r="2"/><circle cx="116" cy="104" r="2"/><circle cx="116" cy="70" r="2"/><circle cx="116" cy="36" r="2"/>
+    <circle cx="150" cy="240" r="2"/><circle cx="150" cy="206" r="2"/><circle cx="150" cy="172" r="2"/><circle cx="150" cy="138" r="2"/><circle cx="150" cy="104" r="2"/><circle cx="150" cy="70" r="2"/><circle cx="150" cy="36" r="2"/>
+    <circle cx="184" cy="240" r="2"/><circle cx="184" cy="206" r="2"/><circle cx="184" cy="172" r="2"/><circle cx="184" cy="138" r="2"/><circle cx="184" cy="104" r="2"/><circle cx="184" cy="70" r="2"/><circle cx="184" cy="36" r="2"/>
+    <circle cx="218" cy="240" r="2"/><circle cx="218" cy="206" r="2"/><circle cx="218" cy="172" r="2"/><circle cx="218" cy="138" r="2"/><circle cx="218" cy="104" r="2"/><circle cx="218" cy="70" r="2"/><circle cx="218" cy="36" r="2"/>
+    <circle cx="252" cy="240" r="2"/><circle cx="252" cy="206" r="2"/><circle cx="252" cy="172" r="2"/><circle cx="252" cy="138" r="2"/><circle cx="252" cy="104" r="2"/><circle cx="252" cy="70" r="2"/><circle cx="252" cy="36" r="2"/>
+    <circle cx="320" cy="240" r="2"/><circle cx="320" cy="206" r="2"/><circle cx="320" cy="172" r="2"/><circle cx="320" cy="138" r="2"/><circle cx="320" cy="104" r="2"/><circle cx="320" cy="70" r="2"/><circle cx="320" cy="36" r="2"/>
+    <circle cx="354" cy="240" r="2"/><circle cx="354" cy="206" r="2"/><circle cx="354" cy="172" r="2"/><circle cx="354" cy="138" r="2"/><circle cx="354" cy="104" r="2"/><circle cx="354" cy="70" r="2"/><circle cx="354" cy="36" r="2"/>
+    <circle cx="388" cy="240" r="2"/><circle cx="388" cy="206" r="2"/><circle cx="388" cy="172" r="2"/><circle cx="388" cy="138" r="2"/><circle cx="388" cy="104" r="2"/><circle cx="388" cy="70" r="2"/><circle cx="388" cy="36" r="2"/>
+    <circle cx="422" cy="240" r="2"/><circle cx="422" cy="206" r="2"/><circle cx="422" cy="172" r="2"/><circle cx="422" cy="138" r="2"/><circle cx="422" cy="104" r="2"/><circle cx="422" cy="70" r="2"/><circle cx="422" cy="36" r="2"/>
+    <circle cx="456" cy="240" r="2"/><circle cx="456" cy="206" r="2"/><circle cx="456" cy="172" r="2"/><circle cx="456" cy="138" r="2"/><circle cx="456" cy="104" r="2"/><circle cx="456" cy="70" r="2"/><circle cx="456" cy="36" r="2"/>
+    <circle cx="490" cy="240" r="2"/><circle cx="490" cy="206" r="2"/><circle cx="490" cy="172" r="2"/><circle cx="490" cy="138" r="2"/><circle cx="490" cy="104" r="2"/><circle cx="490" cy="70" r="2"/><circle cx="490" cy="36" r="2"/>
+    <circle cx="524" cy="240" r="2"/><circle cx="524" cy="206" r="2"/><circle cx="524" cy="172" r="2"/><circle cx="524" cy="138" r="2"/><circle cx="524" cy="104" r="2"/><circle cx="524" cy="70" r="2"/><circle cx="524" cy="36" r="2"/>
+    <circle cx="558" cy="240" r="2"/><circle cx="558" cy="206" r="2"/><circle cx="558" cy="172" r="2"/><circle cx="558" cy="138" r="2"/><circle cx="558" cy="104" r="2"/><circle cx="558" cy="70" r="2"/><circle cx="558" cy="36" r="2"/>
+    <circle cx="592" cy="240" r="2"/><circle cx="592" cy="206" r="2"/><circle cx="592" cy="172" r="2"/><circle cx="592" cy="138" r="2"/><circle cx="592" cy="104" r="2"/><circle cx="592" cy="70" r="2"/><circle cx="592" cy="36" r="2"/>
+  </g>
+  <circle class="fig-accent" cx="150" cy="138" r="34" fill="none" stroke-width="2"/>
+  <g class="fig-accent" fill="none" stroke-width="2" stroke-linejoin="round" marker-end="url(#definite-arrow)">
+    <path d="M490.0 138.0L490.5 134.0L491.9 129.9L494.1 125.9L497.0 121.8L500.4 117.8L504.3 113.7L508.6 109.7L513.0 105.6L517.7 101.6L522.6 97.5L527.6 93.5L532.7 89.4L537.8 85.4L543.1 81.3L548.4 77.3L553.7 73.2L559.1 69.2L564.5 65.1L570.0 61.1L575.5 57.0L581.0 53.0L586.5 48.9"/>
+    <path d="M490.0 138.0L490.5 142.0L491.9 146.1L494.1 150.1L497.0 154.2L500.4 158.2L504.3 162.3L508.6 166.3L513.0 170.4L517.7 174.4L522.6 178.5L527.6 182.5L532.7 186.6L537.8 190.6L543.1 194.7L548.4 198.7L553.7 202.8L559.1 206.8L564.5 210.9L570.0 214.9L575.5 219.0L581.0 223.0L586.5 227.1"/>
+    <path d="M422.0 138.0L421.5 134.0L420.1 129.9L417.9 125.9L415.0 121.8L411.6 117.8L407.7 113.7L403.4 109.7L399.0 105.6L394.3 101.6L389.4 97.5L384.4 93.5L379.3 89.4L374.2 85.4L368.9 81.3L363.6 77.3L358.3 73.2L352.9 69.2L347.5 65.1L342.0 61.1L336.5 57.0L331.0 53.0L325.5 48.9"/>
+    <path d="M422.0 138.0L421.5 142.0L420.1 146.1L417.9 150.1L415.0 154.2L411.6 158.2L407.7 162.3L403.4 166.3L399.0 170.4L394.3 174.4L389.4 178.5L384.4 182.5L379.3 186.6L374.2 190.6L368.9 194.7L363.6 198.7L358.3 202.8L352.9 206.8L347.5 210.9L342.0 214.9L336.5 219.0L331.0 223.0L325.5 227.1"/>
+  </g>
+  <g class="fig-fill-accent">
+    <circle cx="184" cy="138" r="4.6"/><circle cx="116" cy="138" r="4.6"/><circle cx="150" cy="104" r="4.6"/><circle cx="150" cy="172" r="4.6"/>
+    <circle cx="490" cy="138" r="4.6"/><circle cx="422" cy="138" r="4.6"/><circle cx="558" cy="70" r="4.6"/><circle cx="558" cy="206" r="4.6"/><circle cx="354" cy="70" r="4.6"/><circle cx="354" cy="206" r="4.6"/>
+  </g>
+  <g font-size="15">
+    <text x="510" y="129">(1, 0)</text>
+    <text x="546" y="93">(3, 2)</text>
+  </g>
+  <g font-size="18" text-anchor="middle" class="fig-math">
+    <text x="150" y="282">x<tspan font-size="12" dy="5" font-style="normal">1</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">2</tspan><tspan dy="8" dx="4" font-style="normal">+</tspan><tspan dx="4">x</tspan><tspan font-size="12" dy="5" font-style="normal">2</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">2</tspan><tspan dy="8" dx="4" font-style="normal">= 1</tspan></text>
+    <text x="456" y="282">x<tspan font-size="12" dy="5" font-style="normal">1</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">2</tspan><tspan dy="8" dx="4" font-style="normal">−</tspan><tspan dx="4" font-style="normal">2</tspan><tspan>x</tspan><tspan font-size="12" dy="5" font-style="normal">2</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">2</tspan><tspan dy="8" dx="4" font-style="normal">= 1</tspan></text>
+  </g>
+</svg>

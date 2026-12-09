@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chapter 7 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Strategy.">
+    <link rel="canonical" href="https://jehlp.net/notes/rh/7/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="jehlp.net">
+    <meta property="og:title" content="Integers in a Wider World · Riemann Hypothesis">
+    <meta property="og:description" content="Chapter 7 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Strategy.">
+    <meta property="og:url" content="https://jehlp.net/notes/rh/7/">
+    <meta property="og:image" content="https://jehlp.net/site-theme/v2/cards/notes.png">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="The Notes symbol">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>Integers in a Wider World · Riemann Hypothesis · jehlp.net</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
+    <link rel="stylesheet" href="../styles.css?v=mxfu5z0r">
+    <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
+  </head>
+  <body data-site-tone="blue">
+    <a class="skip-link" href="#notes">Skip to the notes</a>
+    <header class="site-header site-header--identity">
+      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="../">Riemann Hypothesis</a></h1></div>
+      <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
+    </header>
+    <div class="rh-shell">
+      <nav class="rh-toc" aria-label="Contents">
+        <details open>
+          <summary>Contents</summary>
+          <ol>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../">The Question</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../"><span class="rh-toc-number">1</span><span>The Riemann Hypothesis</span></a></li>
+          <li class="rh-toc-note"><a href="../2/"><span class="rh-toc-number">2</span><span>Zeroes as Waves</span></a></li>
+          <li class="rh-toc-note"><a href="../3/"><span class="rh-toc-number">3</span><span>Characters and GRH</span></a></li>
+          <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>From Zeroes to an Inequality</span></a></li>
+          <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>One Side Is Enough</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../6/">The Strategy</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>Chebyshev's Principle</span></a></li>
+          <li class="rh-toc-note is-current"><a href="../7/" aria-current="page"><span class="rh-toc-number">7</span><span>Integers in a Wider World</span></a>
+            <ul class="rh-toc-sections">
+              <li><a href="#algebraic-integers">Algebraic Integers</a></li>
+              <li><a href="#divisibility">Divisibility</a></li>
+              <li><a href="#one-number-several-sizes">One Number, Several Sizes</a></li>
+              <li><a href="#the-norm">The Norm</a></li>
+              <li><a href="#chebyshev-s-principle-again">Chebyshev’s Principle, Again</a></li>
+            </ul></li>
+          <li class="rh-toc-note"><a href="../8/"><span class="rh-toc-number">8</span><span>The Lemniscate Sine</span></a></li>
+          <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The Sum over Inert Primes</span></a></li>
+          <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>Twisted Zeroes</span></a></li>
+          <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>The Blueprint</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../12/">The Tools</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>The Gram Determinant</span></a></li>
+          <li class="rh-toc-note"><a href="../13/"><span class="rh-toc-number">13</span><span>The Field E</span></a></li>
+          <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>Frobenius</span></a></li>
+          <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Why Inert Primes Divide</span></a></li>
+          <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>Theta Functions</span></a></li>
+          <li class="rh-toc-note"><a href="../17/"><span class="rh-toc-number">17</span><span>Thetas in Many Variables</span></a></li>
+          <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Jets and Ramps</span></a></li>
+          <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Size and the Period</span></a></li>
+          <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>The Lemniscate on the Scales</span></a></li>
+          <li class="rh-toc-note"><a href="../21/"><span class="rh-toc-number">21</span><span>The Accounting</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../22/">The Vectors</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>Hermitian Spaces</span></a></li>
+          <li class="rh-toc-note"><a href="../23/"><span class="rh-toc-number">23</span><span>A Lift You Already Know</span></a></li>
+          <li class="rh-toc-note"><a href="../24/"><span class="rh-toc-number">24</span><span>Lifts</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../25/">The Construction</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Two Routes</span></a></li>
+          <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>Source Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Target Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../28/"><span class="rh-toc-number">28</span><span>The Poincaré Map</span></a></li>
+          <li class="rh-toc-note"><a href="../29/"><span class="rh-toc-number">29</span><span>Closing the Loop</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../30/">Inside the Lifts</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Translations That Do Not Commute</span></a></li>
+          <li class="rh-toc-note"><a href="../31/"><span class="rh-toc-number">31</span><span>The Weil Representation</span></a></li>
+          <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>The Kernel and the Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../33/"><span class="rh-toc-number">33</span><span>Definite and Indefinite Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>Steering the Weights</span></a></li>
+          <li class="rh-toc-note"><a href="../35/"><span class="rh-toc-number">35</span><span>Twisted Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>The Prime N</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../37/">The Seesaw</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../37/"><span class="rh-toc-number">37</span><span>The Hinge</span></a></li>
+          <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">38</span><span>One Step Up</span></a></li>
+          <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">39</span><span>Two Steps Make a Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">40</span><span>No New Denominators</span></a></li>
+          <li class="rh-toc-note"><a href="../41/"><span class="rh-toc-number">41</span><span>Back on the Top Road</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../42/">Looking Back</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../42/"><span class="rh-toc-number">42</span><span>What Is Proved and What Is Owed</span></a></li>
+          <li class="rh-toc-note"><a href="../43/"><span class="rh-toc-number">43</span><span>Words and Letters</span></a></li>
+          </ol>
+        </li>
+          </ol>
+        </details>
+        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+      </nav>
+      <main id="notes" class="prose rh-notes" tabindex="-1">
+<h2 class="rh-title"><span class="rh-title-number">7</span> Integers in a Wider World</h2>
+<section class="rh-section rh-lead">
+<p>Chebyshev’s principle is a statement about whole numbers. But the numbers that the proof works with are not whole numbers. They are numbers like <math><msqrt><mn>2</mn></msqrt></math> and <span class="rh-nobreak"><math><mi>i</mi></math>,</span> roots of polynomial equations, and where they come from is the business of the next few notes. So before the hunt begins, we check that the principle survives in a wider world. It does, at a price, and the price is a phrase that will follow us to the end: <em>at every embedding</em>.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="algebraic-integers">
+<h3 id="algebraic-integers">Algebraic Integers</h3>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Algebraic integer</span></p>
+<p>An <strong>algebraic integer</strong> is a root of a polynomial with whole number coefficients and leading coefficient <span class="rh-nobreak"><math><mn>1</mn></math>.</span> So <math><msqrt><mn>2</mn></msqrt></math> is one (a root of <span class="rh-nobreak"><math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>−</mo><mn>2</mn></mrow></math>),</span> and <math><mi>i</mi></math> is one (a root of <span class="rh-nobreak"><math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><mn>1</mn></mrow></math>).</span> Every ordinary integer <math><mi>n</mi></math> is one too (a root of <span class="rh-nobreak"><math><mrow><mi>x</mi><mo>−</mo><mi>n</mi></mrow></math>).</span></p>
+</div>
+<p>Why insist on the leading coefficient <span class="rh-nobreak"><math><mn>1</mn></math>?</span> Without it the word “integer” would mean nothing: <math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></math> is a root of <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> and every fraction is a root of a polynomial like that. With it, fractions are shut out. Suppose a fraction <math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>r</mi><mi>s</mi></mfrac></mstyle></math> in lowest terms were a root of <span class="rh-nobreak"><math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub></mrow></math>,</span> with whole numbers <math><msub><mi>c</mi><mn>1</mn></msub></math> and <span class="rh-nobreak"><math><msub><mi>c</mi><mn>0</mn></msub></math>.</span> Put it in and multiply through by <span class="rh-nobreak"><math><msup><mi>s</mi><mn class="tml-sml-pad">2</mn></msup></math>:</span></p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>r</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mi>s</mi><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>c</mi><mn>1</mn></msub><mi>r</mi><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>So <math><mi>s</mi></math> divides <span class="rh-nobreak"><math><msup><mi>r</mi><mn class="tml-sml-pad">2</mn></msup></math>.</span> But <math><mi>s</mi></math> has no factor in common with <span class="rh-nobreak"><math><mi>r</mi></math>,</span> so <math><mi>s</mi></math> is <math><mn>1</mn></math> or <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>,</span> and the fraction was a whole number all along. The same works for a polynomial of any degree. So:</p>
+<ul class="rh-list">
+  <li>the only fractions among the algebraic integers are the ordinary integers. In particular <math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></math> is not one;</li>
+  <li>but looks can deceive. The golden ratio <math><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac></math> has a <math><mn>2</mn></math> downstairs, and it is an algebraic integer all the same: it is a root of <span class="rh-nobreak"><math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></li>
+</ul>
+<p>Take on faith that sums and products of algebraic integers are again algebraic integers. For instance <math><mrow><msqrt><mn>2</mn></msqrt><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow></math> is a root of <span class="rh-nobreak"><math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup><mo>−</mo><mn>10</mn><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><mn>1</mn></mrow></math>.</span> So they form a number system of their own, and they are what “integer” means in a wider world.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="divisibility">
+<h3 id="divisibility">Divisibility</h3>
+<p>Divisibility carries over directly.</p>
+<aside class="rh-note rh-note--recall"><p>From <a href="../6/">Chebyshev's Principle</a>: <math><mrow><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>N</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the exact exponent of the prime <math><mi>p</mi></math> in the whole number <span class="rh-nobreak"><math><mi>N</mi></math>.</span></p></aside>
+<p>For an ordinary integer <span class="rh-nobreak"><math><mi>n</mi></math>,</span> the order <math><mrow><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the exponent of <math><mi>p</mi></math> in its factorization, so <span class="rh-nobreak"><math><mrow><msub><mi>ord</mi><mn>3</mn></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>18</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>.</span> Said another way, it is the largest <math><mi>e</mi></math> for which <math><mrow><mi>n</mi><mi>/</mi><msup><mi>p</mi><mi class="tml-med-pad">e</mi></msup></mrow></math> is still an integer. In that form it makes sense for any algebraic integer.</p>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Order</span></p>
+<p>For an algebraic integer <span class="rh-nobreak"><math><mi>α</mi></math>,</span> the <strong>order</strong> <math><mrow><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the largest <math><mi>e</mi></math> such that <math><mrow><mi>α</mi><mi>/</mi><msup><mi>p</mi><mi class="tml-med-pad">e</mi></msup></mrow></math> is still an algebraic integer.</p>
+</div>
+<p>For example <math><mrow><mn>3</mn><mo>+</mo><mn>3</mn><msqrt><mn>2</mn></msqrt></mrow></math> is <math><mn>3</mn></math> times the algebraic integer <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>+</mo><msqrt><mn>2</mn></msqrt></mrow></math>,</span> so its order at <math><mn>3</mn></math> is at least <span class="rh-nobreak"><math><mn>1</mn></math>.</span> We will see in a moment that it is exactly <span class="rh-nobreak"><math><mn>1</mn></math>.</span></p>
+</section>
+
+<section class="rh-section" aria-labelledby="one-number-several-sizes">
+<h3 id="one-number-several-sizes">One Number, Several Sizes</h3>
+<div class="rh-box rh-box--careful" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Careful</span> <span class="rh-box-title">Size is the problem</span></p>
+<p>Chebyshev’s argument rested on the fact that a nonzero integer has <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>N</mi><mi>|</mi><mo>≥</mo><mn>1</mn></mrow></math>.</span> But <math><mrow><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>1</mn></mrow></math> is a nonzero algebraic integer (a root of <span class="rh-nobreak"><math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>),</span> and it is about <span class="rh-nobreak"><math><mn>0.41</mn></math>.</span> One absolute value is the wrong way to measure such a number, because such a number does not have just one.</p>
+</div>
+<aside class="rh-note rh-note--term"><p><strong><span class="rh-nobreak"><math><mi>ℚ</mi></math>,</span> <span class="rh-nobreak"><math><mi>ℝ</mi></math>,</span> <span class="rh-nobreak"><math><mi>ℂ</mi></math>.</span></strong> The rational numbers (the fractions), the real numbers and the complex numbers. <math><mrow><mi>ℚ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is read “<math><mi>ℚ</mi></math> adjoin <math><msqrt><mn>2</mn></msqrt></math>”: the rationals with <math><msqrt><mn>2</mn></msqrt></math> thrown in, together with everything the four operations make from them.</p></aside>
+<p>Here is what that means. The number <math><mrow><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>1</mn></mrow></math> lives in a <strong>field</strong>, a number system closed under the four operations. The smallest one that holds it is <span class="rh-nobreak"><math><mrow><mi>ℚ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> the numbers <math><mrow><mi>u</mi><mo>+</mo><mi>v</mi><msqrt><mn>2</mn></msqrt></mrow></math> with <math><mi>u</mi></math> and <math><mi>v</mi></math> rational.</p>
+<p>Now ask what <math><msqrt><mn>2</mn></msqrt></math> is. As far as algebra is concerned it is “a number whose square is <math><mn>2</mn></math>”, and there are two of those, <math><mrow><mn>1.414</mn><mi>…</mi></mrow></math> and <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1.414</mn><mi>…</mi></mrow></math> A polynomial with rational coefficients cannot tell them apart: algebra alone has no way of knowing which is which. So there are two ways to read the numbers of this field as real numbers,</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msub><mi>σ</mi><mn>1</mn></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>u</mi><mo>+</mo><mi>v</mi><msqrt><mn>2</mn></msqrt><mo>↦</mo><mi>u</mi><mo>+</mo><mi>v</mi><msqrt><mn>2</mn></msqrt></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msub><mi>σ</mi><mn>2</mn></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>u</mi><mo>+</mo><mi>v</mi><msqrt><mn>2</mn></msqrt><mo>↦</mo><mi>u</mi><mo>−</mo><mi>v</mi><msqrt><mn>2</mn></msqrt></mrow></mtd></mtr></mtable></math></div>
+<p>and both are equally legitimate.</p>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Embedding</span></p>
+<p>An <strong>embedding</strong> of a field is a way of placing it inside the complex numbers that keeps addition and multiplication. It cannot move a rational number, but it may move a square root to the other square root. The fields in these notes are all made from <math><mi>ℚ</mi></math> by adjoining finitely many algebraic numbers, and such a field has finitely many embeddings. Their number <math><mi>g</mi></math> is called the <strong>degree</strong> of the field. A number <math><mi>α</mi></math> of the field has one <strong>copy</strong> <math><mrow><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for each embedding <span class="rh-nobreak"><math><mi>σ</mi></math>.</span></p>
+</div>
+<p>So <math><mrow><mi>ℚ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> has degree <span class="rh-nobreak"><math><mn>2</mn></math>,</span> and <math><mrow><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>1</mn></mrow></math> has two copies.</p>
+<figure class="rh-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" role="img" aria-label="A number line from minus 3 to 1. The stretch between minus 1 and 1 is shaded. One copy of the number, about 0.41, lies inside the shaded stretch. The other copy, about minus 2.41, lies outside it.">
+  <rect class="fig-fill-soft" x="290" y="60" width="220" height="40"/>
+  <line class="fig-line" x1="40" y1="80" x2="600" y2="80" stroke-width="1"/>
+  <g class="fig-line" stroke-width="1">
+    <line x1="70" y1="74" x2="70" y2="86"/>
+    <line x1="180" y1="74" x2="180" y2="86"/>
+    <line x1="290" y1="74" x2="290" y2="86"/>
+    <line x1="400" y1="74" x2="400" y2="86"/>
+    <line x1="510" y1="74" x2="510" y2="86"/>
+  </g>
+  <g class="fig-fill-accent">
+    <circle cx="134.4" cy="80" r="5.5"/>
+    <circle cx="445.6" cy="80" r="5.5"/>
+  </g>
+  <g font-size="15" text-anchor="middle">
+    <text x="70" y="118">−3</text>
+    <text x="180" y="118">−2</text>
+    <text x="290" y="118">−1</text>
+    <text x="400" y="118">0</text>
+    <text x="510" y="118">1</text>
+  </g>
+  <g font-size="17" text-anchor="middle" class="fig-symbol">
+    <text x="134.4" y="42">−√2 − 1 ≈ −2.41</text>
+    <text x="445.6" y="42">√2 − 1 ≈ 0.41</text>
+  </g>
+  <text class="fig-muted" x="400" y="142" font-size="15" text-anchor="middle">smaller than 1 in size</text>
+</svg>
+<figcaption>The two copies of <span class="rh-nobreak"><math><mrow><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>1</mn></mrow></math>.</span> One is smaller than <math><mn>1</mn></math> in size and the other is larger.</figcaption>
+</figure>
+<p>A field can have more than two. Adjoin both <math><msqrt><mn>2</mn></msqrt></math> and <span class="rh-nobreak"><math><mi>i</mi></math>.</span> An embedding may send <math><msqrt><mn>2</mn></msqrt></math> to either square root of <math><mn>2</mn></math> and, independently, <math><mi>i</mi></math> to either square root of <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>,</span> which makes four embeddings. The number <math><mrow><msqrt><mn>2</mn></msqrt><mo>+</mo><mi>i</mi></mrow></math> has the four copies</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msqrt><mn>2</mn></msqrt><mo>+</mo><mi>i</mi><mo separator="true">,</mo><mspace width="1em"></mspace><msqrt><mn>2</mn></msqrt><mo>−</mo><mi>i</mi><mo separator="true">,</mo><mspace width="1em"></mspace><mo>−</mo><msqrt><mn>2</mn></msqrt><mo>+</mo><mi>i</mi><mo separator="true">,</mo><mspace width="1em"></mspace><mo>−</mo><msqrt><mn>2</mn></msqrt><mo>−</mo><mi>i</mi></mrow></math></div>
+<p>This time the copies are not real numbers, and they come in complex conjugate pairs. The field that the proof builds in <a href="../13/">The Field E</a> is of this kind, with an enormous number of embeddings.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-norm">
+<h3 id="the-norm">The Norm</h3>
+<p>To get one size out of several, multiply all the copies together.</p>
+<aside class="rh-note rh-note--term"><p><strong>Norm.</strong> Later notes also use the word norm for a kind of length, as in the Gaussian norm of <a href="../12/">The Gram Determinant</a>. That is a different thing. This one is a product of copies.</p></aside>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Norm</span></p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>Norm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∏</mo><mi>σ</mi></munder></mrow><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>The norm of <math><mi>α</mi></math> is the product of its copies, one for each embedding of its field.</p>
+</div>
+<p>In <math><mrow><mi>ℚ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> this is</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow><mi>Norm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo>−</mo><mi>v</mi><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><msup><mi>u</mi><mn class="tml-sml-pad">2</mn></msup><mo>−</mo><mn>2</mn><msup><mi>v</mi><mn class="tml-sml-pad">2</mn></msup></mrow></mtd></mtr></mtable></math></div>
+<p>and the square root has gone. When <math><mi>u</mi></math> and <math><mi>v</mi></math> are whole numbers, the norm is a whole number. Three cases:</p>
+<ul class="rh-list">
+  <li><span class="rh-nobreak"><math><mrow><mi>Norm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>.</span> The copies are about <math><mn>0.41</mn></math> and <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>2.41</mn></mrow></math>.</span> Smallness in one embedding is paid for by largeness in another.</li>
+  <li><span class="rh-nobreak"><math><mrow><mi>Norm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo>+</mo><mn>3</mn><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>9</mn><mo>−</mo><mn>18</mn><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>9</mn></mrow></math>.</span></li>
+  <li>In the field with four embeddings, <span class="rh-nobreak"><math><mrow><mi>Norm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo>+</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>9</mn></mrow></math>,</span> because <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo>+</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo>−</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math> and the other two copies multiply to <math><mn>3</mn></math> as well.</li>
+</ul>
+<div class="rh-box rh-box--theorem" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Theorem</span></p>
+<p>The norm of a nonzero algebraic integer is always a nonzero ordinary integer. So its absolute value is at least <span class="rh-nobreak"><math><mn>1</mn></math>,</span> and we are back in business.</p>
+</div>
+<p>In general, take this on faith. The reason is the one the example shows: multiplying all the copies together makes every choice that algebra could not make cancel out. What is left is a rational number, it is still an algebraic integer, and the only rational algebraic integers are the ordinary integers. It is not zero, because no copy of a nonzero number is zero.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="chebyshev-s-principle-again">
+<h3 id="chebyshev-s-principle-again">Chebyshev’s Principle, Again</h3>
+<div class="rh-box rh-box--theorem" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">Chebyshev’s principle for algebraic integers</span></p>
+<p>Let <math><mi>α</mi></math> be a nonzero algebraic integer in a field with <math><mi>g</mi></math> embeddings. Then</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow><mi>g</mi><mrow><munder><mo movablelimits="false">∑</mo><mi>p</mi></munder></mrow><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>≤</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Norm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>σ</mi></munder></mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi></mrow></mtd></mtr></mtable></math></div>
+</div>
+<p>The proof is two lines. Let <span class="rh-nobreak"><math><mrow><mi>e</mi><mo>=</mo><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> so that <math><mrow><mi>α</mi><mo>=</mo><msup><mi>p</mi><mi class="tml-med-pad">e</mi></msup><mi>β</mi></mrow></math> with <math><mi>β</mi></math> an algebraic integer. An embedding does not move the ordinary number <span class="rh-nobreak"><math><mi>p</mi></math>,</span> so each copy is <span class="rh-nobreak"><math><mrow><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>p</mi><mi class="tml-med-pad">e</mi></msup><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>β</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> and multiplying the <math><mi>g</mi></math> copies together gives</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>Norm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>p</mi><mrow class="tml-med-pad"><mi>g</mi><mi>e</mi></mrow></msup><mspace width="0.1667em"></mspace><mspace width="0.1667em"></mspace><mi>Norm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>β</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>So the ordinary integer <math><mrow><mi>Norm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is divisible by <span class="rh-nobreak"><math><msup><mi>p</mi><mrow class="tml-med-pad"><mi>g</mi><mi>e</mi></mrow></msup></math>,</span> and that holds for every prime <span class="rh-nobreak"><math><mi>p</mi></math>.</span> Now hand this integer to the principle of <a href="../6/">Chebyshev's Principle</a>, with the forced exponents <span class="rh-nobreak"><math><mrow><mi>g</mi><mspace width="0.1667em"></mspace><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> The <math><mi>g</mi></math> on the left is there because each of the <math><mi>g</mi></math> copies of <math><mi>α</mi></math> carries the same factors of <span class="rh-nobreak"><math><mi>p</mi></math>.</span></p>
+<div class="rh-box rh-box--example" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Example</span></p>
+<p>Take <span class="rh-nobreak"><math><mrow><mi>α</mi><mo>=</mo><mn>3</mn><mo>+</mo><mn>3</mn><msqrt><mn>2</mn></msqrt></mrow></math>,</span> with <math><mrow><mi>g</mi><mo>=</mo><mn>2</mn></mrow></math> and norm <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>9</mn></mrow></math>.</span> The principle says <span class="rh-nobreak"><math><mrow><mn>2</mn><mspace width="0.1667em"></mspace><msub><mi>ord</mi><mn>3</mn></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>9</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> so the order of <math><mn>3</mn></math> is at most <span class="rh-nobreak"><math><mn>1</mn></math>.</span> We saw that it is at least <span class="rh-nobreak"><math><mn>1</mn></math>,</span> so it is exactly <span class="rh-nobreak"><math><mn>1</mn></math>,</span> and the two sides are equal: this number has no waste at all.</p>
+</div>
+<p>The price is on the right: to use this, we need to say that <math><mi>α</mi></math> is not too large at <em>every</em> embedding. One small copy proves nothing, since another copy may be large. That requirement follows us through the whole proof. Whenever a size is bounded later, it has to be bounded at every embedding, and now we know why.</p>
+<p>The next three notes do not need the norm or the embeddings. They come back in <a href="../11/">The Blueprint</a>, where this principle is run on the number we are hunting for, and from <a href="../12/">The Gram Determinant</a> on they are never out of sight.</p>
+</section>
+<aside class="rh-questions" aria-label="Questions and answers">
+<dl>
+<dt>Why does the definition of an algebraic integer insist on the leading coefficient <span class="rh-nobreak"><math><mn>1</mn></math>?</span></dt>
+<dd>Without it the word would mean nothing, since every fraction is a root of a polynomial like <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>.</span> With it, a fraction <math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>r</mi><mi>s</mi></mfrac></mstyle></math> in lowest terms can only be a root if <math><mi>s</mi></math> divides a power of <span class="rh-nobreak"><math><mi>r</mi></math>,</span> which forces <math><mi>s</mi></math> to be <math><mn>1</mn></math> or <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>.</span> So the only fractions among the algebraic integers are the ordinary integers. Looks can still deceive: <math><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac></math> is one, as a root of <span class="rh-nobreak"><math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd>
+<dt>Why is the absolute value the wrong way to measure an algebraic integer?</dt>
+<dd>Chebyshev’s argument rested on a nonzero integer having absolute value at least <span class="rh-nobreak"><math><mn>1</mn></math>,</span> but <math><mrow><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>1</mn></mrow></math> is a nonzero algebraic integer of size about <span class="rh-nobreak"><math><mn>0.41</mn></math>.</span> Such a number does not have just one size. Algebra cannot tell <math><msqrt><mn>2</mn></msqrt></math> from <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><msqrt><mn>2</mn></msqrt></mrow></math>,</span> so the field <math><mrow><mi>ℚ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> can be placed in the real numbers in two equally legitimate ways, and the number has a copy for each: <math><mn>0.41</mn></math> and <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>2.41</mn></mrow></math>.</span></dd>
+<dt>What is an embedding, and how many does a field have?</dt>
+<dd>An embedding is a way of placing a field inside the complex numbers that keeps addition and multiplication. A field made by adjoining finitely many algebraic numbers to <math><mi>ℚ</mi></math> has finitely many, and their number <math><mi>g</mi></math> is its degree. <math><mrow><mi>ℚ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> has two, and the field made with both <math><msqrt><mn>2</mn></msqrt></math> and <math><mi>i</mi></math> has four.</dd>
+<dt>What is the norm, and what does it rescue?</dt>
+<dd>The norm of <math><mi>α</mi></math> is the product of its copies, one for each embedding. For <math><mrow><mi>u</mi><mo>+</mo><mi>v</mi><msqrt><mn>2</mn></msqrt></mrow></math> it is <span class="rh-nobreak"><math><mrow><msup><mi>u</mi><mn class="tml-sml-pad">2</mn></msup><mo>−</mo><mn>2</mn><msup><mi>v</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math>.</span> The norm of a nonzero algebraic integer is a nonzero ordinary integer, so its absolute value is at least <span class="rh-nobreak"><math><mn>1</mn></math>:</span> smallness in one embedding is paid for by largeness in another.</dd>
+<dt>Find the norm of <span class="rh-nobreak"><math><mrow><mn>7</mn><mo>+</mo><mn>7</mn><msqrt><mn>2</mn></msqrt></mrow></math>,</span> and say what the principle gives.</dt>
+<dd>The norm is <span class="rh-nobreak"><math><mrow><mn>49</mn><mo>−</mo><mn>98</mn><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>49</mn></mrow></math>.</span> With <math><mrow><mi>g</mi><mo>=</mo><mn>2</mn></mrow></math> the principle says <span class="rh-nobreak"><math><mrow><mn>2</mn><mspace width="0.1667em"></mspace><msub><mi>ord</mi><mn>7</mn></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>7</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>49</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> so <math><mn>7</mn></math> divides this number at most once. It does divide it once, since <math><mrow><mn>7</mn><mo>+</mo><mn>7</mn><msqrt><mn>2</mn></msqrt></mrow></math> is <math><mn>7</mn></math> times <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>+</mo><msqrt><mn>2</mn></msqrt></mrow></math>.</span></dd>
+<dt>How does Chebyshev’s principle read for an algebraic integer, and what is the price?</dt>
+<dd>It reads <span class="rh-nobreak"><math><mrow><mi>g</mi><msub><mo movablelimits="false">∑</mo><mi>p</mi></msub><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><msub><mo movablelimits="false">∑</mo><mi>σ</mi></msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi></mrow></math>,</span> because the norm is an ordinary integer divisible by <math><msup><mi>p</mi><mrow class="tml-med-pad"><mi>g</mi><mspace width="0.1667em"></mspace><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></msup></math> for every prime <span class="rh-nobreak"><math><mi>p</mi></math>.</span> The price is on the right side: <math><mi>α</mi></math> has to be shown not too large at every embedding, since one small copy proves nothing.</dd>
+</dl>
+</aside>
+<nav class="rh-pager" aria-label="Notes before and after"><a class="rh-pager-previous" rel="prev" href="../6/"><span aria-hidden="true">←</span> Chebyshev's Principle</a><a class="rh-pager-next" rel="next" href="../8/">The Lemniscate Sine <span aria-hidden="true">→</span></a></nav>
+      </main>
+    </div>
+  </body>
+</html>

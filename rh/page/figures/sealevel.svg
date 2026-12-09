@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="A vertical scale for the log squared length of a vector after its guaranteed primes are divided out. Far above zero is a dashed line, the sea level h. A floor runs at h minus err. A ceiling runs below h plus err by the amount m times rem. The ceiling stays above the floor, so m times rem is at most twice err.">
+  <defs>
+    <marker id="sealevel-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="fig-fill-accent" d="M0 1 L9 5 L0 9 Z"/>
+    </marker>
+  </defs>
+  <g transform="translate(24 0)">
+  <rect class="fig-fill-soft" x="150" y="140" width="290" height="30" stroke="none"/>
+  <path class="fig-line" d="M150 28V214M150 236V268M138 268H162" fill="none" stroke-width="1.2"/>
+  <path class="fig-line" d="M140 220L160 210M140 240L160 230" fill="none" stroke-width="1.2"/>
+  <line class="fig-faint" x1="150" y1="60" x2="440" y2="60" stroke-width="1.2"/>
+  <line class="fig-line" x1="150" y1="110" x2="440" y2="110" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <line class="fig-accent" x1="150" y1="140" x2="440" y2="140" stroke-width="2"/>
+  <line class="fig-ink" x1="150" y1="170" x2="440" y2="170" stroke-width="2"/>
+  <line class="fig-accent" x1="330" y1="64" x2="330" y2="136" stroke-width="1.6" marker-start="url(#sealevel-arrow)" marker-end="url(#sealevel-arrow)"/>
+  <g font-size="17" text-anchor="end">
+    <text x="136" y="66"><tspan class="fig-math">h</tspan> + err</text>
+    <text x="136" y="116" class="fig-math">h</text>
+    <text x="136" y="176"><tspan class="fig-math">h</tspan> − err</text>
+    <text x="136" y="274">0</text>
+  </g>
+  <g font-size="16">
+    <text class="fig-muted" x="452" y="115">sea level</text>
+    <text class="fig-accent-text" x="452" y="145">ceiling</text>
+    <text x="452" y="175">floor</text>
+    <text class="fig-accent-text" x="342" y="94"><tspan class="fig-math">m</tspan> · rem</text>
+  </g>
+  <text class="fig-muted" x="295" y="226" font-size="15" text-anchor="middle">enormously far above 0</text>
+  </g>
+</svg>

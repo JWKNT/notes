@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Five bars for the spaces Y 0 to Y 4 of the toy case. Each bar has a shaded part, the top space X j, of ranks 3, 6, 9, 12 and 15, and dark squares for the string, 3, 2, 1 and 0 of them. The last bar has its top square left out.">
+  <defs>
+    <marker id="chains-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="fig-fill-ink" d="M0 1 L9 5 L0 9 Z"/>
+    </marker>
+  </defs>
+  <line class="fig-line" x1="40" y1="232" x2="600" y2="232" stroke-width="1"/>
+  <rect class="fig-fill-soft" x="69" y="199" width="46" height="33"/>
+  <rect class="fig-line" x="69" y="199" width="46" height="33" fill="none" stroke-width="1"/>
+  <rect class="fig-fill-ink" x="69" y="189" width="46" height="9" rx="1.5"/>
+  <rect class="fig-fill-ink" x="69" y="178" width="46" height="9" rx="1.5"/>
+  <rect class="fig-fill-ink" x="69" y="167" width="46" height="9" rx="1.5"/>
+  <text class="fig-math" x="92" y="221.5" font-size="18" text-anchor="middle">X<tspan font-size="14" dy="5" font-style="normal">0</tspan></text>
+  <text class="fig-math" x="88" y="258" font-size="19" text-anchor="middle">Y<tspan font-size="14" dy="5" font-style="normal">0</tspan></text>
+  <text class="fig-muted" x="92" y="282" font-size="15" text-anchor="middle">rank 6</text>
+  <line class="fig-ink" x1="122" y1="252" x2="172" y2="252" stroke-width="1.2" marker-end="url(#chains-arrow)"/>
+  <rect class="fig-fill-soft" x="183" y="166" width="46" height="66"/>
+  <rect class="fig-line" x="183" y="166" width="46" height="66" fill="none" stroke-width="1"/>
+  <rect class="fig-fill-ink" x="183" y="156" width="46" height="9" rx="1.5"/>
+  <rect class="fig-fill-ink" x="183" y="145" width="46" height="9" rx="1.5"/>
+  <text class="fig-math" x="206" y="205.0" font-size="18" text-anchor="middle">X<tspan font-size="14" dy="5" font-style="normal">1</tspan></text>
+  <text class="fig-math" x="202" y="258" font-size="19" text-anchor="middle">Y<tspan font-size="14" dy="5" font-style="normal">1</tspan></text>
+  <text class="fig-muted" x="206" y="282" font-size="15" text-anchor="middle">rank 8</text>
+  <line class="fig-ink" x1="236" y1="252" x2="286" y2="252" stroke-width="1.2" marker-end="url(#chains-arrow)"/>
+  <rect class="fig-fill-soft" x="297" y="133" width="46" height="99"/>
+  <rect class="fig-line" x="297" y="133" width="46" height="99" fill="none" stroke-width="1"/>
+  <rect class="fig-fill-ink" x="297" y="123" width="46" height="9" rx="1.5"/>
+  <text class="fig-math" x="320" y="188.5" font-size="18" text-anchor="middle">X<tspan font-size="14" dy="5" font-style="normal">2</tspan></text>
+  <text class="fig-math" x="316" y="258" font-size="19" text-anchor="middle">Y<tspan font-size="14" dy="5" font-style="normal">2</tspan></text>
+  <text class="fig-muted" x="320" y="282" font-size="15" text-anchor="middle">rank 10</text>
+  <line class="fig-ink" x1="350" y1="252" x2="400" y2="252" stroke-width="1.2" marker-end="url(#chains-arrow)"/>
+  <rect class="fig-fill-soft" x="411" y="100" width="46" height="132"/>
+  <rect class="fig-line" x="411" y="100" width="46" height="132" fill="none" stroke-width="1"/>
+  <text class="fig-math" x="434" y="172.0" font-size="18" text-anchor="middle">X<tspan font-size="14" dy="5" font-style="normal">3</tspan></text>
+  <text class="fig-math" x="430" y="258" font-size="19" text-anchor="middle">Y<tspan font-size="14" dy="5" font-style="normal">3</tspan></text>
+  <text class="fig-muted" x="434" y="282" font-size="15" text-anchor="middle">rank 12</text>
+  <line class="fig-ink" x1="464" y1="252" x2="514" y2="252" stroke-width="1.2" marker-end="url(#chains-arrow)"/>
+  <rect class="fig-fill-soft" x="525" y="78" width="46" height="154"/>
+  <rect class="fig-line" x="525" y="78" width="46" height="154" fill="none" stroke-width="1"/>
+  <rect class="fig-ink" x="525" y="67" width="46" height="11" fill="none" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text class="fig-math" x="548" y="161.0" font-size="18" text-anchor="middle">X<tspan font-size="14" dy="5" font-style="normal">4</tspan></text>
+  <text class="fig-math" x="544" y="258" font-size="19" text-anchor="middle">Y<tspan font-size="14" dy="5" font-style="normal">4</tspan></text>
+  <text class="fig-muted" x="548" y="282" font-size="15" text-anchor="middle">rank 14</text>
+  <text x="92" y="156" font-size="15" text-anchor="middle">string of 3</text>
+  <text x="514" y="77" font-size="15" text-anchor="end">one vector left out</text>
+</svg>

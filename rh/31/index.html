@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chapter 31 of 43 of the notes on the Riemann hypothesis and its proof, in the part Inside the Lifts.">
+    <link rel="canonical" href="https://jehlp.net/notes/rh/31/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="jehlp.net">
+    <meta property="og:title" content="The Weil Representation · Riemann Hypothesis">
+    <meta property="og:description" content="Chapter 31 of 43 of the notes on the Riemann hypothesis and its proof, in the part Inside the Lifts.">
+    <meta property="og:url" content="https://jehlp.net/notes/rh/31/">
+    <meta property="og:image" content="https://jehlp.net/site-theme/v2/cards/notes.png">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="The Notes symbol">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>The Weil Representation · Riemann Hypothesis · jehlp.net</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
+    <link rel="stylesheet" href="../styles.css?v=mxfu5z0r">
+    <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
+  </head>
+  <body data-site-tone="blue">
+    <a class="skip-link" href="#notes">Skip to the notes</a>
+    <header class="site-header site-header--identity">
+      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="../">Riemann Hypothesis</a></h1></div>
+      <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
+    </header>
+    <div class="rh-shell">
+      <nav class="rh-toc" aria-label="Contents">
+        <details open>
+          <summary>Contents</summary>
+          <ol>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../">The Question</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../"><span class="rh-toc-number">1</span><span>The Riemann Hypothesis</span></a></li>
+          <li class="rh-toc-note"><a href="../2/"><span class="rh-toc-number">2</span><span>Zeroes as Waves</span></a></li>
+          <li class="rh-toc-note"><a href="../3/"><span class="rh-toc-number">3</span><span>Characters and GRH</span></a></li>
+          <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>From Zeroes to an Inequality</span></a></li>
+          <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>One Side Is Enough</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../6/">The Strategy</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>Chebyshev's Principle</span></a></li>
+          <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>Integers in a Wider World</span></a></li>
+          <li class="rh-toc-note"><a href="../8/"><span class="rh-toc-number">8</span><span>The Lemniscate Sine</span></a></li>
+          <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The Sum over Inert Primes</span></a></li>
+          <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>Twisted Zeroes</span></a></li>
+          <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>The Blueprint</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../12/">The Tools</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>The Gram Determinant</span></a></li>
+          <li class="rh-toc-note"><a href="../13/"><span class="rh-toc-number">13</span><span>The Field E</span></a></li>
+          <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>Frobenius</span></a></li>
+          <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Why Inert Primes Divide</span></a></li>
+          <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>Theta Functions</span></a></li>
+          <li class="rh-toc-note"><a href="../17/"><span class="rh-toc-number">17</span><span>Thetas in Many Variables</span></a></li>
+          <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Jets and Ramps</span></a></li>
+          <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Size and the Period</span></a></li>
+          <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>The Lemniscate on the Scales</span></a></li>
+          <li class="rh-toc-note"><a href="../21/"><span class="rh-toc-number">21</span><span>The Accounting</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../22/">The Vectors</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>Hermitian Spaces</span></a></li>
+          <li class="rh-toc-note"><a href="../23/"><span class="rh-toc-number">23</span><span>A Lift You Already Know</span></a></li>
+          <li class="rh-toc-note"><a href="../24/"><span class="rh-toc-number">24</span><span>Lifts</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../25/">The Construction</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Two Routes</span></a></li>
+          <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>Source Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Target Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../28/"><span class="rh-toc-number">28</span><span>The Poincaré Map</span></a></li>
+          <li class="rh-toc-note"><a href="../29/"><span class="rh-toc-number">29</span><span>Closing the Loop</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../30/">Inside the Lifts</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Translations That Do Not Commute</span></a></li>
+          <li class="rh-toc-note is-current"><a href="../31/" aria-current="page"><span class="rh-toc-number">31</span><span>The Weil Representation</span></a>
+            <ul class="rh-toc-sections">
+              <li><a href="#the-space-of-maps">The Space of Maps</a></li>
+              <li><a href="#the-bell-curve-at-the-centre">The Bell Curve at the Centre</a></li>
+              <li><a href="#the-same-home-written-with-48">The Same Home, Written with <math><mi>z</mi></math></a></li>
+              <li><a href="#symmetries-become-operators">Symmetries Become Operators</a></li>
+            </ul></li>
+          <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>The Kernel and the Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../33/"><span class="rh-toc-number">33</span><span>Definite and Indefinite Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>Steering the Weights</span></a></li>
+          <li class="rh-toc-note"><a href="../35/"><span class="rh-toc-number">35</span><span>Twisted Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>The Prime N</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../37/">The Seesaw</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../37/"><span class="rh-toc-number">37</span><span>The Hinge</span></a></li>
+          <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">38</span><span>One Step Up</span></a></li>
+          <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">39</span><span>Two Steps Make a Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">40</span><span>No New Denominators</span></a></li>
+          <li class="rh-toc-note"><a href="../41/"><span class="rh-toc-number">41</span><span>Back on the Top Road</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../42/">Looking Back</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../42/"><span class="rh-toc-number">42</span><span>What Is Proved and What Is Owed</span></a></li>
+          <li class="rh-toc-note"><a href="../43/"><span class="rh-toc-number">43</span><span>Words and Letters</span></a></li>
+          </ol>
+        </li>
+          </ol>
+        </details>
+        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+      </nav>
+      <main id="notes" class="prose rh-notes" tabindex="-1">
+<h2 class="rh-title"><span class="rh-title-number">31</span> The Weil Representation</h2>
+<section class="rh-section rh-lead">
+<p><a href="../30/">Translations That Do Not Commute</a> found the rule that shifts and waves obey, and the theorem that they have only one home. This note builds the machine on top of that: a space that both of our groups act on, the home itself with its most important function, and the operators by which every symmetry of the space acts on that home. The machine is called the Weil representation. It is the most abstract thing in these notes, so we build it in steps, and each step is something we have already met, wearing a different coat.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-space-of-maps">
+<h3 id="the-space-of-maps">The Space of Maps</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../22/">Hermitian Spaces</a>: a Hermitian space is a vector space with a way of measuring lengths, and its unitary group is its group of symmetries.</p></aside>
+<p>Take two Hermitian spaces, <math><mi>S</mi></math> of dimension <math><mi>n</mi></math> and <math><mi>T</mi></math> of dimension <span class="rh-nobreak"><math><msup><mi>n</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math>.</span> We want one object that both <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> act on. There is an obvious candidate: the maps between them.</p>
+<aside class="rh-note rh-note--aside"><p>In <a href="../24/">Lifts</a> this was “all the ways of mapping a lattice <math><mi>L</mi></math> into a lattice <math><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math>”. Those maps are the lattice points of <span class="rh-nobreak"><math><mrow><mi>Hom</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p></aside>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">The space of maps</span></p>
+<p><math><mrow><mi>Hom</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the set of all linear maps from <math><mi>S</mi></math> to <span class="rh-nobreak"><math><mi>T</mi></math>,</span> that is, all matrices <math><mi>x</mi></math> with <math><msup><mi>n</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math> rows and <math><mi>n</mi></math> columns. A pair <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo separator="true">,</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>,</span> with <math><mi>g</mi></math> in <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and <math><mi>h</mi></math> in <span class="rh-nobreak"><math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> moves a map by</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>x</mi><mspace width="0.2778em"></mspace><mo>↦</mo><mspace width="0.2778em"></mspace><mi>h</mi><mspace width="0.1667em"></mspace><mi>x</mi><mspace width="0.1667em"></mspace><msup><mi>g</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup></mrow></math></div>
+<p>In words: undo <span class="rh-nobreak"><math><mi>g</mi></math>,</span> apply <span class="rh-nobreak"><math><mi>x</mi></math>,</span> then apply <span class="rh-nobreak"><math><mi>h</mi></math>.</span></p>
+</div>
+<p>Two things are worth noticing. First, the two groups never get in each other’s way. One multiplies the matrix on the right and the other on the left, so it does not matter which goes first.</p>
+<p>Second, <math><mrow><mi>Hom</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> has a length of its own. When <math><mi>S</mi></math> and <math><mi>T</mi></math> are definite and written in their standard coordinates, it is the plainest one there is: treat the matrix as a list of <math><mrow><mi>n</mi><msup><mi>n</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></mrow></math> complex entries and use the pairing of <a href="../17/">Thetas in Many Variables</a>,</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></munder></mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mspace width="0.1667em"></mspace><menclose notation="top" class="tml-overline"><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></menclose></mrow></math></div>
+<p>Both groups keep it, because they are made of rotations. (On indefinite spaces the signs of the lengths enter the formula, and the groups still keep it.) So its imaginary part, as in <a href="../30/">Translations That Do Not Commute</a>, is an alternating pairing <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math> on the space of maps that both groups keep. One space of maps, one area, and two groups that respect it: that is everything the next sections need.</p>
+<p>Now look at the group of all symmetries of that area. It is enormous, and it is called the <strong>symplectic group</strong> of <span class="rh-nobreak"><math><mrow><mi>Hom</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> In the plane of <a href="../30/">Translations That Do Not Commute</a> it is the group of linear maps that keep signed areas. Our two groups sit inside it in a special way.</p>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Dual pair</span></p>
+<p>Two subgroups of a symplectic group form a dual pair when they commute with each other and each one is everything that commutes with the other. <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> form a dual pair inside the symplectic group of <span class="rh-nobreak"><math><mrow><mi>Hom</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p>
+</div>
+<p>It is the tightest way for two groups to share one space: each is exactly the symmetry that the other leaves over. The classical theory draws a great deal from that tightness. The proof needs less of it: that both groups keep the area, and that they do not get in each other’s way.</p>
+<div class="rh-box rh-box--careful" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Careful</span></p>
+<p><math><mrow><mi>Hom</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is a space of matrices. It is not a group, and it is not the big group. The big group is the symplectic group of that space. The Weil representation, when we reach it, is a representation of the big group, which means a way for the big group to act by operators on a space of functions. <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> get to use it because they sit inside.</p>
+</div>
+</section>
+
+<section class="rh-section" aria-labelledby="the-bell-curve-at-the-centre">
+<h3 id="the-bell-curve-at-the-centre">The Bell Curve at the Centre</h3>
+<p>Go back to the home of <a href="../30/">Translations That Do Not Commute</a>, functions <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> on a line, with its shifts and waves. Which function sits at the centre?</p>
+<aside class="rh-note rh-note--aside"><p>The Fourier transform in these notes is <span class="rh-nobreak"><math><mrow><mover><mi>f</mi><mo stretchy="false" class="chr-lrg wbk-lrg-acc" style="math-depth:0;">ˆ</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mo movablelimits="false">∫</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>x</mi><mi>y</mi></mrow></msup><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow></math>.</span></p></aside>
+<p>The Fourier transform answers it. It swaps the two operations: transforming a shifted function gives a wave times the transform, and transforming a wave times a function gives a shifted transform. In formulas,</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mover><mrow><msub><mi>Shift</mi><mi>s</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>f</mi></mrow><mo stretchy="true" class="tml-hat-4" style="math-depth:0;">ˆ</mo></mover></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><msub><mi>Wave</mi><mi>s</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mspace width="0.1667em"></mspace><mover><mi>f</mi><mo stretchy="false" class="chr-lrg wbk-lrg-acc" style="math-depth:0;">ˆ</mo></mover></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mover><mrow><msub><mi>Wave</mi><mi>t</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>f</mi></mrow><mo stretchy="true" class="tml-hat-4" style="math-depth:0;">ˆ</mo></mover></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><msub><mi>Shift</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>t</mi></mrow></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mspace width="0.1667em"></mspace><mover><mi>f</mi><mo stretchy="false" class="chr-lrg wbk-lrg-acc" style="math-depth:0;">ˆ</mo></mover></mrow></mtd></mtr></mtable></math></div>
+<p>So the step <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> becomes the step <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>t</mi><mo separator="true">,</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</span> The Fourier transform is the quarter turn of the plane of steps. And there is one function that the quarter turn leaves alone, the bell curve:</p>
+<div class="ui-equation rh-key" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>the transform of </mtext><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>π</mi><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup><mtext> is </mtext><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>π</mi><msup><mi>y</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></mrow></math></div>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Vacuum</span></p>
+<p>The vacuum is the bell curve <span class="rh-nobreak"><math><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>π</mi><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></math>,</span> the function that is its own Fourier transform.</p>
+</div>
+<p>Everything else in the home is made from the vacuum, by shifting it, multiplying it by waves, and adding up the results. That is what “irreducible” in the theorem of <a href="../30/">Translations That Do Not Commute</a> amounts to here.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-same-home-written-with-48">
+<h3 id="the-same-home-written-with-48">The Same Home, Written with <math><mi>z</mi></math></h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../12/">The Gram Determinant</a>: the Gaussian norm measures a function of a complex variable by averaging <math><mrow><mi>|</mi><mi>f</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math> against a bell curve. The monomials are orthogonal, and <math><msup><mi>z</mi><mi class="tml-sml-pad">j</mi></msup></math> has squared length <span class="rh-nobreak"><math><mrow><mi>j</mi><mo form="postfix" stretchy="false">!</mo></mrow></math>.</span></p></aside>
+<p>By the theorem of <a href="../30/">Translations That Do Not Commute</a> there is only one home, so we may write it in any coordinates we like. One writing turns out to be an old friend. Take on faith that a change of coordinates carries the functions on the line to functions of a complex variable <span class="rh-nobreak"><math><mi>z</mi></math>,</span> measured with the Gaussian norm of <a href="../12/">The Gram Determinant</a>, and carries the vacuum to the constant function <span class="rh-nobreak"><math><mn>1</mn></math>.</span> In this writing a small shift and a small wave, suitably combined, become two very plain operations: multiplying by <span class="rh-nobreak"><math><mi>z</mi></math>,</span> which raises the degree by one, and differentiating, which lowers it.</p>
+<aside class="rh-note rh-note--aside"><p>The space is named for the physicist Vladimir Fock, who used it to count particles. The degree is the number of particles and the vacuum has none. Multiplying by <math><mi>z</mi></math> creates a particle, and differentiating destroys one.</p></aside>
+<p>Start from the vacuum <math><mn>1</mn></math> and multiply by <math><mi>z</mi></math> again and again. Out come the polynomials. In this writing they are the functions that the proof works with at the infinite places, and their lengths are the ones of <a href="../12/">The Gram Determinant</a>:</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><msup><mi>z</mi><mi class="tml-sml-pad">j</mi></msup><mo separator="true">,</mo><msup><mi>z</mi><mi class="tml-sml-pad">j</mi></msup><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><mi>j</mi><mo form="postfix" stretchy="false">!</mo></mrow></math></div>
+<p>So the Gaussian norm was not a convenient choice. It is the natural length on the home of the Heisenberg operators. (The proof’s own files fold the bell curve of the ruler into the function. They write the polynomial <math><mi>P</mi></math> as <math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>|</mi><mi>z</mi><msup><mi>|</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup></mrow></math> and the vacuum as <span class="rh-nobreak"><math><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>|</mi><mi>z</mi><msup><mi>|</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow></msup></math>.</span> That is the same vector, written with the weight inside.) Physicists call this writing the <strong>Fock space</strong>.</p>
+<p>The two operations are mirror images of each other:</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>z</mi><mspace width="0.1667em"></mspace><mi>P</mi><mo separator="true">,</mo><mtext> </mtext><mi>Q</mi><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>P</mi><mo separator="true">,</mo><mtext> </mtext><mi>∂</mi><mi>Q</mi><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow></mrow></math></div>
+<p>Check it on monomials: <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>z</mi><mo>⋅</mo><msup><mi>z</mi><mrow class="tml-sml-pad"><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mo separator="true">,</mo><msup><mi>z</mi><mi class="tml-sml-pad">j</mi></msup><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><mi>j</mi><mo form="postfix" stretchy="false">!</mo></mrow></math>,</span> and <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><msup><mi>z</mi><mrow class="tml-sml-pad"><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mo separator="true">,</mo><mi>j</mi><msup><mi>z</mi><mrow class="tml-sml-pad"><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><mi>j</mi><mo>⋅</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo form="postfix" stretchy="false">!</mo></mrow></math>,</span> the same. Use the rule over and over to move all of <math><mi>P</mi></math> across, and you find that pairing with a polynomial <math><mi>P</mi></math> is the same as applying <math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>∂</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and evaluating at <span class="rh-nobreak"><math><mn>0</mn></math>,</span> up to a complex conjugate.</p>
+<aside class="rh-note rh-note--recall"><p>From <a href="../24/">Lifts</a>: the value of a form at a class is a polynomial of a fixed shape, measured with the Gaussian weights of <a href="../12/">The Gram Determinant</a>.</p></aside>
+<div class="rh-box rh-box--idea" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Idea</span> <span class="rh-box-title">Pairing with a polynomial is taking a jet</span></p>
+<p>This is the idea of <a href="../23/">A Lift You Already Know</a> in its cleanest form. It is also how the polynomial values of a form meet the derivatives inside a lift: the values of forms in <a href="../24/">Lifts</a> are vectors of this very space, and a lift pairs them, polynomial against polynomial.</p>
+</div>
+<p>The proof needs the home at every prime as well, because lattices are made at the primes. There the part of the bell curve is played by the function that marks a lattice: of absolute value <math><mn>1</mn></math> on the lattice and <math><mn>0</mn></math> off it. <a href="../32/">The Kernel and the Lift</a> says how the pieces at all the places are put together.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="symmetries-become-operators">
+<h3 id="symmetries-become-operators">Symmetries Become Operators</h3>
+<p>Start in the plane of <a href="../30/">Translations That Do Not Commute</a>, where everything can be seen. Its big group is the linear maps of the plane that keep signed areas. Two of them are easy to catch at work.</p>
+<ul class="rh-list">
+  <li><strong>A shear.</strong> Multiplying a function by <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>π</mi><mi>i</mi><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></math> turns the operator of the step <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> into that of <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>,</span> times a phase. So this multiplication is what the shear <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>↦</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> does to functions.</li>
+  <li><strong>A quarter turn.</strong> The Fourier transform, as above.</li>
+</ul>
+<aside class="rh-note rh-note--recall"><p>From <a href="../23/">A Lift You Already Know</a>: the moves of <math><mi>τ</mi></math> are <span class="rh-nobreak"><math><mrow><mi>τ</mi><mo>↦</mo><mfrac><mrow><mi>a</mi><mi>τ</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi><mi>τ</mi><mo>+</mo><mi>d</mi></mrow></mfrac></mrow></math>,</span> with whole numbers <math><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi></mrow></math> and <span class="rh-nobreak"><math><mrow><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> The two basic ones are <math><mrow><mi>τ</mi><mo>↦</mo><mi>τ</mi><mo>+</mo><mn>1</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mi>τ</mi><mo>↦</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mi>/</mi><mi>τ</mi></mrow></math>.</span></p></aside>
+<p>These two maps generate the moves of <math><mi>τ</mi></math> of <a href="../23/">A Lift You Already Know</a>. The <math><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow></math> matrices of determinant <math><mn>1</mn></math> are exactly the maps of the plane that keep signed areas, and the shear and the quarter turn are <math><mrow><mi>τ</mi><mo>↦</mo><mi>τ</mi><mo>+</mo><mn>1</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mi>τ</mi><mo>↦</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mi>/</mi><mi>τ</mi></mrow></math>.</span> Multiplying by <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>π</mi><mi>i</mi><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></math> is what turns <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>π</mi><mi>i</mi><mi>τ</mi><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></math> into <span class="rh-nobreak"><math><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>π</mi><mi>i</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></math>.</span> And Jacobi’s inversion is the statement about the quarter turn.</p>
+<p>The same thing happens for every symmetry of the area, in every space. Let <math><mi>g</mi></math> be an element of the big group. Then the operators <math><mrow><mi>H</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> obey the same rule as the operators <span class="rh-nobreak"><math><mrow><mi>H</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> because <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>g</mi><mi>x</mi><mo separator="true">,</mo><mi>g</mi><mi>y</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math>.</span> By Stone and von Neumann, two systems with the same rule are the same system in different coordinates. So there is an operator <math><mrow><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> that converts one into the other:</p>
+<div class="ui-equation rh-key" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.2778em"></mspace><mi>H</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.2778em"></mspace><mi>ω</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mo>=</mo><mi>H</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<aside class="rh-note rh-note--aside"><p>The displayed rule fixes <math><mrow><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> only up to a constant factor. Choosing the constants so that the product rule holds exactly takes real work. For our unitary groups it can be done.</p></aside>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Weil representation</span></p>
+<p>The operators <span class="rh-nobreak"><math><mrow><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> one for each symmetry <math><mi>g</mi></math> of the area, with their constants chosen so that <span class="rh-nobreak"><math><mrow><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>g</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><msup><mi>g</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p>
+</div>
+<p>Nobody chose <span class="rh-nobreak"><math><mi>ω</mi></math>.</span> It is forced on us by the uniqueness theorem. That is why it knows things nobody put in: Jacobi’s symmetry of theta was one of them.</p>
+<aside class="rh-note rh-note--aside"><p>Up to a power of the determinants of <math><mi>g</mi></math> and <span class="rh-nobreak"><math><mi>h</mi></math>.</span> That power is a setting of the machine, the character of the lift, and <a href="../32/">The Kernel and the Lift</a> says what it is.</p></aside>
+<p>For our dual pair we restrict <math><mi>ω</mi></math> to the two groups inside the big one. On the top road, where both spaces are definite, the result is as plain as it could be. There both groups are made of rotations, and rotations keep lengths, so they keep the bell curve, which depends only on length. They move the vacuum nowhere, and on the polynomials around it they simply move the variable:</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>ω</mi><mo form="prefix" stretchy="false">(</mo><mi>g</mi><mo separator="true">,</mo><mi>h</mi><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>P</mi><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo form="prefix" stretchy="false">(</mo><msup><mi>h</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mi>x</mi><mspace width="0.1667em"></mspace><mi>g</mi><mo form="postfix" stretchy="false">)</mo></mrow></math></div>
+<p>Here <math><mi>x</mi></math> is a map from <math><mi>S</mi></math> to <span class="rh-nobreak"><math><mi>T</mi></math>,</span> and <math><mi>P</mi></math> a polynomial in its entries.</p>
+<p>So now we have a space, <span class="rh-nobreak"><math><mrow><mi>Hom</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> We have functions on it, the vacuum and the polynomials around it. And we have both groups acting on those functions. What is still missing is a function of the two group variables, the kernel, and the sum that turns it into a lift. That is <a href="../32/">The Kernel and the Lift</a>.</p>
+</section>
+<aside class="rh-questions" aria-label="Questions and answers">
+<dl>
+<dt>What do the two unitary groups act on together, and what do they keep?</dt>
+<dd>The space <math><mrow><mi>Hom</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> of all maps from <math><mi>S</mi></math> to <span class="rh-nobreak"><math><mi>T</mi></math>.</span> One group multiplies a map on the right and the other on the left, so they never get in each other’s way. Both keep its length, and so they keep the area, the imaginary part of the pairing. They form a dual pair inside the symplectic group, the group of all symmetries of that area.</dd>
+<dt>Why is the bell curve the centre of the home?</dt>
+<dd>The Fourier transform swaps shifts and waves, so it is the quarter turn of the plane of steps. The bell curve <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>π</mi><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></math> is the function it leaves alone. Everything else in the home is built from it by shifts, waves and sums.</dd>
+<dt>Where does the Gaussian norm of <a href="../12/">The Gram Determinant</a> show up here?</dt>
+<dd>Written with a complex variable, the home is the space of functions of <math><mi>z</mi></math> with the Gaussian norm, and the vacuum is the constant <span class="rh-nobreak"><math><mn>1</mn></math>.</span> Multiplying by <math><mi>z</mi></math> and differentiating are mirror images, and <math><msup><mi>z</mi><mi class="tml-sml-pad">j</mi></msup></math> has squared length <span class="rh-nobreak"><math><mrow><mi>j</mi><mo form="postfix" stretchy="false">!</mo></mrow></math>.</span> So the values of forms, which are polynomials measured with these weights, live in this space.</dd>
+<dt>Why does every symmetry of the space become an operator?</dt>
+<dd>A symmetry of the area turns the Heisenberg operators into another system with the same rule. There is only one such system, so some operator <math><mrow><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> has to convert one into the other. Those operators are the Weil representation. Nobody chose them.</dd>
+<dt>In the plane, which operators do a shear and a quarter turn become?</dt>
+<dd>The shear <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>↦</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>t</mi><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> becomes multiplication by <span class="rh-nobreak"><math><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>π</mi><mi>i</mi><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></math>,</span> which turns <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>π</mi><mi>i</mi><mi>τ</mi><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></math> into <span class="rh-nobreak"><math><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>π</mi><mi>i</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></msup></math>.</span> The quarter turn becomes the Fourier transform, and Jacobi’s inversion <math><mrow><mi>τ</mi><mo>↦</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mi>/</mi><mi>τ</mi></mrow></math> is the statement about it.</dd>
+</dl>
+</aside>
+<nav class="rh-pager" aria-label="Notes before and after"><a class="rh-pager-previous" rel="prev" href="../30/"><span aria-hidden="true">←</span> Translations That Do Not Commute</a><a class="rh-pager-next" rel="next" href="../32/">The Kernel and the Lift <span aria-hidden="true">→</span></a></nav>
+      </main>
+    </div>
+  </body>
+</html>

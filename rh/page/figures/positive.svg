@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-label="Two discs of radius 1 around 0. On the left, for the sum 1 + z + z squared and so on, the point where the sum breaks is z = 1, on the positive real axis. On the right, for the sum 1 − z + z squared and so on, it is z = −1, and at z = 1 the function is one half.">
+  <defs>
+    <marker id="pos-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-fill-ink" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+  <g font-size="16" text-anchor="middle">
+    <text x="170" y="24">1 + <tspan class="fig-math" font-style="italic">z</tspan> + <tspan class="fig-math" font-style="italic">z</tspan>² + ⋯</text>
+    <text x="470" y="24">1 − <tspan class="fig-math" font-style="italic">z</tspan> + <tspan class="fig-math" font-style="italic">z</tspan>² − ⋯</text>
+  </g>
+  <circle class="fig-fill-soft fig-line" cx="170" cy="135" r="85" stroke-width="1"/>
+  <circle class="fig-fill-soft fig-line" cx="470" cy="135" r="85" stroke-width="1"/>
+  <line class="fig-line" x1="60" y1="135" x2="170" y2="135" stroke-width="1"/>
+  <line class="fig-line" x1="360" y1="135" x2="470" y2="135" stroke-width="1"/>
+  <line class="fig-ink" x1="170" y1="135" x2="292" y2="135" stroke-width="1.6" marker-end="url(#pos-arrow)"/>
+  <line class="fig-ink" x1="470" y1="135" x2="592" y2="135" stroke-width="1.6" marker-end="url(#pos-arrow)"/>
+  <g class="fig-fill-ink"><circle cx="170" cy="135" r="3"/><circle cx="470" cy="135" r="3"/></g>
+  <circle class="fig-fill-accent" cx="255" cy="135" r="6"/>
+  <circle class="fig-fill-accent" cx="385" cy="135" r="6"/>
+  <circle class="fig-ink fig-fill-paper" cx="555" cy="135" r="5" stroke-width="1.5"/>
+  <g font-size="15" text-anchor="middle">
+    <text x="170" y="158">0</text><text x="470" y="158">0</text>
+    <text x="255" y="158">1</text><text x="385" y="158">−1</text><text x="555" y="158">1</text>
+  </g>
+  <g font-size="15" text-anchor="middle" class="fig-accent-text">
+    <text x="255" y="114">breaks here</text>
+    <text x="385" y="114">breaks here</text>
+  </g>
+  <g font-size="15" text-anchor="middle" class="fig-muted">
+    <text x="555" y="114">only ½ here</text>
+    <text x="170" y="242" font-style="italic">the walk meets the trouble</text>
+    <text x="470" y="242" font-style="italic">the walk passes it by</text>
+  </g>
+</svg>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chapter 41 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Seesaw.">
+    <link rel="canonical" href="https://jehlp.net/notes/rh/41/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="jehlp.net">
+    <meta property="og:title" content="Back on the Top Road · Riemann Hypothesis">
+    <meta property="og:description" content="Chapter 41 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Seesaw.">
+    <meta property="og:url" content="https://jehlp.net/notes/rh/41/">
+    <meta property="og:image" content="https://jehlp.net/site-theme/v2/cards/notes.png">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="The Notes symbol">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>Back on the Top Road · Riemann Hypothesis · jehlp.net</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
+    <link rel="stylesheet" href="../styles.css?v=mxfu5z0r">
+    <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
+  </head>
+  <body data-site-tone="blue">
+    <a class="skip-link" href="#notes">Skip to the notes</a>
+    <header class="site-header site-header--identity">
+      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="../">Riemann Hypothesis</a></h1></div>
+      <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
+    </header>
+    <div class="rh-shell">
+      <nav class="rh-toc" aria-label="Contents">
+        <details open>
+          <summary>Contents</summary>
+          <ol>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../">The Question</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../"><span class="rh-toc-number">1</span><span>The Riemann Hypothesis</span></a></li>
+          <li class="rh-toc-note"><a href="../2/"><span class="rh-toc-number">2</span><span>Zeroes as Waves</span></a></li>
+          <li class="rh-toc-note"><a href="../3/"><span class="rh-toc-number">3</span><span>Characters and GRH</span></a></li>
+          <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>From Zeroes to an Inequality</span></a></li>
+          <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>One Side Is Enough</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../6/">The Strategy</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>Chebyshev's Principle</span></a></li>
+          <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>Integers in a Wider World</span></a></li>
+          <li class="rh-toc-note"><a href="../8/"><span class="rh-toc-number">8</span><span>The Lemniscate Sine</span></a></li>
+          <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The Sum over Inert Primes</span></a></li>
+          <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>Twisted Zeroes</span></a></li>
+          <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>The Blueprint</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../12/">The Tools</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>The Gram Determinant</span></a></li>
+          <li class="rh-toc-note"><a href="../13/"><span class="rh-toc-number">13</span><span>The Field E</span></a></li>
+          <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>Frobenius</span></a></li>
+          <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Why Inert Primes Divide</span></a></li>
+          <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>Theta Functions</span></a></li>
+          <li class="rh-toc-note"><a href="../17/"><span class="rh-toc-number">17</span><span>Thetas in Many Variables</span></a></li>
+          <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Jets and Ramps</span></a></li>
+          <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Size and the Period</span></a></li>
+          <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>The Lemniscate on the Scales</span></a></li>
+          <li class="rh-toc-note"><a href="../21/"><span class="rh-toc-number">21</span><span>The Accounting</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../22/">The Vectors</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>Hermitian Spaces</span></a></li>
+          <li class="rh-toc-note"><a href="../23/"><span class="rh-toc-number">23</span><span>A Lift You Already Know</span></a></li>
+          <li class="rh-toc-note"><a href="../24/"><span class="rh-toc-number">24</span><span>Lifts</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../25/">The Construction</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Two Routes</span></a></li>
+          <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>Source Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Target Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../28/"><span class="rh-toc-number">28</span><span>The Poincaré Map</span></a></li>
+          <li class="rh-toc-note"><a href="../29/"><span class="rh-toc-number">29</span><span>Closing the Loop</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../30/">Inside the Lifts</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Translations That Do Not Commute</span></a></li>
+          <li class="rh-toc-note"><a href="../31/"><span class="rh-toc-number">31</span><span>The Weil Representation</span></a></li>
+          <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>The Kernel and the Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../33/"><span class="rh-toc-number">33</span><span>Definite and Indefinite Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>Steering the Weights</span></a></li>
+          <li class="rh-toc-note"><a href="../35/"><span class="rh-toc-number">35</span><span>Twisted Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>The Prime N</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../37/">The Seesaw</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../37/"><span class="rh-toc-number">37</span><span>The Hinge</span></a></li>
+          <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">38</span><span>One Step Up</span></a></li>
+          <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">39</span><span>Two Steps Make a Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">40</span><span>No New Denominators</span></a></li>
+          <li class="rh-toc-note is-current"><a href="../41/" aria-current="page"><span class="rh-toc-number">41</span><span>Back on the Top Road</span></a>
+            <ul class="rh-toc-sections">
+              <li><a href="#the-glue">The Glue</a></li>
+              <li><a href="#one-operator">One Operator</a></li>
+              <li><a href="#the-division-at-the-end">The Division at the End</a></li>
+              <li><a href="#the-pipeline">The Pipeline</a></li>
+              <li><a href="#the-loop-closed">The Loop Closed</a></li>
+            </ul></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../42/">Looking Back</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../42/"><span class="rh-toc-number">42</span><span>What Is Proved and What Is Owed</span></a></li>
+          <li class="rh-toc-note"><a href="../43/"><span class="rh-toc-number">43</span><span>Words and Letters</span></a></li>
+          </ol>
+        </li>
+          </ol>
+        </details>
+        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+      </nav>
+      <main id="notes" class="prose rh-notes" tabindex="-1">
+<h2 class="rh-title"><span class="rh-title-number">41</span> Back on the Top Road</h2>
+<section class="rh-section rh-lead">
+<p>The seesaw identity is in, with its fine print. But the top road did not come out of the unfolding in the plain form that the rest of the proof can compute with: its lifts are glued in pairs at <span class="rh-nobreak"><math><mi>N</mi></math>,</span> and at the very end the chain is restricted and divided. This short note takes the glue apart with one operator, says where the division comes from, and then follows a source form all the way from the bottom road to Theorem A.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-glue">
+<h3 id="the-glue">The Glue</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../39/">Two Steps Make a Lift</a>: in a double stage the ties of the bottom road add up to a tie between the last basis vectors of <math><mi>X</mi></math> and of <span class="rh-nobreak"><math><msup><mi>X</mi><mrow class="tml-med-pad"><mo lspace="0em" rspace="0em" class="tml-prime">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup></math>.</span> Two lifts of the top road are glued at <math><mi>N</mi></math> when they have one datum between them, the mark of such a tied lattice, and it does not come apart into a datum for each lift.</p></aside>
+<p>Away from <math><mi>N</mi></math> a pair of lifts of the top road is just two lifts, each with its own datum, and each is a table of jets (<a href="../33/">Definite and Indefinite Lifts</a>). At <math><mi>N</mi></math> the pair has one datum for the two of them. Whether a map from <math><mi>X</mi></math> to <math><msup><mi>X</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> is allowed depends on which map from <math><msup><mi>X</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> to <math><msup><mi>X</mi><mrow class="tml-med-pad"><mo lspace="0em" rspace="0em" class="tml-prime">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup></math> goes with it. So a glued pair is not two tables of jets, and the vectors are not yet in the form that Theorem A needs.</p>
+<aside class="rh-note rh-note--recall"><p>From <a href="../36/">The Prime N</a>: at <math><mi>N</mi></math> the forms of the top road see a mark <span class="rh-nobreak"><math><mi>ε</mi></math>,</span> a vector of the lattice <math><mi>L</mi></math> taken modulo <span class="rh-nobreak"><math><mi>N</mi></math>,</span> and <math><mrow><msup><mi>L</mi><mo form="prefix" stretchy="false" class="tml-sml-pad">+</mo></msup><mo>=</mo><mi>L</mi><mo>+</mo><msub><mi class="mathcal">𝒪</mi><mi>E</mi></msub><mspace width="0.1667em"></mspace><mi>ε</mi><mi>/</mi><mi>N</mi></mrow></math> is the lattice one step bigger. The direct datum asks a map to send <math><mi>L</mi></math> into <math><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math> and the mark to the mark. The mirror datum lets the map land in <math><msup><mi>L</mi><mrow class="tml-sml-pad"><mo lspace="0em" rspace="0em" class="tml-prime">′</mo><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">+</mo></mrow></msup></math> and weights it by an <span class="rh-nobreak"><math><mi>N</mi></math>th</span> root of unity that records where the mark went.</p></aside>
+<p>The way out uses the two kinds of data of <a href="../36/">The Prime N</a>. Direct data are the easy ones: a lift with a direct datum is a table of jets with one more condition on the maps. Mirror data are the awkward ones. They are two views of the same information, a spike and a wave, and what is missing is a way to turn the one into the other.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="one-operator">
+<h3 id="one-operator">One Operator</h3>
+<aside class="rh-note rh-note--term"><p><strong><span class="rh-nobreak"><math><msub><mi>U</mi><mi>N</mi></msub></math>.</span></strong> An operator on forms of the top road. The letter has nothing to do with the unitary groups <math><mrow><mi>U</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> or with the pushes <math><mrow><mi>Up</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> of the Seesaw part. Its classical cousin is Atkin’s operator <math><msub><mi>U</mi><mi>p</mi></msub></math> on modular forms, which also replaces a lattice by the lattices one step away.</p></aside>
+<div class="rh-box rh-box--definition" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">The operator <math><msub><mi>U</mi><mi>N</mi></msub></math></span></p>
+<p><math><msub><mi>U</mi><mi>N</mi></msub></math> acts on the forms of the top road at <span class="rh-nobreak"><math><mi>N</mi></math>.</span> It replaces <math><mi>L</mi></math> by <span class="rh-nobreak"><math><msup><mi>L</mi><mo form="prefix" stretchy="false" class="tml-sml-pad">+</mo></msup></math>,</span> and sums over the possible new marks, each weighted by an <span class="rh-nobreak"><math><mi>N</mi></math>th</span> root of unity.</p>
+</div>
+<p>This is the wave-to-spike step. A form fed to <math><msub><mi>U</mi><mi>N</mi></msub></math> is read on the bigger lattice, at every place the mark could be, and the readings are added up with phases. That is what a mirror datum does inside a lift. So a mirror lift ought to be a direct lift with <math><msub><mi>U</mi><mi>N</mi></msub></math> attached, and it is, once its lattice is moved from <math><mi>L</mi></math> to <span class="rh-nobreak"><math><msup><mi>L</mi><mo form="prefix" stretchy="false" class="tml-sml-pad">+</mo></msup></math>.</span></p>
+<div class="rh-box rh-box--theorem" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">At <math><mi>N</mi></math> the chain collapses</span></p>
+<p>On ramified forms:</p>
+<ol class="rh-list">
+  <li>a glued pair is a direct lift followed by a mirror lift, multiplied by the number of possible marks;</li>
+  <li>a mirror lift, once its lattice is moved from <math><mi>L</mi></math> to <span class="rh-nobreak"><math><msup><mi>L</mi><mo form="prefix" stretchy="false" class="tml-sml-pad">+</mo></msup></math>,</span> is a direct lift followed by <span class="rh-nobreak"><math><msub><mi>U</mi><mi>N</mi></msub></math>;</span></li>
+  <li><math><msub><mi>U</mi><mi>N</mi></msub></math> can be moved past a direct lift, at the cost of a known factor;</li>
+  <li>so a chain of <math><mi>m</mi></math> lifts glued in pairs is a known number times this: apply <math><msub><mi>U</mi><mi>N</mi></msub></math> to the source form <math><mrow><mi>m</mi><mi>/</mi><mn>2</mn></mrow></math> times, and then take <math><mi>m</mi></math> direct lifts.</li>
+</ol>
+</div>
+<p>Items 1 to 3 are statements about one or two lifts, and the Lean proof checks each of them by a computation with the data at <span class="rh-nobreak"><math><mi>N</mi></math>.</span> We take them on trust. Item 4 is bookkeeping, and it is worth doing once by hand. In the toy chain <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>=</mo><mn>4</mn></mrow></math>,</span> so there are two glued pairs. Write <math><mi>D</mi></math> for a direct lift, <math><mi>M</mi></math> for a mirror lift, and read each line from left to right in the order the steps are taken.</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>two glued pairs</mtext></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mtext>start</mtext></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mi>D</mi><mspace width="0.1667em"></mspace><mi>M</mi><mspace width="0.2778em"></mspace><mi>D</mi><mspace width="0.1667em"></mspace><mi>M</mi></mrow></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mtext>by 1</mtext></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mi>D</mi><mspace width="0.1667em"></mspace><mi>D</mi><mspace width="0.1667em"></mspace><msub><mi>U</mi><mi>N</mi></msub><mspace width="0.2778em"></mspace><mi>D</mi><mspace width="0.1667em"></mspace><mi>D</mi><mspace width="0.1667em"></mspace><msub><mi>U</mi><mi>N</mi></msub></mrow></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mtext>by 2</mtext></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><msub><mi>U</mi><mi>N</mi></msub><mspace width="0.1667em"></mspace><msub><mi>U</mi><mi>N</mi></msub><mspace width="0.2778em"></mspace><mi>D</mi><mspace width="0.1667em"></mspace><mi>D</mi><mspace width="0.1667em"></mspace><mi>D</mi><mspace width="0.1667em"></mspace><mi>D</mi></mrow></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mtext>by 3, six times</mtext></mtd></mtr></mtable></math></div>
+<p>Each use of 3 moves one <math><msub><mi>U</mi><mi>N</mi></msub></math> one place to the left and costs one known factor: two moves for the first <math><msub><mi>U</mi><mi>N</mi></msub></math> and four for the second. At the end <math><msub><mi>U</mi><mi>N</mi></msub></math> has acted twice on the source form, and then four direct lifts follow. With <math><mi>m</mi></math> lifts there are <math><mrow><mi>m</mi><mi>/</mi><mn>2</mn></mrow></math> copies of <math><msub><mi>U</mi><mi>N</mi></msub></math> to move.</p>
+<p>So at the one prime where the data looked complicated, the chain is the plainest possible chain after all, applied to a source form that <math><msub><mi>U</mi><mi>N</mi></msub></math> has worked on first, up to a number we know. That number has bounded divisibility by <span class="rh-nobreak"><math><mi>N</mi></math>,</span> which matters for the cost at <math><mi>N</mi></math> below.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-division-at-the-end">
+<h3 id="the-division-at-the-end">The Division at the End</h3>
+<p>The last double stage of <a href="../39/">Two Steps Make a Lift</a> left one more thing at <span class="rh-nobreak"><math><mi>N</mi></math>.</span> There the vector <math><mi>z</mi></math> of the bottom road changed sides, and <span class="rh-nobreak"><math><mrow><mi>z</mi><mi>/</mi><msub><mi>π</mi><mi>N</mi></msub></mrow></math>,</span> of length <span class="rh-nobreak"><math><mn>1</mn></math>,</span> became the last basis vector of <span class="rh-nobreak"><math><msub><mi>X</mi><mi>m</mi></msub></math>.</span> The chain is a form on <span class="rh-nobreak"><math><msub><mi>X</mi><mi>m</mi></msub></math>,</span> read only on <span class="rh-nobreak"><math><msub><mi>Y</mi><mi>m</mi></msub></math>,</span> the vectors perpendicular to <span class="rh-nobreak"><math><mi>z</mi></math>.</span></p>
+<aside class="rh-note rh-note--aside"><p><math><msub><mi>π</mi><mi>N</mi></msub></math> is a number of <math><mi>E</mi></math> with <span class="rh-nobreak"><math><mrow><mi>N</mi><mo>=</mo><msub><mi>π</mi><mi>N</mi></msub><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub></mrow></math>;</span> the primes of <math><mi>E</mi></math> that divide it are half of the primes above <span class="rh-nobreak"><math><mi>N</mi></math>.</span> It is not the number <span class="rh-nobreak"><math><mrow><mn>3.14</mn><mi>…</mi></mrow></math>,</span> and it is not the count of primes <span class="rh-nobreak"><math><mrow><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p></aside>
+<p>Now count sizes. The jets in the chain are polynomials, and in the last coordinate of <math><msub><mi>X</mi><mi>m</mi></msub></math> they are homogeneous: every term has the same degree in it. The proof divides the chain by powers of <math><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub></math> and its conjugates, and the homogeneity fixes the power. This is the division of <a href="../36/">The Prime N</a>. Why the division is allowed is a computation we do not open. At every infinite place <math><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub></math> has absolute value <span class="rh-nobreak"><math><msqrt><mi>N</mi></msqrt></math>.</span> So at each a-place of <a href="../21/">The Accounting</a>, where the jets have order <span class="rh-nobreak"><math><mi>a</mi></math>,</span> the squared length comes down by about <span class="rh-nobreak"><math><msup><mi>N</mi><mi class="tml-med-pad">a</mi></msup></math>,</span> or by <math><mrow><mi>a</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi></mrow></math> on the log scale.</p>
+<p>That answers a question left open in <a href="../36/">The Prime N</a>: why <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi></mrow></math> grows with <span class="rh-nobreak"><math><mi>m</mi></math>.</span> Each of the <math><mi>m</mi></math> lifts comes out a little too long, by the unmatched lines of <a href="../21/">The Accounting</a>. The division happens once, at the end of the chain. So one saving of <math><mrow><mi>a</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi></mrow></math> has to pay for the excess of all <math><mi>m</mi></math> lifts, and the proof chooses <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi></mrow></math> to be about <math><mi>m</mi></math> times the excess of one lift, divided by <span class="rh-nobreak"><math><mi>a</mi></math>.</span> The window it allows is between <math><mi>m</mi></math> and <math><mrow><mn>30</mn><mi>m</mi></mrow></math> times <span class="rh-nobreak"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>b</mi></mrow></math>.</span></p>
+<p>The price is paid at <math><mi>N</mi></math> itself. Dividing by powers of <math><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub></math> and its conjugates takes away integrality at the primes above <span class="rh-nobreak"><math><mi>N</mi></math>,</span> and the proof bounds that loss separately, as a local estimate inside Theorem A: the cost at <span class="rh-nobreak"><math><mi>N</mi></math>.</span> It is bookkeeping we do not open.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-pipeline">
+<h3 id="the-pipeline">The Pipeline</h3>
+<p>Here is the whole road from a source form to Theorem A, in one place. Start with a ramified source form <math><mi>φ</mi></math> and its Poincaré series <span class="rh-nobreak"><math><mrow><mi>P</mi><mi>φ</mi></mrow></math>,</span> a target form on <math><msub><mi>Y</mi><mn>0</mn></msub></math> (<a href="../28/">The Poincaré Map</a>). Pair the bottom road <math><mrow><mi>Bot</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with a form on <math><msub><mi>Y</mi><mi>m</mi></msub></math> and unfold it one stage at a time (<a href="../38/">One Step Up</a>). The stages come in twos, and each two turn the seed’s form into a pair of lifts of the top road, glued at <math><mi>N</mi></math> (<a href="../39/">Two Steps Make a Lift</a>). The outer variables become finite sums over cuts, and the ramified condition keeps them finite and free of new denominators (<a href="../40/">No New Denominators</a>). The glue comes off with <span class="rh-nobreak"><math><msub><mi>U</mi><mi>N</mi></msub></math>,</span> which leaves direct lifts after <span class="rh-nobreak"><math><msubsup><mi>U</mi><mi>N</mi><mrow class="tml-sml-pad"><mi>m</mi><mi>/</mi><mn>2</mn></mrow></msubsup></math>,</span> and the chain is restricted to <math><msub><mi>Y</mi><mi>m</mi></msub></math> and divided by powers of <math><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub></math> and its conjugates (this note). Direct lifts are tables of theta jets (<a href="../24/">Lifts</a>, <a href="../33/">Definite and Indefinite Lifts</a>). And tables of jets are what Theorem A bounds (<a href="../26/">Source Forms</a>).</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd class="tml-left" style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>step</mtext></mtd><mtd class="tml-left" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><mtext>what we hold</mtext></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>start</mtext></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mrow><mi>Bot</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>unfold</mtext></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mtext>a seed at each stage</mtext></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>two stages</mtext></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mtext>a glued pair of top lifts</mtext></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>cuts</mtext></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mtext>a finite chain datum</mtext></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>collapse</mtext></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mrow><msubsup><mi>U</mi><mi>N</mi><mrow class="tml-sml-pad"><mi>m</mi><mi>/</mi><mn>2</mn></mrow></msubsup><mtext>, then direct lifts</mtext></mrow></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>read off</mtext></mtd><mtd class="tml-left" style="padding-left:5.9776pt;padding-right:0pt;"><mtext>tables of jets</mtext></mtd></mtr></mtable></math></div>
+<p>Which chain are the “short lifts” of Theorem A? They are the vectors of the bottom road, with no twist: <span class="rh-nobreak"><math><mrow><mi>Bot</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> and its copies moved by the finite group <math><msub><mi>G</mi><mi>M</mi></msub></math> of <a href="../28/">The Poincaré Map</a>. Theorem A bounds them by computing them on the other side of the identity, as a constant times <span class="rh-nobreak"><math><mrow><mi>Top</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> which by the pipeline is a finite combination of tables of jets. The twisted chains are not in Theorem A. They are there for the lower bound (<a href="../35/">Twisted Lifts</a>).</p>
+</section>
+
+<section class="rh-section" aria-labelledby="the-loop-closed">
+<h3 id="the-loop-closed">The Loop Closed</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="../29/">Closing the Loop</a>: one set of vectors lives a double life. Along the top road a vector is a finite sum of theta jets, so it is integral, divisible along the ramps, and short. Along the bottom road it is the lift of a target form, which is where the lower bound can be proved.</p></aside>
+<p><a href="../29/">Closing the Loop</a> asked us to accept the seesaw identity and with it the double life of the vectors. That debt is now paid, as far as these notes go. The identity is <span class="rh-nobreak"><math><mrow><msub><mi>Bot</mi><mi>ϑ</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>c</mi><mrow><mi>s</mi><mi>s</mi></mrow></msub><msub><mi>Top</mi><mi>ϑ</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>φ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> and the five notes of this part have shown where every piece of it comes from: the constant, the datum, the glue, and the division at <span class="rh-nobreak"><math><mi>N</mi></math>.</span> The vectors on the bottom road are the vectors on the top road.</p>
+<p>Some of it was quoted and not shown. In short:</p>
+<ul class="rh-list">
+  <li>passing a period through one lift, and the whole number that comes with it (<a href="../38/">One Step Up</a>);</li>
+  <li>the computations behind the averaging, and the constant <math><mi>C</mi></math> of the last stage (<a href="../39/">Two Steps Make a Lift</a>);</li>
+  <li>the factor from the infinite places, and where the power of <math><mi>M</mi></math> comes from (<a href="../40/">No New Denominators</a>);</li>
+  <li>the three local facts of the collapse, and the cost at <math><mi>N</mi></math> (this note);</li>
+  <li>that the vectors are not <math><mn>0</mn></math> (<a href="../36/">The Prime N</a>).</li>
+</ul>
+<p><a href="../42/">What Is Proved and What Is Owed</a> gathers these with everything else that was taken on trust.</p>
+</section>
+<aside class="rh-questions" aria-label="Questions and answers">
+<dl>
+<dt>What is a glued pair, and why is it a problem?</dt>
+<dd>Two consecutive lifts of the top road that share one datum at <span class="rh-nobreak"><math><mi>N</mi></math>,</span> the mark of a tied lattice, which does not come apart into a datum for each lift. A lift with its own direct datum is a table of jets. A glued pair is not, so the chain is not yet in a form that Theorem A can bound.</dd>
+<dt>What does <math><msub><mi>U</mi><mi>N</mi></msub></math> do?</dt>
+<dd>It replaces the lattice <math><mi>L</mi></math> by the one-step-bigger lattice <math><msup><mi>L</mi><mo form="prefix" stretchy="false" class="tml-sml-pad">+</mo></msup></math> and sums over the possible new marks, each weighted by an <span class="rh-nobreak"><math><mi>N</mi></math>th</span> root of unity. That turns the wave of a mirror datum into the spike of a direct one: a mirror lift, once its lattice is moved from <math><mi>L</mi></math> to <span class="rh-nobreak"><math><msup><mi>L</mi><mo form="prefix" stretchy="false" class="tml-sml-pad">+</mo></msup></math>,</span> is a direct lift followed by <span class="rh-nobreak"><math><msub><mi>U</mi><mi>N</mi></msub></math>.</span></dd>
+<dt>In the toy chain with <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>=</mo><mn>4</mn></mrow></math>,</span> what does the chain of glued pairs become?</dt>
+<dd>Two glued pairs are <span class="rh-nobreak"><math><mrow><mi>D</mi><mspace width="0.1667em"></mspace><mi>M</mi><mspace width="0.1667em"></mspace><mi>D</mi><mspace width="0.1667em"></mspace><mi>M</mi></mrow></math>,</span> a direct and a mirror lift twice. Each <math><mi>M</mi></math> is <math><mi>D</mi></math> followed by <span class="rh-nobreak"><math><msub><mi>U</mi><mi>N</mi></msub></math>,</span> and each <math><msub><mi>U</mi><mi>N</mi></msub></math> can be moved to the front at a known cost. So the chain is a known number times <math><msub><mi>U</mi><mi>N</mi></msub></math> applied twice to the source form, followed by four direct lifts.</dd>
+<dt>Where does the division by powers of <math><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub></math> come from, and why must <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi></mrow></math> grow with <span class="rh-nobreak"><math><mi>m</mi></math>?</span></dt>
+<dd>In the last stage <math><mrow><mi>z</mi><mi>/</mi><msub><mi>π</mi><mi>N</mi></msub></mrow></math> becomes the last basis vector of <span class="rh-nobreak"><math><msub><mi>X</mi><mi>m</mi></msub></math>,</span> and the chain is restricted to <span class="rh-nobreak"><math><msub><mi>Y</mi><mi>m</mi></msub></math>.</span> The proof divides it by powers of <math><msub><mover><mi>π</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>N</mi></msub></math> and its conjugates, and since the jets are homogeneous in the last coordinate, that homogeneity fixes the power. At the infinite places this lowers the squared length by about <math><mrow><mi>a</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi></mrow></math> on the log scale. It happens once, but it must pay for the excess of all <math><mi>m</mi></math> lifts, so <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi></mrow></math> is about <math><mi>m</mi></math> times the excess of one lift divided by <span class="rh-nobreak"><math><mi>a</mi></math>.</span></dd>
+<dt>Which vectors does Theorem A bound, and how?</dt>
+<dd>The untwisted bottom road applied to <span class="rh-nobreak"><math><mrow><mi>P</mi><mi>φ</mi></mrow></math>,</span> and its copies moved by <span class="rh-nobreak"><math><msub><mi>G</mi><mi>M</mi></msub></math>.</span> By the seesaw identity these are a constant times the top road applied to <span class="rh-nobreak"><math><mi>φ</mi></math>,</span> which after the collapse is a combination of tables of theta jets, and those can be bounded.</dd>
+</dl>
+</aside>
+<nav class="rh-pager" aria-label="Notes before and after"><a class="rh-pager-previous" rel="prev" href="../40/"><span aria-hidden="true">←</span> No New Denominators</a><a class="rh-pager-next" rel="next" href="../42/">What Is Proved and What Is Owed <span aria-hidden="true">→</span></a></nav>
+      </main>
+    </div>
+  </body>
+</html>

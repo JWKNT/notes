@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 252" role="img" aria-label="Two copies of a hall with four seats at the corners of a square. Seat 1 is top right, seat 2 top left, seat 3 bottom left and seat 4 bottom right, and each seat carries its variable z. Arrows run from each seat to its partner and are labelled with a coupling. On the left, for p equal to 3, the arrows go from 1 to 2, from 2 to 4, from 4 to 3 and from 3 to 1, with the couplings z 1 cubed z 2, z 2 cubed z 4, z 4 cubed z 3 and z 3 cubed z 1. On the right, for p equal to 11, arrows go both ways between seats 1 and 4 and both ways between seats 2 and 3, with the couplings z 1 to the 11 z 4, z 4 to the 11 z 1, z 2 to the 11 z 3 and z 3 to the 11 z 2.">
+  <defs>
+    <marker id="couplings-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="fig-fill-accent" d="M0 1 L9 5 L0 9 Z"/>
+    </marker>
+  </defs>
+  <g class="fig-ink" fill="none" stroke-width="1.3">
+    <circle cx="80" cy="55" r="21"/><circle cx="220" cy="55" r="21"/><circle cx="80" cy="195" r="21"/><circle cx="220" cy="195" r="21"/>
+    <circle cx="410" cy="55" r="21"/><circle cx="550" cy="55" r="21"/><circle cx="410" cy="195" r="21"/><circle cx="550" cy="195" r="21"/>
+  </g>
+  <g class="fig-accent" fill="none" stroke-width="1.6" marker-end="url(#couplings-arrow)">
+    <line x1="196" y1="55" x2="106" y2="55"/>
+    <line x1="97" y1="72" x2="201.6" y2="176.6"/>
+    <line x1="196" y1="195" x2="106" y2="195"/>
+    <line x1="97" y1="178" x2="201.6" y2="73.4"/>
+    <line x1="543" y1="79" x2="543" y2="169"/>
+    <line x1="557" y1="171" x2="557" y2="81"/>
+    <line x1="403" y1="79" x2="403" y2="169"/>
+    <line x1="417" y1="171" x2="417" y2="81"/>
+  </g>
+  <g font-size="18" text-anchor="middle" class="fig-math">
+    <text x="80" y="60">z<tspan font-size="13" dy="5" font-style="normal">2</tspan></text>
+    <text x="220" y="60">z<tspan font-size="13" dy="5" font-style="normal">1</tspan></text>
+    <text x="80" y="200">z<tspan font-size="13" dy="5" font-style="normal">3</tspan></text>
+    <text x="220" y="200">z<tspan font-size="13" dy="5" font-style="normal">4</tspan></text>
+    <text x="410" y="60">z<tspan font-size="13" dy="5" font-style="normal">2</tspan></text>
+    <text x="550" y="60">z<tspan font-size="13" dy="5" font-style="normal">1</tspan></text>
+    <text x="410" y="200">z<tspan font-size="13" dy="5" font-style="normal">3</tspan></text>
+    <text x="550" y="200">z<tspan font-size="13" dy="5" font-style="normal">4</tspan></text>
+  </g>
+  <g font-size="17" class="fig-math fig-accent-text">
+    <text x="150" y="43" text-anchor="middle">z<tspan font-size="12" dy="5" font-style="normal">1</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">3</tspan><tspan dy="8">z</tspan><tspan font-size="12" dy="5" font-style="normal">2</tspan></text>
+    <text x="150" y="219" text-anchor="middle">z<tspan font-size="12" dy="5" font-style="normal">4</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">3</tspan><tspan dy="8">z</tspan><tspan font-size="12" dy="5" font-style="normal">3</tspan></text>
+    <text x="188" y="113" text-anchor="start">z<tspan font-size="12" dy="5" font-style="normal">3</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">3</tspan><tspan dy="8">z</tspan><tspan font-size="12" dy="5" font-style="normal">1</tspan></text>
+    <text x="188" y="148" text-anchor="start">z<tspan font-size="12" dy="5" font-style="normal">2</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">3</tspan><tspan dy="8">z</tspan><tspan font-size="12" dy="5" font-style="normal">4</tspan></text>
+    <text x="566" y="132" text-anchor="start">z<tspan font-size="12" dy="5" font-style="normal">4</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">11</tspan><tspan dy="8">z</tspan><tspan font-size="12" dy="5" font-style="normal">1</tspan></text>
+    <text x="534" y="150" text-anchor="end">z<tspan font-size="12" dy="5" font-style="normal">1</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">11</tspan><tspan dy="8">z</tspan><tspan font-size="12" dy="5" font-style="normal">4</tspan></text>
+    <text x="394" y="132" text-anchor="end">z<tspan font-size="12" dy="5" font-style="normal">2</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">11</tspan><tspan dy="8">z</tspan><tspan font-size="12" dy="5" font-style="normal">3</tspan></text>
+    <text x="426" y="114" text-anchor="start">z<tspan font-size="12" dy="5" font-style="normal">3</tspan><tspan font-size="12" dy="-13" dx="-6.5" font-style="normal">11</tspan><tspan dy="8">z</tspan><tspan font-size="12" dy="5" font-style="normal">2</tspan></text>
+  </g>
+  <g font-size="18" text-anchor="middle" class="fig-math">
+    <text x="150" y="244">p<tspan font-style="normal"> = 3</tspan></text>
+    <text x="480" y="244">p<tspan font-style="normal"> = 11</tspan></text>
+  </g>
+</svg>

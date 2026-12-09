@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 196" role="img" aria-label="Three Young diagrams at one a-place, for the toy chain with made-up counts. On X0, of rank 3, two columns of height 1. On X1, of rank 6, one shaded column of height 6 for the power of the full determinant, then a new terrace of three columns of height 3, then the two columns of height 1. On X2, of rank 9, a shaded column of height 9, a new terrace of two columns of height 6, then the three columns of height 3 and the two of height 1, unchanged.">
+  <defs>
+    <marker id="terrace-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="fig-fill-ink" d="M0 1 L9 5 L0 9 Z"/>
+    </marker>
+  </defs>
+  <rect class="fig-line" x="70" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="82" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <line class="fig-faint" x1="60" y1="20" x2="60" y2="56" stroke-width="1"/>
+  <text class="fig-muted" x="54" y="56" font-size="15" text-anchor="end">3</text>
+  <text class="fig-math" x="82" y="162" font-size="18" text-anchor="middle">X<tspan font-size="13" dy="4">0</tspan></text>
+  <rect class="fig-fill-soft" x="230" y="20" width="12" height="72"/>
+  <rect class="fig-line" x="230" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="230" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="230" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="230" y="56" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="230" y="68" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="230" y="80" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="242" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="242" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="242" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-accent" x="242" y="20" width="12" height="36" fill="none" stroke-width="1.8"/>
+  <rect class="fig-line" x="254" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="254" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="254" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-accent" x="254" y="20" width="12" height="36" fill="none" stroke-width="1.8"/>
+  <rect class="fig-line" x="266" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="266" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="266" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-accent" x="266" y="20" width="12" height="36" fill="none" stroke-width="1.8"/>
+  <rect class="fig-line" x="278" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="290" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <line class="fig-faint" x1="220" y1="20" x2="220" y2="92" stroke-width="1"/>
+  <text class="fig-muted" x="214" y="92" font-size="15" text-anchor="end">6</text>
+  <text class="fig-math" x="266" y="162" font-size="18" text-anchor="middle">X<tspan font-size="13" dy="4">1</tspan></text>
+  <rect class="fig-fill-soft" x="440" y="20" width="12" height="108"/>
+  <rect class="fig-line" x="440" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="440" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="440" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="440" y="56" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="440" y="68" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="440" y="80" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="440" y="92" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="440" y="104" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="440" y="116" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="452" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="452" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="452" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="452" y="56" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="452" y="68" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="452" y="80" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-accent" x="452" y="20" width="12" height="72" fill="none" stroke-width="1.8"/>
+  <rect class="fig-line" x="464" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="464" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="464" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="464" y="56" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="464" y="68" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="464" y="80" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-accent" x="464" y="20" width="12" height="72" fill="none" stroke-width="1.8"/>
+  <rect class="fig-line" x="476" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="476" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="476" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="488" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="488" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="488" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="500" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="500" y="32" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="500" y="44" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="512" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <rect class="fig-line" x="524" y="20" width="12" height="12" fill="none" stroke-width="1"/>
+  <line class="fig-faint" x1="430" y1="20" x2="430" y2="128" stroke-width="1"/>
+  <text class="fig-muted" x="424" y="128" font-size="15" text-anchor="end">9</text>
+  <text class="fig-math" x="488" y="162" font-size="18" text-anchor="middle">X<tspan font-size="13" dy="4">2</tspan></text>
+  <line class="fig-ink" x1="120" y1="60" x2="190" y2="60" stroke-width="1.2" marker-end="url(#terrace-arrow)"/>
+  <text x="155" y="50" font-size="15" text-anchor="middle">lift 1</text>
+  <line class="fig-ink" x1="330" y1="60" x2="400" y2="60" stroke-width="1.2" marker-end="url(#terrace-arrow)"/>
+  <text x="365" y="50" font-size="15" text-anchor="middle">lift 2</text>
+</svg>

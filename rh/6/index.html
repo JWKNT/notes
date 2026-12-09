@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chapter 6 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Strategy.">
+    <link rel="canonical" href="https://jehlp.net/notes/rh/6/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="jehlp.net">
+    <meta property="og:title" content="Chebyshev's Principle · Riemann Hypothesis">
+    <meta property="og:description" content="Chapter 6 of 43 of the notes on the Riemann hypothesis and its proof, in the part The Strategy.">
+    <meta property="og:url" content="https://jehlp.net/notes/rh/6/">
+    <meta property="og:image" content="https://jehlp.net/site-theme/v2/cards/notes.png">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:image:alt" content="The Notes symbol">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>Chebyshev's Principle · Riemann Hypothesis · jehlp.net</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/png">
+    <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
+    <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
+    <link rel="stylesheet" href="../styles.css?v=mxfu5z0r">
+    <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
+  </head>
+  <body data-site-tone="blue">
+    <a class="skip-link" href="#notes">Skip to the notes</a>
+    <header class="site-header site-header--identity">
+      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="../">Riemann Hypothesis</a></h1></div>
+      <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
+    </header>
+    <div class="rh-shell">
+      <nav class="rh-toc" aria-label="Contents">
+        <details open>
+          <summary>Contents</summary>
+          <ol>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../">The Question</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../"><span class="rh-toc-number">1</span><span>The Riemann Hypothesis</span></a></li>
+          <li class="rh-toc-note"><a href="../2/"><span class="rh-toc-number">2</span><span>Zeroes as Waves</span></a></li>
+          <li class="rh-toc-note"><a href="../3/"><span class="rh-toc-number">3</span><span>Characters and GRH</span></a></li>
+          <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>From Zeroes to an Inequality</span></a></li>
+          <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>One Side Is Enough</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../6/">The Strategy</a>
+          <ol>
+          <li class="rh-toc-note is-current"><a href="../6/" aria-current="page"><span class="rh-toc-number">6</span><span>Chebyshev's Principle</span></a>
+            <ul class="rh-toc-sections">
+              <li><a href="#divisibility-against-size">Divisibility against Size</a></li>
+              <li><a href="#a-binomial-coefficient">A Binomial Coefficient</a></li>
+              <li><a href="#only-upper-bounds">Only Upper Bounds</a></li>
+              <li><a href="#why-this-is-not-yet-a-proof">Why This Is Not Yet a Proof</a></li>
+            </ul></li>
+          <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>Integers in a Wider World</span></a></li>
+          <li class="rh-toc-note"><a href="../8/"><span class="rh-toc-number">8</span><span>The Lemniscate Sine</span></a></li>
+          <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The Sum over Inert Primes</span></a></li>
+          <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>Twisted Zeroes</span></a></li>
+          <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>The Blueprint</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../12/">The Tools</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>The Gram Determinant</span></a></li>
+          <li class="rh-toc-note"><a href="../13/"><span class="rh-toc-number">13</span><span>The Field E</span></a></li>
+          <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>Frobenius</span></a></li>
+          <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Why Inert Primes Divide</span></a></li>
+          <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>Theta Functions</span></a></li>
+          <li class="rh-toc-note"><a href="../17/"><span class="rh-toc-number">17</span><span>Thetas in Many Variables</span></a></li>
+          <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Jets and Ramps</span></a></li>
+          <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Size and the Period</span></a></li>
+          <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>The Lemniscate on the Scales</span></a></li>
+          <li class="rh-toc-note"><a href="../21/"><span class="rh-toc-number">21</span><span>The Accounting</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../22/">The Vectors</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>Hermitian Spaces</span></a></li>
+          <li class="rh-toc-note"><a href="../23/"><span class="rh-toc-number">23</span><span>A Lift You Already Know</span></a></li>
+          <li class="rh-toc-note"><a href="../24/"><span class="rh-toc-number">24</span><span>Lifts</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../25/">The Construction</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Two Routes</span></a></li>
+          <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>Source Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Target Forms</span></a></li>
+          <li class="rh-toc-note"><a href="../28/"><span class="rh-toc-number">28</span><span>The Poincaré Map</span></a></li>
+          <li class="rh-toc-note"><a href="../29/"><span class="rh-toc-number">29</span><span>Closing the Loop</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../30/">Inside the Lifts</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Translations That Do Not Commute</span></a></li>
+          <li class="rh-toc-note"><a href="../31/"><span class="rh-toc-number">31</span><span>The Weil Representation</span></a></li>
+          <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>The Kernel and the Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../33/"><span class="rh-toc-number">33</span><span>Definite and Indefinite Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>Steering the Weights</span></a></li>
+          <li class="rh-toc-note"><a href="../35/"><span class="rh-toc-number">35</span><span>Twisted Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>The Prime N</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../37/">The Seesaw</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../37/"><span class="rh-toc-number">37</span><span>The Hinge</span></a></li>
+          <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">38</span><span>One Step Up</span></a></li>
+          <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">39</span><span>Two Steps Make a Lift</span></a></li>
+          <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">40</span><span>No New Denominators</span></a></li>
+          <li class="rh-toc-note"><a href="../41/"><span class="rh-toc-number">41</span><span>Back on the Top Road</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../42/">Looking Back</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../42/"><span class="rh-toc-number">42</span><span>What Is Proved and What Is Owed</span></a></li>
+          <li class="rh-toc-note"><a href="../43/"><span class="rh-toc-number">43</span><span>Words and Letters</span></a></li>
+          </ol>
+        </li>
+          </ol>
+        </details>
+        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+      </nav>
+      <main id="notes" class="prose rh-notes" tabindex="-1">
+<aside class="rh-part" id="part" aria-label="Part two: The Strategy">
+<p class="rh-part-head"><span class="rh-part-number">Part two</span> <span class="rh-part-name">The Strategy</span></p>
+<p>How anyone could prove an inequality about primes without knowing where the primes are. Chebyshev’s principle says that a whole number divisible by many primes cannot be small, so a number whose divisibility is forced and whose size is known gives an inequality for free. The principle survives when whole numbers are widened to algebraic integers, and the lemniscate sine supplies numbers of that kind. The primes that divide them are the inert ones, and that fixes what the proof studies: a sum over inert primes, one for each field. A zero off the line, of any function in the family, would push one of those sums through its ceiling. The part ends with a blueprint: a list of four things the construction must deliver.</p>
+</aside>
+<h2 class="rh-title"><span class="rh-title-number">6</span> Chebyshev's Principle</h2>
+<section class="rh-section rh-lead">
+<p>We need an upper bound on a count of primes, sharp enough to see a square root. The tool goes back to Chebyshev in the 1850s, and it fits in one sentence: a whole number is at least as big as the product of the primes that divide it. Everything after this note is an effort to feed that sentence a good enough number.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="divisibility-against-size">
+<h3 id="divisibility-against-size">Divisibility against Size</h3>
+<p>Let <math><mi>N</mi></math> be a nonzero integer, and suppose we know some prime powers that divide it: for each prime <math><mi>p</mi></math> in some collection, a power <math><msup><mi>p</mi><msub class="tml-med-pad"><mi>e</mi><mi>p</mi></msub></msup></math> that divides <span class="rh-nobreak"><math><mi>N</mi></math>.</span> For <math><mrow><mi>N</mi><mo>=</mo><mn>360</mn></mrow></math> we might know that <math><msup><mn>2</mn><mn>3</mn></msup></math> and <math><mn>5</mn></math> divide it, and then <math><mrow><msub><mi>e</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><msub><mi>e</mi><mn>5</mn></msub><mo>=</mo><mn>1</mn></mrow></math>.</span> Powers of different primes have no factor in common, so their product <math><mrow><mo movablelimits="false">∏</mo><msup><mi>p</mi><msub class="tml-med-pad"><mi>e</mi><mi>p</mi></msub></msup></mrow></math> divides <math><mi>N</mi></math> as well. The quotient is a nonzero integer, so it is at least <math><mn>1</mn></math> in absolute value, and that means the product cannot be bigger than <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>N</mi><mi>|</mi></mrow></math>.</span> Taking logs, we get:</p>
+<div class="ui-equation rh-key" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><munder><mo movablelimits="false">∑</mo><mi>p</mi></munder></mrow><msub><mi>e</mi><mi>p</mi></msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>N</mi><mi>|</mi></mrow></math></div>
+<p>A suitcase weighs at least as much as what is packed in it. That is all this says.</p>
+<p>Notice the one fact it rests on: a nonzero integer has absolute value at least <span class="rh-nobreak"><math><mn>1</mn></math>.</span> It looks too obvious to mention. Later in the proof it is the hardest thing to hold on to.</p>
+<div class="rh-box rh-box--idea" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Idea</span></p>
+<p>But look at the two sides. On the left is a sum over primes, each weighted by its log, which is just the kind of sum <math><mrow><mi>ψ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is. On the right is the size of one number. So if we can find a number that many primes are <em>forced</em> to divide, and that we can prove is not too big, we get an upper bound on a sum over primes. We never need to know where a single prime is.</p>
+</div>
+</section>
+
+<section class="rh-section" aria-labelledby="a-binomial-coefficient">
+<h3 id="a-binomial-coefficient">A Binomial Coefficient</h3>
+<div class="rh-box rh-box--example" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Example</span></p>
+<p>Erdős’s version of Chebyshev’s argument makes this concrete. Take <span class="rh-nobreak"><math><mrow><mi>N</mi><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mrow><mn>2</mn><mi>n</mi></mrow><mi>n</mi></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">!</mo></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo form="postfix" stretchy="false">!</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac></mrow></math>.</span> Every prime <math><mi>p</mi></math> with <math><mrow><mi>n</mi><mo>&lt;</mo><mi>p</mi><mo>≤</mo><mn>2</mn><mi>n</mi></mrow></math> divides the top, <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo form="postfix" stretchy="false">!</mo></mrow></math>,</span> but not the bottom, <span class="rh-nobreak"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo form="postfix" stretchy="false">!</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></math>,</span> so <math><mi>p</mi></math> divides <span class="rh-nobreak"><math><mi>N</mi></math>.</span> For example,</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>20</mn><mn>10</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>184756</mn><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>⋅</mo><mn>11</mn><mo>⋅</mo><mn>13</mn><mo>⋅</mo><mn>17</mn><mo>⋅</mo><mn>19</mn><mo separator="true">,</mo></mrow></math></div>
+<p>and there they are, every prime between <math><mn>10</mn></math> and <span class="rh-nobreak"><math><mn>20</mn></math>.</span></p>
+</div>
+<p>For the size, <math><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mrow><mn>2</mn><mi>n</mi></mrow><mi>n</mi></mfrac><mo fence="true">)</mo></mrow></math> is one of the terms in the expansion of <span class="rh-nobreak"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>n</mi></mrow></msup></math>,</span> so <span class="rh-nobreak"><math><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mrow><mn>2</mn><mi>n</mi></mrow><mi>n</mi></mfrac><mo fence="true">)</mo></mrow><mo>≤</mo><msup><mn>2</mn><mrow><mn>2</mn><mi>n</mi></mrow></msup><mo>=</mo><msup><mn>4</mn><mi>n</mi></msup></mrow></math>.</span> Divisibility against size:</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>&lt;</mo><mi>p</mi><mo>≤</mo><mn>2</mn><mi>n</mi></mrow></munder></mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mtext> </mtext><mo>≤</mo><mtext> </mtext><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mrow><mn>2</mn><mi>n</mi></mrow><mi>n</mi></mfrac><mo fence="true">)</mo></mrow><mtext> </mtext><mo>≤</mo><mtext> </mtext><mi>n</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>For <math><mrow><mi>n</mi><mo>=</mo><mn>10</mn></mrow></math> the three numbers are <span class="rh-nobreak"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>11</mn><mo>⋅</mo><mn>13</mn><mo>⋅</mo><mn>17</mn><mo>⋅</mo><mn>19</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> then <span class="rh-nobreak"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>184756</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> then <span class="rh-nobreak"><math><mrow><mn>10</mn><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>:</span></p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mn>10.74</mn><mtext> </mtext><mo>≤</mo><mtext> </mtext><mn>12.13</mn><mtext> </mtext><mo>≤</mo><mtext> </mtext><mn>13.86</mn></mrow></math></div>
+<aside class="rh-note rh-note--aside"><p>The sum we are about to bound, <math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> added up over the primes <span class="rh-nobreak"><math><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></math>,</span> is <math><mrow><mi>ψ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> without the higher powers <math><mrow><msup><mi>p</mi><mn class="tml-med-pad">2</mn></msup><mo separator="true">,</mo><msup><mi>p</mi><mn class="tml-med-pad">3</mn></msup><mo separator="true">,</mo><mi>…</mi></mrow></math> of each prime. Those are so few that they change nothing here.</p></aside>
+<p>Now use the bound for every <span class="rh-nobreak"><math><mi>n</mi></math>.</span> With <math><mrow><mn>2</mn><mi>n</mi><mo>=</mo><mi>x</mi></mrow></math> it says that the logs of the primes between <math><mrow><mi>x</mi><mi>/</mi><mn>2</mn></mrow></math> and <math><mi>x</mi></math> add up to at most <span class="rh-nobreak"><math><mrow><mfrac><mi>x</mi><mn>2</mn></mfrac><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> With <math><mrow><mn>2</mn><mi>n</mi><mo>=</mo><mi>x</mi><mi>/</mi><mn>2</mn></mrow></math> it gives at most <math><mrow><mfrac><mi>x</mi><mn>4</mn></mfrac><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for the primes between <math><mrow><mi>x</mi><mi>/</mi><mn>4</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mi>x</mi><mi>/</mi><mn>2</mn></mrow></math>,</span> and so on down. The bounds form a geometric series, <span class="rh-nobreak"><math><mrow><mfrac><mi>x</mi><mn>2</mn></mfrac><mo>+</mo><mfrac><mi>x</mi><mn>4</mn></mfrac><mo>+</mo><mi>⋯</mi><mo>=</mo><mi>x</mi></mrow></math>,</span> so</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></munder></mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>x</mi></mrow></math></div>
+<p>The truth is that this sum is about <span class="rh-nobreak"><math><mi>x</mi></math>.</span> So with fairly simple math the bound is already right up to a factor of <span class="rh-nobreak"><math><mrow><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn><mo>≈</mo><mn>1.39</mn></mrow></math>.</span></p>
+</section>
+
+<section class="rh-section" aria-labelledby="only-upper-bounds">
+<h3 id="only-upper-bounds">Only Upper Bounds</h3>
+<aside class="rh-note rh-note--aside"><p>Chebyshev also showed that the primes are not too few, with the same binomial coefficient. That takes knowledge of another kind: a limit on how often each prime <em>can</em> divide it. We will only ever know how often a prime <em>must</em> divide our numbers, and that gives upper bounds only.</p></aside>
+<div class="rh-box rh-box--idea" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Idea</span></p>
+<p>Forced divisibility only gives upper bounds, because divisibility is a one-way concept. Knowing that some primes divide <math><mi>N</mi></math> says that <math><mi>N</mi></math> is at least their product. So the primes cannot be too many. But it can never say that they are many, because <math><mi>N</mi></math> could be big for other reasons.</p>
+</div>
+<aside class="rh-note rh-note--recall"><p>From <a href="../5/">One Side Is Enough</a>: Landau’s theorem. Ruling out the large swings of <math><mrow><mi>ψ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>x</mi></mrow></math> in one direction already rules out a zero off the line.</p></aside>
+<p>This is why Landau’s theorem matters so much. It only asks for an upper bound, and an upper bound is the one thing this approach can deliver.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="why-this-is-not-yet-a-proof">
+<h3 id="why-this-is-not-yet-a-proof">Why This Is Not Yet a Proof</h3>
+<p>If the argument is this easy, why did it not settle the Riemann hypothesis in the 1850s? Because the hypothesis needs the two sides to agree almost perfectly. For an error of <math><msqrt><mrow><mi>x</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></math> on a trend of <span class="rh-nobreak"><math><mi>x</mi></math>,</span> both the divisibility and the size of <math><mi>N</mi></math> have to be known to that precision, and the binomial coefficient is nowhere near.</p>
+<p>Look again at the three numbers for <span class="rh-nobreak"><math><mrow><mi>n</mi><mo>=</mo><mn>10</mn></mrow></math>,</span> which were <span class="rh-nobreak"><math><mrow><mn>10.74</mn><mo>≤</mo><mn>12.13</mn><mo>≤</mo><mn>13.86</mn></mrow></math>.</span> There are two gaps, and they are of different kinds.</p>
+<p>The gap on the right, from <math><mn>12.13</mn></math> to <span class="rh-nobreak"><math><mn>13.86</mn></math>,</span> is only our laziness. <math><msup><mn>4</mn><mi>n</mi></msup></math> was a crude estimate, the true size of a binomial coefficient is known very precisely, and for large <math><mi>n</mi></math> this gap is negligible.</p>
+<p>The gap on the left, from <math><mn>10.74</mn></math> to <span class="rh-nobreak"><math><mn>12.13</mn></math>,</span> is the real trouble. The number contains more than the primes we forced into it. Here the extra is the factor <span class="rh-nobreak"><math><msup><mn>2</mn><mn>2</mn></msup></math>.</span> For large <math><mi>n</mi></math> it is a crowd of small primes, and on the log scale it makes up more than a quarter of the number. That is where the factor <math><mn>1.39</mn></math> comes from. Why can the argument not account for the small primes too? Because of the way they get in.</p>
+<aside class="rh-note rh-note--term"><p><strong><span class="rh-nobreak"><math><mrow><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math>.</span></strong> The exact exponent of a prime <math><mi>p</mi></math> in a whole number <math><mi>N</mi></math> is written <span class="rh-nobreak"><math><mrow><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>N</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> the order of <math><mi>p</mi></math> in <span class="rh-nobreak"><math><mi>N</mi></math>.</span> For example <span class="rh-nobreak"><math><mrow><msub><mi>ord</mi><mn>2</mn></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>12</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>.</span> A forced exponent <math><msub><mi>e</mi><mi>p</mi></msub></math> is a lower bound for it.</p></aside>
+<p>Count the factors of <math><mi>p</mi></math> in a factorial <span class="rh-nobreak"><math><mrow><mi>a</mi><mo form="postfix" stretchy="false">!</mo></mrow></math>.</span> Every multiple of <math><mi>p</mi></math> up to <math><mi>a</mi></math> brings one, every multiple of <math><msup><mi>p</mi><mn class="tml-med-pad">2</mn></msup></math> brings one more, and so on:</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>ord</mi><mi>p</mi></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo form="postfix" stretchy="false">!</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">⌊</mo><mfrac><mi>a</mi><mi>p</mi></mfrac><mo fence="true" form="postfix" stretchy="true">⌋</mo></mrow><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="true">⌊</mo><mfrac><mi>a</mi><msup><mi>p</mi><mn class="tml-med-pad">2</mn></msup></mfrac><mo fence="true" form="postfix" stretchy="true">⌋</mo></mrow><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="true">⌊</mo><mfrac><mi>a</mi><msup><mi>p</mi><mn class="tml-med-pad">3</mn></msup></mfrac><mo fence="true" form="postfix" stretchy="true">⌋</mo></mrow><mo>+</mo><mi>⋯</mi></mrow></math></div>
+<p>where <math><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mtext> </mtext><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow></math> means rounding down to a whole number. For example, <math><mn>2</mn></math> divides <math><mrow><mn>10</mn><mo form="postfix" stretchy="false">!</mo></mrow></math> exactly <math><mrow><mn>5</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow></math> times. So in <math><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mrow><mn>2</mn><mi>n</mi></mrow><mi>n</mi></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">!</mo></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo form="postfix" stretchy="false">!</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac></mrow></math> each prime power <math><msup><mi>p</mi><mi class="tml-med-pad">e</mi></msup></math> contributes</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="true">⌊</mo><mfrac><mrow><mn>2</mn><mi>n</mi></mrow><msup><mi>p</mi><mi class="tml-med-pad">e</mi></msup></mfrac><mo fence="true" form="postfix" stretchy="true">⌋</mo></mrow><mo>−</mo><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="true">⌊</mo><mfrac><mi>n</mi><msup><mi>p</mi><mi class="tml-med-pad">e</mi></msup></mfrac><mo fence="true" form="postfix" stretchy="true">⌋</mo></mrow></mrow></math></div>
+<p>and this is always <math><mn>0</mn></math> or <span class="rh-nobreak"><math><mn>1</mn></math>,</span> according to which way the rounding falls. For <math><mrow><mi>n</mi><mo>=</mo><mn>10</mn></mrow></math> the powers <math><mrow><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>8</mn><mo separator="true">,</mo><mn>16</mn></mrow></math> of <math><mn>2</mn></math> give <span class="rh-nobreak"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn></mrow></math>,</span> which is the <math><msup><mn>2</mn><mn>2</mn></msup></math> we saw. The powers <math><mn>3</mn></math> and <math><mn>9</mn></math> give <math><mn>0</mn></math> and <span class="rh-nobreak"><math><mn>0</mn></math>,</span> so <math><mn>3</mn></math> is missing from <math><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>20</mn><mn>10</mn></mfrac><mo fence="true">)</mo></mrow></math> altogether, although it does divide <span class="rh-nobreak"><math><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>22</mn><mn>11</mn></mfrac><mo fence="true">)</mo></mrow></math>.</span></p>
+<p>So the small primes come and go as <math><mi>n</mi></math> changes, each prime power all or nothing, by the accident of a rounding. That is what limits Chebyshev, in two ways.</p>
+<ul class="rh-list">
+  <li><strong>The divisibility is a staircase of roundings.</strong> To account for the small primes we would need to know how many primes lie in each stretch where the rounding falls the right way: between <math><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>n</mi><mi>/</mi><mn>3</mn></mrow></math>,</span> between <math><mrow><mi>n</mi><mi>/</mi><mn>3</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>n</mi><mi>/</mi><mn>5</mn></mrow></math>,</span> and so on. Counting primes in stretches is the very thing we are trying to do. So the argument leaves them out.</li>
+  <li><strong>What it leaves out is waste.</strong> A constant fraction of the size of <math><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mrow><mn>2</mn><mi>n</mi></mrow><mi>n</mi></mfrac><mo fence="true">)</mo></mrow></math> is made of factors that the argument does not account for, and so the bound is off by a constant factor.</li>
+</ul>
+<aside class="rh-note rh-note--aside"><p>The number with no waste at all is easy to name: the least common multiple of <span class="rh-nobreak"><math><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>x</mi></mrow></math>,</span> whose log is exactly <span class="rh-nobreak"><math><mrow><mi>ψ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> But nothing tells us its size except counting primes. We need a number whose divisibility and whose size are known for two different reasons.</p></aside>
+<p>To see a square root we need a number with almost no waste: nearly all of its size must come from primes it is forced to contain. And the forced exponents must follow a smooth law, a formula like <math><mrow><mi>a</mi><mi>/</mi><mi>p</mi></mrow></math> that changes gradually from one prime to the next, not a staircase of roundings that jumps between <math><mn>0</mn></math> and <span class="rh-nobreak"><math><mn>1</mn></math>.</span></p>
+<p>Here is the whole wish in one line. For each large <math><mi>x</mi></math> we would like a number whose forced divisibility adds up to the count of primes up to <span class="rh-nobreak"><math><mi>x</mi></math>,</span> and whose log size we can prove is at most the trend plus about <span class="rh-nobreak"><math><msqrt><mrow><mi>x</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></math>.</span> Chebyshev’s principle would then put the count below the trend plus <span class="rh-nobreak"><math><msqrt><mrow><mi>x</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></math>,</span> and by Landau’s theorem that is the Riemann hypothesis.</p>
+<p>The rest of the proof is a hunt for something that can play the part of that number. What it finds is not an ordinary integer, and in the end it is not a single number at all (<a href="../12/">The Gram Determinant</a>). So before the hunt begins, the next note checks that Chebyshev’s principle survives in a wider world.</p>
+</section>
+<aside class="rh-questions" aria-label="Questions and answers">
+<dl>
+<dt>How can the size of one number bound a sum over primes?</dt>
+<dd>If <math><msup><mi>p</mi><msub class="tml-med-pad"><mi>e</mi><mi>p</mi></msub></msup></math> divides a nonzero integer <math><mi>N</mi></math> for a collection of primes, then the product of those prime powers divides <span class="rh-nobreak"><math><mi>N</mi></math>.</span> The quotient is a nonzero integer, so it is at least <span class="rh-nobreak"><math><mn>1</mn></math>,</span> the product cannot be bigger than <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>N</mi><mi>|</mi></mrow></math>,</span> and taking logs gives <span class="rh-nobreak"><math><mrow><msub><mo movablelimits="false">∑</mo><mi>p</mi></msub><msub><mi>e</mi><mi>p</mi></msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>N</mi><mi>|</mi></mrow></math>.</span> The left side is the kind of sum <math><mrow><mi>ψ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is, so a number that many primes are forced to divide, and that is provably not too big, gives an upper bound without knowing where a single prime is.</dd>
+<dt>Why can forced divisibility only ever give upper bounds?</dt>
+<dd>Divisibility is a one-way concept. Knowing that some primes divide <math><mi>N</mi></math> says that <math><mi>N</mi></math> is at least their product, so the primes cannot be too many, but it can never say that they are many, because <math><mi>N</mi></math> could be big for other reasons. That is why Landau’s theorem matters so much: it only asks for an upper bound.</dd>
+<dt>Try it for <span class="rh-nobreak"><math><mrow><mi>n</mi><mo>=</mo><mn>6</mn></mrow></math>.</span> Which primes are forced into <span class="rh-nobreak"><math><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>12</mn><mn>6</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>924</mn></mrow></math>,</span> and what are the three numbers?</dt>
+<dd>The primes between <math><mn>6</mn></math> and <math><mn>12</mn></math> are <math><mn>7</mn></math> and <span class="rh-nobreak"><math><mn>11</mn></math>,</span> and indeed <span class="rh-nobreak"><math><mrow><mn>924</mn><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>7</mn><mo>⋅</mo><mn>11</mn></mrow></math>.</span> On the log scale the forced part is <span class="rh-nobreak"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>77</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>4.34</mn></mrow></math>,</span> the true size is <span class="rh-nobreak"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>924</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>6.83</mn></mrow></math>,</span> and the estimate <math><mrow><mn>6</mn><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is <span class="rh-nobreak"><math><mn>8.32</mn></math>.</span> The extra factor that nothing forced is <span class="rh-nobreak"><math><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>⋅</mo><mn>3</mn></mrow></math>.</span></dd>
+<dt>If the argument is this easy, why did it not settle the hypothesis in the 1850s?</dt>
+<dd>The hypothesis needs the two sides to agree almost perfectly, and with <math><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mrow><mn>2</mn><mi>n</mi></mrow><mi>n</mi></mfrac><mo fence="true">)</mo></mrow></math> the bound is only right up to a factor of <span class="rh-nobreak"><math><mrow><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn><mo>≈</mo><mn>1.39</mn></mrow></math>.</span> Besides the primes between <math><mi>n</mi></math> and <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>n</mi></mrow></math>,</span> the number holds a crowd of small primes. Each of their powers contributes <math><mn>0</mn></math> or <math><mn>1</mn></math> by the accident of a rounding, so the argument cannot account for them, and they are a constant fraction of the size.</dd>
+<dt>What would a number good enough for the hypothesis look like?</dt>
+<dd>It would have almost no waste: nearly all of its size would come from primes it is forced to contain, and the forced exponents would follow a smooth law and not a staircase of roundings. Its divisibility and its size would have to be known for two different reasons. With forced divisibility adding up to the count of primes, and a log size of at most the trend plus about <span class="rh-nobreak"><math><msqrt><mrow><mi>x</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></math>,</span> Chebyshev’s principle and Landau’s theorem would give the hypothesis.</dd>
+</dl>
+</aside>
+<nav class="rh-pager" aria-label="Notes before and after"><a class="rh-pager-previous" rel="prev" href="../5/"><span aria-hidden="true">←</span> One Side Is Enough</a><a class="rh-pager-next" rel="next" href="../7/">Integers in a Wider World <span aria-hidden="true">→</span></a></nav>
+      </main>
+    </div>
+  </body>
+</html>

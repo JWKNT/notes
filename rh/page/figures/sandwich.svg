@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 230" role="img" aria-label="Three nested squares. The outer one is the standard lattice scaled up by j steps, the inner one is the standard lattice scaled down by j steps, and the lattice at the position lies between them.">
+  <rect class="fig-line" x="14" y="14" width="232" height="202" rx="4" fill="none" stroke-width="1.2"/>
+  <rect class="fig-fill-soft" x="52" y="52" width="156" height="126" rx="4"/>
+  <rect class="fig-accent" x="52" y="52" width="156" height="126" rx="4" fill="none" stroke-width="1.8"/>
+  <rect class="fig-fill-paper" x="92" y="100" width="76" height="46" rx="4"/>
+  <rect class="fig-ink" x="92" y="100" width="76" height="46" rx="4" fill="none" stroke-width="1.2"/>
+  <g font-size="17" text-anchor="middle" class="fig-math">
+    <text x="130" y="40">q<tspan font-size="12" dy="-7" font-style="normal">−</tspan><tspan font-size="12">j</tspan><tspan dy="7"> Λ</tspan></text>
+    <text x="130" y="82">Λ′</text>
+    <text x="130" y="129">q̄<tspan font-size="12" dy="-7">j</tspan><tspan dy="7"> Λ</tspan></text>
+  </g>
+</svg>
