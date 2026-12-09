@@ -204,3 +204,12 @@
   .rh-figure, .rh-box { break-inside: avoid; }
   .rh-questions dt { break-after: avoid; }
 }
+
+/* Cells of a formula's table. The theme gave WebKit the prefixed alignment values, and WebKit then spread
+   the parts of a cell apart. Only Chromium needs them, as in Temml's own style sheet. */
+math .tml-right { text-align: right; }
+math .tml-left { text-align: left; }
+@supports (not (-webkit-backdrop-filter: blur(1px))) and (not (-moz-appearance: none)) {
+  math .tml-right { text-align: -webkit-right; }
+  math .tml-left { text-align: -webkit-left; }
+}
