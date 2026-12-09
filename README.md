@@ -4,7 +4,7 @@ Mathematical notes, published at [jehlp.net/notes/rh/](https://jehlp.net/notes/r
 
 ## rh
 
-Notes on the Riemann hypothesis and its 2026 proof, written as a story in 43 chapters and eight parts.
+Notes on the Riemann hypothesis and its 2026 proof, written as a story in 44 chapters and eight parts.
 
 - `rh/page/tex/N.md` is the source of chapter N, and `rh/page/tex/parts.md` says what each part covers. The header of `rh/page/build.mjs` describes the syntax.
 - `rh/N.md` is a plain-text copy of chapter N, made by `rh/page/tools/tex2plain.py`.
