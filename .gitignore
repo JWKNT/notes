@@ -6,3 +6,5 @@ rh/single/
 rh/page/index.html
 rh/page/[0-9]*/
 node_modules/
+# A paper-style summary of the notes, kept local.
+rh/paper/
