@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 211" role="img" aria-label="At a threshold above 2 and at most 3, the edge of weight 2 is missing. The new path from v to w has weights 4, 3, 6 and adds rank 3. Identifying the two terminals in the dummy closes a triangle and adds rank 2.">
+  <g stroke-width="2.4" fill="none">
+    <path stroke="var(--blue)" d="M31 82 125 33"/>
+    <path stroke="var(--muted)" d="M125 33 219 82" stroke-dasharray="5 5"/>
+    <path stroke="var(--tone-teal)" d="M31 82 87 137H163L219 82 M387 44 306 137H468Z"/>
+  </g>
+  <g fill="var(--blue)">
+    <circle cx="31" cy="82" r="4.5"/>
+    <circle cx="125" cy="33" r="4.5"/>
+    <circle cx="219" cy="82" r="4.5"/>
+    <circle cx="87" cy="137" r="4.5"/>
+    <circle cx="163" cy="137" r="4.5"/>
+    <circle cx="387" cy="44" r="4.5"/>
+    <circle cx="306" cy="137" r="4.5"/>
+    <circle cx="468" cy="137" r="4.5"/>
+  </g>
+  <g text-anchor="middle" font-size="20">
+    <text x="14" y="88" font-style="italic">v</text>
+    <text x="237" y="88" font-style="italic">w</text>
+    <text x="387" y="27"><tspan font-style="italic">v</tspan> = <tspan font-style="italic">w</tspan></text>
+    <text x="70" y="46">5</text>
+    <text x="180" y="46" class="fig-muted">2</text>
+    <text x="45" y="128">4</text>
+    <text x="125" y="163">3</text>
+    <text x="205" y="128">6</text>
+    <text x="331" y="88">4</text>
+    <text x="387" y="163">3</text>
+    <text x="443" y="88">6</text>
+    <text x="125" y="198" class="fig-accent-text">New path adds rank 3</text>
+    <text x="387" y="198" class="fig-accent-text">Dummy adds rank 2</text>
+  </g>
+</svg>

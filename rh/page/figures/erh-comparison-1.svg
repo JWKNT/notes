@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 502" role="img" aria-label="Both arguments use the same bands and the same pair H and J. Theorem 12.1 uses the prime excess to force an upper bound tending to zero for every admissible family. Theorem 12.2 uses the geometry of the bands to build one such family with gain tending to infinity.">
+  <g fill="var(--blue)" fill-opacity=".10">
+    <rect width="520" height="67"/>
+    <rect y="435" width="520" height="67"/>
+  </g>
+  <g fill="var(--tone-teal)" fill-opacity=".09">
+    <rect y="96" width="252" height="91"/>
+    <rect y="215" width="252" height="91"/>
+    <rect y="334" width="252" height="73"/>
+  </g>
+  <g fill="var(--tone-ochre)" fill-opacity=".10">
+    <rect x="268" y="96" width="252" height="91"/>
+    <rect x="268" y="215" width="252" height="91"/>
+    <rect x="268" y="334" width="252" height="73"/>
+  </g>
+  <g stroke-width="1.9" stroke-linejoin="round" fill="none" stroke="var(--blue)">
+    <path d="M126 67v24m-5-9 5 9 5-9 M126 187v23m-5-9 5 9 5-9 M126 306v23m-5-9 5 9 5-9 M126 407v23m-5-9 5 9 5-9"/>
+    <path d="M394 67v24m-5-9 5 9 5-9 M394 187v23m-5-9 5 9 5-9 M394 306v23m-5-9 5 9 5-9 M394 407v23m-5-9 5 9 5-9"/>
+  </g>
+  <g text-anchor="middle" font-size="18">
+    <text x="260" y="27">Compare <tspan font-style="italic">J</tspan>(<tspan font-style="italic">T</tspan>⁺) with <tspan font-style="italic">H</tspan>(<tspan font-style="italic">T</tspan>) + <tspan font-style="italic">B</tspan><tspan dy="4" font-size="13">low</tspan></text>
+    <text x="260" y="51">for the same bands and the same <tspan font-style="italic">H, J</tspan>.</text>
+    <text x="126" y="122">Use the prime excess.</text>
+    <text x="126" y="147">Take <tspan font-style="italic">any</tspan> family</text>
+    <text x="126" y="170">passing the test.</text>
+    <text x="394" y="122">Use the band geometry.</text>
+    <text x="394" y="147">Build <tspan font-style="italic">one</tspan> family</text>
+    <text x="394" y="170">passing the test.</text>
+    <text x="126" y="241">Bound powers at primes.</text>
+    <text x="126" y="265">Interpolate output labels.</text>
+    <text x="126" y="289">Reduce and read residues.</text>
+    <text x="394" y="241">Copy extra digits first.</text>
+    <text x="394" y="265">Show earlier observations</text>
+    <text x="394" y="289">still cost nearly as much.</text>
+    <g font-weight="600">
+      <text x="126" y="360" style="color:var(--tone-teal)">Theorem 12.1</text>
+      <text x="394" y="360" style="color:var(--tone-ochre)">Theorem 12.2</text>
+    </g>
+    <g font-size="22">
+      <text x="126" y="391"><tspan font-style="italic">e</tspan>(<tspan font-style="italic">T</tspan>) ≤ <tspan font-style="italic">o</tspan>(1)</text>
+      <text x="394" y="391"><tspan font-style="italic">e</tspan>(<tspan font-style="italic">T</tspan>) → +∞</text>
+    </g>
+    <text x="260" y="463">The family on the right must also satisfy</text>
+    <text x="260" y="486">the bound on the left.</text>
+  </g>
+</svg>

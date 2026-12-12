@@ -17,16 +17,22 @@
 //                                      the term; any other is an aside. The three look different.
 //   >![caption](name)                  a small drawing in the margin
 //   ::: kind Title                     opens a box, and a line with only ::: closes it. The kinds are definition,
-//                                      theorem, idea, example, analogy, careful and recap; the title is optional.
+//                                      theorem, lemma, proposition, corollary, idea, example, analogy, careful and recap; the title is optional.
 //   ::: questions                      at the very end of the note: questions the note answers. Each starts with
 //   Q: a question                      "Q:" and its answer with "A:", and a line with only ::: closes the list.
 //   A: its answer                      They are shown in a box at the foot of the page.
 //   !! $$...$$                         a display formula marked as one the story rests on
 //   ![caption](name)                   the drawing figures/name.svg, with its caption
 //   [[7]] or [[7|these words]]         a link to note 7
+//   appendix: A                        replaces the chapter number in the title and contents
+//   {#name} at the end of a heading, paragraph, box title or numbered formula gives it a link target.
+//   $$...$$ (1.2) {#eq-test}           numbered display, linked as [[1#eq-test|(1.2)]]
+//   | First | Second |                 table with a header, a | --- | --- | row, then data
+//   i) item                            lower Roman list. Indent a continuation, including a display.
 // Math is TeX: $...$ inline, $$...$$ on its own line for a display.
 // Temml typesets the math to MathML here, so the page loads no typesetter.
 // Run: node build.mjs
+import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 
 const here = new URL('./', import.meta.url);
@@ -34,9 +40,9 @@ const here = new URL('./', import.meta.url);
 const { default: temml } = await import('temml').catch(() => import(new URL('../../../ai-math/node_modules/temml/dist/temml.mjs', here)));
 
 const THEME = 'https://jehlp.net/site-theme/v2/';
-const TITLE = 'Riemann Hypothesis';
-const VERSION = Date.now().toString(36);
-const DESCRIPTION = 'Notes on the Riemann hypothesis and its proof: a motivated story, told one idea at a time, from the zeta function to the seesaw identity.';
+const TITLE = 'Extended Riemann Hypothesis';
+const VERSION = createHash('sha256').update(await readFile(new URL('styles.css', here))).digest('hex').slice(0, 10);
+const DESCRIPTION = 'Notes on the proposed proof of the extended Riemann hypothesis for Dedekind zeta functions in OpenAI’s December 2026 preprint.';
 // Where the pages are published. Link previews need absolute addresses.
 const SITE = 'https://jehlp.net/notes/rh/';
 const CARD = `${THEME}cards/notes.png`;
@@ -47,8 +53,9 @@ const files = (await readdir(new URL('tex/', here)))
 
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const slug = heading => heading.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const DISPLAY = /^(!!\s*)?\u0000(\d+)\u0000$/;
-const BOXES = { definition: 'Definition', theorem: 'Theorem', idea: 'Idea', example: 'Example', analogy: 'Analogy', careful: 'Careful', recap: 'The story so far' };
+const DISPLAY = /^(!!\s*)?\u0000(\d+)\u0000(?: (\([\dA-D]+\.\d+\)))?$/;
+const ANCHOR = / \{#([\w-]+)\}$/;
+const BOXES = { definition: 'Definition', theorem: 'Theorem', lemma: 'Lemma', proposition: 'Proposition', corollary: 'Corollary', idea: 'Idea', example: 'Example', analogy: 'Analogy', careful: 'Careful', recap: 'The story so far' };
 const FIRST = parseInt(files[0]);
 const hrefTo = (from, to) => `${from === FIRST ? '' : '../'}${to === FIRST ? '' : `${to}/`}` || './';
 
@@ -56,8 +63,8 @@ const hrefTo = (from, to) => `${from === FIRST ? '' : '../'}${to === FIRST ? '' 
 function header(source) {
   const meta = {};
   const lines = source.split('\n');
-  while (lines.length && /^(title|part):\s*\S/.test(lines[0])) {
-    const [, key, value] = lines.shift().match(/^(title|part):\s*(.+)$/);
+  while (lines.length && /^(title|part|appendix):\s*\S/.test(lines[0])) {
+    const [, key, value] = lines.shift().match(/^(title|part|appendix):\s*(.+)$/);
     meta[key] = value.trim();
   }
   return { meta, body: lines.join('\n') };
@@ -66,7 +73,7 @@ function header(source) {
 const sources = await Promise.all(files.map(async name => {
   const number = parseInt(name);
   const { meta, body } = header(await readFile(new URL(`tex/${name}`, here), 'utf8'));
-  return { name, number, title: meta.title || `Note ${number}`, part: meta.part || null, body };
+  return { name, number, label: meta.appendix || number, title: meta.title || `Note ${number}`, part: meta.part || null, body };
 }));
 const titles = new Map(sources.map(source => [source.number, source.title]));
 
@@ -87,10 +94,10 @@ async function parse(source, number) {
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => stash(tex, true))
     .replace(/\$([^$\n]+?)\$/g, (_, tex) => stash(tex, false));
   const restore = html => html.replace(/\u0000(\d+)\u0000/g, (_, i) => math[i]);
-  const link = (_, target, words) => {
+  const link = (_, target, fragment, words) => {
     const to = parseInt(target);
     if (!titles.has(to)) throw new Error(`Note ${number} links to note ${to}, which does not exist`);
-    return `<a href="${hrefTo(number, to)}">${words || escapeHtml(titles.get(to))}</a>`;
+    return `<a href="${fragment && number === to ? '' : hrefTo(number, to)}${fragment || ''}">${words || escapeHtml(titles.get(to))}</a>`;
   };
   const inline = raw => restore(escapeHtml(raw)
     .replace(/(^|[\s(\[{—-])"/g, '$1“').replace(/"/g, '”')
@@ -98,11 +105,18 @@ async function parse(source, number) {
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*(\S(?:[^*]*\S)?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(\S(?:[^*]*\S)?)\*/g, '<em>$1</em>')
-    .replace(/\[\[(\d+)(?:\|([^\]]+))?\]\]/g, link)
+    .replace(/\[\[(\d+)(#[\w-]+)?(?:\|([^\]]+))?\]\]/g, link)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>'))
     // Hold a formula and the punctuation or suffix after it ("th", "s") on one line.
-    .replace(/(<math>(?:(?!<\/math>)[\s\S])*<\/math>)([,.:;)?!]+|(?:th|st|nd|rd|s)\b[,.:;)]*)/g, '<span class="rh-nobreak">$1$2</span>');
-  const equation = (i, key) => `<div class="ui-equation${key ? ' rh-key' : ''}" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula">${math[i]}</div>`;
+    .replace(/(<math>(?:(?!<\/math>)[\s\S])*<\/math>)([,.:;)?!]+|(?:th|st|nd|rd|s)\b[,.:;)]*)?/g,
+      '<span class="rh-nobreak">$&</span>');
+  const equation = (match, id) => {
+    const [, key, i, tag] = match;
+    const formula = `<div class="ui-equation${key ? ' rh-key' : ''}" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula">${math[i]}</div>`;
+    if (!tag) return formula;
+    if (!id) throw new Error(`Missing anchor on equation ${tag}`);
+    return `<div class="rh-numbered" id="${id}"><div>${formula}</div><a class="rh-tag" href="#${id}" aria-label="Equation ${tag}">${tag}</a></div>`;
+  };
 
   // Blocks: paragraphs, lists, displays, margin notes and drawings, grouped into sections.
   const sections = [{ heading: null, blocks: [] }];
@@ -113,8 +127,33 @@ async function parse(source, number) {
   let box = null;
   let questions = null;
   const current = () => (box ? box.blocks : sections.at(-1).blocks);
-  const endParagraph = () => { if (paragraph.length) current().push(`<p>${inline(paragraph.join(' '))}</p>`); paragraph = []; };
-  const endList = () => { if (list) current().push(`<${tag} class="rh-list">\n${list.map(item => `  <li>${inline(item)}</li>`).join('\n')}\n</${tag}>`); list = null; };
+  const endParagraph = () => {
+    if (!paragraph.length) return;
+    const p = paragraph.join(' ');
+    const id = p.match(ANCHOR)?.[1];
+    current().push(`<p${id ? ` id="${id}"` : ''}>${inline(p.replace(ANCHOR, ''))}</p>`);
+    paragraph = [];
+  };
+  const endList = () => {
+    if (!list) return;
+    const element = tag === 'roman' ? 'ol' : tag;
+    const type = tag === 'roman' ? ' type="i"' : '';
+    current().push(`<${element}${type} class="rh-list">\n${list.map(item => `  <li>${item}</li>`).join('\n')}\n</${element}>`);
+    list = null;
+  };
+  let rows = [];
+  const endTable = () => {
+    if (!rows.length) return;
+    const [headers, rule, ...data] = rows;
+    if (!rule?.every(c => c === '---') || !data.length || rows.some(row => row.length !== headers.length)) {
+      throw new Error(`Note ${number}: malformed table`);
+    }
+    const row = (cells, head) => '<tr>' + cells.map((c, i) => head
+      ? `<th scope="col">${inline(c)}</th>`
+      : i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('') + '</tr>';
+    current().push(`<div class="rh-table" data-scroll-region data-scroll-noun="of the table" aria-label="Table"><table><thead>${row(headers, true)}</thead><tbody>${data.map(cells => row(cells, false)).join('\n')}</tbody></table></div>`);
+    rows = [];
+  };
   // A note in the margin is a reminder of an earlier note, the meaning of a term, or an aside.
   const endNote = () => {
     if (!note.length) return;
@@ -124,9 +163,17 @@ async function parse(source, number) {
     note = [];
   };
   for (const line of text.split('\n')) {
-    const trimmed = line.trim();
+    let trimmed = line.trim();
+    if (trimmed.startsWith('| ') && trimmed.endsWith(' |')) {
+      endParagraph(); endList(); endNote();
+      rows.push(trimmed.slice(2, -2).split(' | '));
+      continue;
+    }
+    endTable();
+    const id = trimmed.match(ANCHOR)?.[1];
+    if (id && /^(?:#|:::|!!|\u0000)/.test(trimmed)) trimmed = trimmed.replace(ANCHOR, '');
     const heading = trimmed.match(/^#{1,6}\s+(.+)$/);
-    const item = trimmed.match(/^(\d+[.)]|[-*])\s+(.+)$/);
+    const item = trimmed.match(/^(\d+[.)]|[iv]+\)|[-*])\s+(.+)$/);
     const marginDrawing = trimmed.match(/^>!\[([^\]]*)\]\(([\w-]+)\)$/);
     const margin = trimmed.match(/^>\s?(.*)$/);
     const drawing = trimmed.match(/^!\[([^\]]*)\]\(([\w-]+)\)$/);
@@ -147,20 +194,21 @@ async function parse(source, number) {
       if (!box) throw new Error(`Note ${number}: a box is closed that was not opened`);
       endParagraph(); endList();
       if (note.length) throw new Error(`Note ${number}: a margin note at the end of a box`);
-      const { kind, title, blocks } = box;
+      const { kind, title, blocks, anchor } = box;
       box = null;
       if (kind === 'questions') {
         if (!blocks.pairs.length || blocks.pairs.some(pair => !pair.answer)) throw new Error(`Note ${number}: a question has no answer`);
         questions = `<aside class="rh-questions" aria-label="Questions and answers">\n<dl>\n${blocks.pairs.map(pair => `<dt>${inline(pair.question)}</dt>\n<dd>${inline(pair.answer)}</dd>`).join('\n')}\n</dl>\n</aside>`;
         continue;
       }
-      current().push(`<div class="rh-box rh-box--${kind}" role="note">\n<p class="rh-box-head"><span class="rh-box-kind">${BOXES[kind]}</span>${title ? ` <span class="rh-box-title">${inline(title)}</span>` : ''}</p>\n${blocks.join('\n')}\n</div>`);
+      const style = ['lemma', 'proposition', 'corollary'].includes(kind) ? 'theorem' : kind;
+      current().push(`<div class="rh-box rh-box--${style}"${anchor ? ` id="${anchor}"` : ''} role="note">\n<p class="rh-box-head"><span class="rh-box-kind">${BOXES[kind]}</span>${title ? ` <span class="rh-box-title">${inline(title)}</span>` : ''}</p>\n${blocks.join('\n')}\n</div>`);
     }
     else if (open) {
       if (box) throw new Error(`Note ${number}: a box inside a box`);
       if (open[1] !== 'questions' && !BOXES[open[1]]) throw new Error(`Note ${number}: no box of the kind "${open[1]}"`);
       endParagraph(); endList(); endNote();
-      box = open[1] === 'questions' ? { kind: 'questions', blocks: { pairs: [] } } : { kind: open[1], title: open[2]?.trim(), blocks: [] };
+      box = open[1] === 'questions' ? { kind: 'questions', blocks: { pairs: [] } } : { kind: open[1], anchor: id, title: open[2]?.trim(), blocks: [] };
     }
     else if (box && (heading || margin)) throw new Error(`Note ${number}: a heading or margin note inside a box`);
     else if (marginDrawing) {
@@ -168,8 +216,13 @@ async function parse(source, number) {
       const caption = marginDrawing[1].trim();
       current().push(`<aside class="rh-note rh-note--figure"><figure class="rh-figure">\n${await figure(marginDrawing[2])}${caption ? `\n<figcaption>${inline(caption)}</figcaption>` : ''}\n</figure></aside>`);
     }
-    else if (heading) { endParagraph(); endList(); endNote(); sections.push({ heading: heading[1].trim(), blocks: [] }); }
-    else if (display) { endParagraph(); endList(); endNote(); current().push(equation(display[2], Boolean(display[1]))); }
+    else if (heading) { endParagraph(); endList(); endNote(); sections.push({ heading: heading[1].trim(), id, blocks: [] }); }
+    else if (list && /^\s/.test(line)) list[list.length - 1] += display ? equation(display, id) : ` ${inline(trimmed)}`;
+    else if (display) { endParagraph(); endList(); endNote(); current().push(equation(display, id)); }
+    else if (trimmed === '□') {
+      endParagraph(); endList(); endNote();
+      current().push('<div class="rh-qed" aria-label="End of proof">□</div>');
+    }
     else if (margin) { endParagraph(); endList(); note.push(margin[1]); }
     else if (drawing) {
       endParagraph(); endList(); endNote();
@@ -178,22 +231,22 @@ async function parse(source, number) {
     }
     else if (item) {
       endParagraph(); endNote();
-      const kind = /^[-*]$/.test(item[1]) ? 'ul' : 'ol';
+      const kind = /^[-*]$/.test(item[1]) ? 'ul' : /^[iv]/.test(item[1]) ? 'roman' : 'ol';
       if (list && kind !== tag) endList();
       tag = kind;
-      (list ??= []).push(item[2]);
+      (list ??= []).push(inline(item[2]));
     }
-    else if (list && /^\s/.test(line)) list[list.length - 1] += ` ${trimmed}`;
     else { endList(); endNote(); paragraph.push(trimmed); }
   }
   endParagraph(); endList(); endNote();
+  endTable();
   if (box) throw new Error(`Note ${number}: the box "${box.kind}" is not closed`);
 
   const used = new Set();
   const kept = sections.filter(section => section.heading || section.blocks.length);
   for (const section of kept) {
     if (!section.heading) continue;
-    let id = slug(section.heading) || 'section';
+    let id = section.id || slug(section.heading) || 'section';
     while (used.has(id)) id += '-2';
     used.add(id);
     section.id = id;
@@ -229,9 +282,9 @@ for (const source of sources) {
   const page = { ...source, path: source.number === FIRST ? '' : `${source.number}/`, ...await parse(source.body, source.number) };
   // The first note of a group opens with the group's name and what the group covers.
   if (source.part && about.get(source.part)) {
-    const label = `Part ${ORDINALS[partNames.indexOf(source.part)]}`;
+    const label = source.part === 'Appendices' ? '' : `Part ${ORDINALS[partNames.indexOf(source.part)]}`;
     const summary = (await parse(about.get(source.part), source.number)).lead;
-    page.opener = `<aside class="rh-part" id="part" aria-label="${label}: ${escapeHtml(source.part)}">\n<p class="rh-part-head"><span class="rh-part-number">${label}</span> <span class="rh-part-name">${escapeHtml(source.part)}</span></p>\n${summary}\n</aside>`;
+    page.opener = `<aside class="rh-part" id="part" aria-label="${label || escapeHtml(source.part)}">\n<p class="rh-part-head">${label ? `<span class="rh-part-number">${label}</span>` : ''} <span class="rh-part-name">${escapeHtml(source.part)}</span></p>\n${summary}\n</aside>`;
   }
   pages.push(page);
 }
@@ -253,7 +306,7 @@ function render(page, index) {
       const sections = current && other.headings.length
         ? `\n            <ul class="rh-toc-sections">\n${other.headings.map(h => `              <li><a href="#${h.id}">${h.title}</a></li>`).join('\n')}\n            </ul>`
         : '';
-      return `          <li class="rh-toc-note${current ? ' is-current' : ''}"><a href="${hrefTo(page.number, other.number)}"${current ? ' aria-current="page"' : ''}><span class="rh-toc-number">${other.number}</span><span>${escapeHtml(other.title)}</span></a>${sections}</li>`;
+      return `          <li class="rh-toc-note${current ? ' is-current' : ''}"><a href="${hrefTo(page.number, other.number)}"${current ? ' aria-current="page"' : ''}><span class="rh-toc-number">${other.label}</span><span>${escapeHtml(other.title)}</span></a>${sections}</li>`;
     }).join('\n');
     return `        <li class="rh-toc-part">${group.name ? `\n          <a class="rh-toc-part-name" href="${hrefTo(page.number, group.notes[0].number)}">${escapeHtml(group.name)}</a>` : ''}\n          <ol>\n${notes}\n          </ol>\n        </li>`;
   }).join('\n');
@@ -262,7 +315,7 @@ function render(page, index) {
   const pager = `<nav class="rh-pager" aria-label="Notes before and after">${previous ? `<a class="rh-pager-previous" rel="prev" href="${hrefTo(page.number, previous.number)}"><span aria-hidden="true">←</span> ${escapeHtml(previous.title)}</a>` : '<span></span>'}${next ? `<a class="rh-pager-next" rel="next" href="${hrefTo(page.number, next.number)}">${escapeHtml(next.title)} <span aria-hidden="true">→</span></a>` : ''}</nav>`;
   const pageTitle = page.number === FIRST ? TITLE : `${page.title} · ${TITLE}`;
   const part = pages.slice(0, index + 1).reverse().find(other => other.part)?.part;
-  const description = page.number === FIRST || !part ? DESCRIPTION : `Chapter ${page.number} of ${pages.length} of the notes on the Riemann hypothesis and its proof, in the part ${part}.`;
+  const description = page.number === FIRST || !part ? DESCRIPTION : `${typeof page.label === 'number' ? 'Chapter' : 'Appendix'} ${page.label} of the notes on the extended Riemann hypothesis for Dedekind zeta functions. ${page.title}.`;
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -295,7 +348,7 @@ function render(page, index) {
       <div class="site-brand"><img class="site-mark" src="${MARK}" width="32" height="32" alt=""><h1 class="site-title"><a href="${root || './'}">${TITLE}</a></h1></div>
       <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
     </header>
-    <div class="rh-shell">
+    <div class="rh-reader"><div class="rh-shell">
       <nav class="rh-toc" aria-label="Contents">
         <details open>
           <summary>Contents</summary>
@@ -303,21 +356,61 @@ function render(page, index) {
 ${toc}
           </ol>
         </details>
-        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+        <script>
+          (() => {
+            const toc = document.currentScript.parentElement;
+            const details = toc.querySelector('details');
+            const summary = details.querySelector('summary');
+            let compact;
+            function fitContents() {
+              const folded = getComputedStyle(summary).display !== 'none';
+              if (folded === compact) return;
+              compact = folded;
+              details.open = !compact;
+              if (!compact) toc.scrollTop = toc.querySelector('.is-current').offsetTop - toc.clientHeight / 3;
+            }
+            fitContents();
+            new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
+            details.addEventListener('keydown', event => {
+              if (compact && event.key === 'Escape') {
+                details.open = false;
+                summary.focus();
+              }
+            });
+            details.addEventListener('click', event => {
+              if (compact && event.target.closest('a[href^="#"]')) details.open = false;
+            });
+          })();
+        </script>
       </nav>
       <main id="notes" class="prose rh-notes" tabindex="-1">
-${page.opener ? `${page.opener}\n` : ''}<h2 class="rh-title"><span class="rh-title-number">${page.number}</span> ${escapeHtml(page.title)}</h2>
+${page.opener ? `${page.opener}\n` : ''}<h2 class="rh-title"><span class="rh-title-number">${page.label}</span> ${escapeHtml(page.title)}</h2>
 ${page.body}${page.questions ? `\n${page.questions}` : ''}
 ${pager}
       </main>
-    </div>
+    </div></div>
   </body>
 </html>
 `;
 }
 
+// Validate both same-page references and references to other chapters before writing.
+const rendered = pages.map(render);
+const targets = new Map(rendered.map((html, i) => {
+  const ids = Array.from(html.matchAll(/ id="([^"]+)"/g), m => m[1]);
+  if (new Set(ids).size !== ids.length) throw new Error(`Duplicate id in note ${pages[i].number}`);
+  return [new URL(pages[i].path, SITE).pathname, new Set(ids)];
+}));
+for (const [index, html] of rendered.entries()) {
+  for (const [, href] of html.matchAll(/ href="([^"]*#[\w-]+)"/g)) {
+    const url = new URL(href, SITE + pages[index].path);
+    if (url.href.startsWith(SITE) && !targets.get(url.pathname)?.has(url.hash.slice(1))) {
+      throw new Error(`Note ${pages[index].number}: broken reference ${href}`);
+    }
+  }
+}
 for (const [index, page] of pages.entries()) {
   if (page.path) await mkdir(new URL(page.path, here), { recursive: true });
-  await writeFile(new URL(`${page.path}index.html`, here), render(page, index));
+  await writeFile(new URL(`${page.path}index.html`, here), rendered[index]);
 }
 console.log(pages.map(page => `${(page.path || './').padEnd(4)} ${page.title}: ${page.headings.length} sections, ${page.formulas} formulas`).join('\n'));

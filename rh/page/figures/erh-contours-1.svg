@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 298" role="img" aria-label="Counterclockwise rectangular contour from real part 1 to minus three halves. It encloses the origin, minus one and a conjugate pair of shifted zeros in the shaded strip. The dashed line has real part minus one half.">
+  <rect x="120" y="45" width="150" height="212" fill="var(--tone-teal)" fill-opacity=".10"/>
+  <g fill="none" stroke="var(--muted)" stroke-width="1.3">
+    <path d="M12 151H479 M270 271V14 M470 147l9 4-9 4 M266 23l4-9 4 9"/>
+    <path d="M195 45V257" stroke-dasharray="5 5"/>
+  </g>
+  <g fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M45 45H420V257H45Z"/>
+    <path d="M151 39l-12 6 12 6 M39 179l6 12 6-12 M347 251l12 6-12 6 M414 119l6-12 6 12"/>
+  </g>
+  <circle cx="120" cy="151" r="4" fill="var(--blue)"/>
+  <circle cx="270" cy="151" r="4.5" fill="var(--tone-teal)"/>
+  <g fill="var(--tone-ochre)">
+    <circle cx="226.5" cy="93" r="5"/>
+    <circle cx="226.5" cy="209" r="5"/>
+    <path d="M207 220h11" stroke="var(--tone-ochre)" stroke-width="1.4"/>
+  </g>
+  <g text-anchor="middle" font-size="20">
+    <text x="302" y="22">Im <tspan font-style="italic">z</tspan></text>
+    <text x="456" y="141">Re <tspan font-style="italic">z</tspan></text>
+    <text x="120" y="177">−1</text>
+    <text x="285" y="175">0</text>
+    <text x="45" y="285">−3/2</text>
+    <text x="195" y="285">−1/2</text>
+    <text x="420" y="285">1</text>
+    <text x="207" y="78" text-anchor="start" style="color:var(--tone-ochre)"><tspan font-style="italic">ρ</tspan> − 1</text>
+    <text x="207" y="235" text-anchor="start" style="color:var(--tone-ochre)"><tspan font-style="italic">ρ</tspan> − 1</text>
+  </g>
+</svg>

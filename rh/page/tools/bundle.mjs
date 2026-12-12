@@ -1,6 +1,6 @@
 // Packs the built pages into one file that needs nothing else: ../../single/index.html.
 // Every note becomes a chapter of that file, and the address after the # says which one is shown:
-// index.html#27 is note 27, index.html#27/the-top-road is one of its sections.
+// index.html#27 is note 27, index.html#27/s27-1 is one of its sections.
 // The theme's styles, scripts, icons and font are fetched from the live site and put inside the file.
 // The text and math fonts, STIX Two (SIL Open Font License), are read from this Mac and put inside too.
 // Run after the build: node build.mjs && node tools/bundle.mjs
@@ -67,11 +67,14 @@ const links = html => html.replace(/href="(\.\.\/|\.\/)?(?:(\d+)\/)?"/g, (whole,
 function chapter(number) {
   const html = built.get(number);
   let body = between(html, '<main id="notes" class="prose rh-notes" tabindex="-1">\n', '\n      </main>');
-  body = links(body)
+  body = body
     .replace(/ id="([^"]+)"/g, ` id="${number}/$1"`)
     .replace(/ aria-(labelledby|describedby|controls)="([^"]+)"/g, ` aria-$1="${number}/$2"`)
     .replace(/url\(#([^)]+)\)/g, `url(#${number}/$1)`)
-    .replace(/href="#([^"]+)"/g, (whole, id) => (/^\d+$/.test(id) ? whole : `href="#${number}/${id}"`));
+    .replace(/href="#([^"]+)"/g, (whole, id) => (/^\d+$/.test(id) ? whole : `href="#${number}/${id}"`))
+    .replace(/href="(\.\.\/|\.\/)?(?:(\d+)\/)?#([\w-]+)"/g, (whole, up, to, id) =>
+      up || to ? `href="#${to || FIRST}/${id}"` : whole);
+  body = links(body);
   const title = between(html, '<title>', '</title>').replaceAll('"', '&quot;');
   // The empty anchor is where a link to the chapter lands when scripts are off and all chapters show in a row.
   // With scripts on it is hidden, so the browser does not scroll to it and the chapter opens at the top of the page.
@@ -86,8 +89,11 @@ let html = built.get(FIRST);
 const contents = between(html, '<summary>Contents</summary>\n', '\n        </details>');
 const allNotes = contents
   .replace(/\n\s*<ul class="rh-toc-sections">[\s\S]*?<\/ul>/, '')
-  .replace(/<li class="rh-toc-note(?: is-current)?"><a href="[^"]*"(?: aria-current="page")?>(<span class="rh-toc-number">(\d+)<\/span>[\s\S]*?)<\/a><\/li>/g,
-    (whole, label, number) => `<li class="rh-toc-note" data-note="${number}"><a href="#${number}">${label}</a>${sections(Number(number))}</li>`)
+  .replace(/<li class="rh-toc-note(?: is-current)?"><a href="[^"]*"(?: aria-current="page")?>(<span class="rh-toc-number">[0-9A-D]+<\/span>[\s\S]*?)<\/a><\/li>/g,
+    (whole, label) => {
+      const number = Number(whole.match(/href="(\d+)\//)?.[1] || FIRST);
+      return `<li class="rh-toc-note" data-note="${number}"><a href="#${number}">${label}</a>${sections(number)}</li>`;
+    })
   // The name of a part leads to the first note of the part.
   .replace(/(<a class="rh-toc-part-name" href=")([^"]*)(")/g, (whole, before, href, after) => `${before}#${(href.match(/(\d+)\/$/) || [0, FIRST])[1]}${after}`);
 if ((allNotes.match(/data-note=/g) || []).length !== numbers.length) throw new Error('The list of notes did not convert');
@@ -98,7 +104,14 @@ const router = `(() => {
   const route = document.getElementById('rh-route');
   const chapters = new Map([...document.querySelectorAll('.rh-chapter')].map(element => [element.dataset.note, element]));
   const toc = document.querySelector('.rh-toc');
-  const narrow = matchMedia('(max-width: 61.99rem)');
+  const details = toc.querySelector('details');
+  const compact = () => getComputedStyle(details.querySelector('summary')).display !== 'none';
+  let wasCompact = compact();
+  new ResizeObserver(() => requestAnimationFrame(() => {
+    if (compact() === wasCompact) return;
+    wasCompact = compact();
+    details.open = !wasCompact;
+  })).observe(toc);
   const places = new Map();
   let current = null, clicked = false;
   function show(first) {
@@ -119,7 +132,7 @@ const router = `(() => {
       }
       document.title = chapters.get(to.note).dataset.title;
       current = to.note;
-      if (narrow.matches) toc.querySelector('details').open = false;
+      if (compact()) details.open = false;
       else {
         const here = toc.querySelector('.is-current');
         if (first) toc.scrollTop = here.offsetTop - toc.clientHeight / 3;

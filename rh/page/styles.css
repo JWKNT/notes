@@ -1,4 +1,4 @@
-/* Riemann hypothesis notes: one page per note, laid out like a book page. The content uses
+/* Extended Riemann hypothesis notes: one page per note, laid out like a book page. The content uses
    the same frame as the masthead. On a wide screen the list of notes sits in the left margin
    and reminders, meanings of terms, asides and small drawings sit in the right margin; on a
    narrow screen the list folds away above the text and the margin notes join the text.
@@ -18,6 +18,7 @@
   --rh-gap: 2.75rem;
   --rh-margin: 15rem;
 }
+.rh-reader, .site-header { container-type: inline-size; }
 .site-title a { color: inherit; text-decoration: none; }
 .rh-shell { width: var(--site-frame-width, min(74rem, calc(100% - 5rem))); margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.25rem) 0 4rem; }
 
@@ -29,7 +30,7 @@
 .rh-notes .ui-equation { margin: 1.05rem 0 1.25rem; }
 .rh-notes .ui-equation math { font-size: 1.06em; }
 .rh-notes strong { font-weight: 600; }
-.rh-nobreak { white-space: nowrap; }
+.rh-nobreak { display: inline-block; max-width: 100%; white-space: nowrap; vertical-align: baseline; }
 /* A bar over a formula, as in a complex conjugate. Browsers do not draw the element the typesetter writes for it, so the bar is drawn here. */
 .rh-notes menclose.tml-overline { padding: .1em 0 0; border-top: .065em solid; }
 
@@ -46,7 +47,7 @@
 
 /* The opening paragraphs say where the story stands; they are set a little larger. */
 .rh-lead { padding: 0 0 .6rem; }
-.rh-lead > p { font-size: 1.08em; line-height: 1.52; color: var(--muted-strong); }
+.rh-lead > p:first-child { font-size: 1.08em; line-height: 1.52; color: var(--muted-strong); }
 .rh-lead > p:first-child::first-letter { color: var(--ink); }
 
 /* Sections. */
@@ -145,7 +146,7 @@
 .rh-toc-part-name { display: block; margin: 0 0 .25rem .7rem; color: var(--muted); font-variant: small-caps; letter-spacing: .06em; text-transform: lowercase; }
 .rh-toc-note { border-left: 2px solid transparent; padding: .14rem 0 .14rem .7rem; }
 .rh-toc-note.is-current { border-left-color: var(--ink); }
-.rh-toc-note > a { display: grid; grid-template-columns: 1.55rem 1fr; }
+.rh-toc-note > a { display: grid; grid-template-columns: 1.55rem 1fr; line-height: 1.26; padding-block: .1rem; }
 .rh-toc-number { color: var(--faint); }
 .rh-toc a { color: var(--muted-strong); text-decoration: none; text-align: left; }
 .rh-toc a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); }
@@ -157,49 +158,50 @@
 .rh-toc-sections li { margin: .16rem 0; font-size: .95em; }
 
 /* On a narrow screen the folded list of notes already ends in a rule, so the part's own top rule goes. */
-@media (max-width: 61.99rem) { .rh-part { padding-top: 0; border-top: 0; } }
-@media (min-width: 62rem) {
+@container (max-width: 61.99rem) { .rh-part { padding-top: 0; border-top: 0; } }
+@container (min-width: 62rem) {
   .rh-shell { display: grid; grid-template-columns: var(--rh-toc) minmax(0, 40rem); column-gap: var(--rh-gap); align-items: start; }
   .rh-toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); margin-left: -.7rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .rh-toc summary { display: none; }
 }
 /* Room for the right margin: reminders leave the text and sit beside it. */
-@media (min-width: 72rem) {
-  :root { --rh-toc: 12rem; --rh-gap: 2.25rem; --rh-margin: 12.5rem; }
+@container (min-width: 72rem) {
+  .rh-shell { --rh-toc: 12rem; --rh-gap: 2.25rem; --rh-margin: 12.5rem; }
   .rh-shell { grid-template-columns: var(--rh-toc) minmax(0, 40rem) var(--rh-margin); }
   .rh-note { float: right; clear: right; width: var(--rh-margin); margin: .25rem calc(-1 * (var(--rh-margin) + var(--rh-gap))) 1rem 0; padding: 0 0 0 .8rem; font-size: .8em; }
 }
-@media (min-width: 79rem) {
-  :root { --rh-toc: 13.5rem; --rh-gap: 2.75rem; --rh-margin: 15rem; }
+@container (min-width: 79rem) {
+  .rh-shell { --rh-toc: 13.5rem; --rh-gap: 2.75rem; --rh-margin: 15rem; }
 }
 /* A wide screen gives the margin more room: the frame of the page widens with it, masthead
    included, and the text column keeps its measure. */
-@media (min-width: 88rem) {
-  :root { --site-frame-page: 80rem; --rh-margin: 19rem; --rh-gap: 3rem; }
+@container (min-width: 88rem) {
+  .rh-shell { --rh-margin: 19rem; --rh-gap: 3rem; }
 }
-@media (min-width: 97rem) {
-  :root { --site-frame-page: 85rem; --rh-margin: 22.5rem; --rh-gap: 3.25rem; }
+@container (min-width: 97rem) {
+  .rh-shell { --rh-margin: 22.5rem; --rh-gap: 3.25rem; }
 }
-@media (max-width: 61.99rem) {
+@container (max-width: 61.99rem) {
   .rh-toc { margin: 0 0 1.4rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
   .rh-toc summary { cursor: pointer; }
   .rh-toc details[open] summary { margin-bottom: .4rem; }
 }
-/* A figure shrinks with the column, so its labels are set larger on small screens. */
-@media (max-width: 34rem) {
-  .rh-figure svg text { font-size: 23px; }
-}
-@media (max-width: 38rem) {
+@container (max-width: 38rem) {
   .rh-notes { font-size: 1.0625rem; }
   .rh-notes .ui-equation.rh-key { padding-inline: .7rem; }
   .rh-notes .ui-equation math { font-size: .94em; }
 }
-@media (max-width: 38rem) {
+@container (max-width: 38rem) {
   .rh-box { padding-inline: .8rem; }
   .rh-box--example { margin-left: 0; padding-inline: .8rem 0; }
   .rh-box--recap { padding-inline: 0; }
 }
 @media print {
+  .rh-notes { font-size: 11pt; }
+  .rh-notes .ui-equation math { font-size: 10pt; }
+  .rh-numbered, .ui-equation { break-inside: avoid; }
+  .rh-shell { width: 100%; display: block; }
+  .rh-note { float: none; width: auto; margin-inline: 0; }
   .rh-toc, .rh-pager { display: none; }
   .rh-figure, .rh-box { break-inside: avoid; }
   .rh-questions dt { break-after: avoid; }
@@ -212,4 +214,45 @@ math .tml-left { text-align: left; }
 @supports (not (-webkit-backdrop-filter: blur(1px))) and (not (-moz-appearance: none)) {
   math .tml-right { text-align: -webkit-right; }
   math .tml-left { text-align: -webkit-left; }
+}
+
+/* Link to a line of the argument without making the number scroll with a long formula. */
+.rh-notes [id] { scroll-margin-top: 1.5rem; }
+.rh-notes :target { outline: 2px solid var(--site-accent, var(--blue)); outline-offset: .25rem; }
+.rh-numbered { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; align-items: center; margin: 1.1rem 0; }
+.rh-notes .rh-numbered .ui-equation { margin: 0; }
+.rh-tag { color: var(--muted-strong); font-size: .85em; font-variant-numeric: lining-nums; text-decoration: none; }
+.rh-tag:hover { text-decoration: underline; }
+.rh-qed { text-align: right; margin: -.55rem 0 1rem; color: var(--muted-strong); line-height: 1; }
+.rh-box-head a { font-weight: 400; }
+.rh-notes .rh-table { margin-block: 1.25rem; }
+.rh-table table { width: 100%; font-size: .92em; line-height: 1.35; border-collapse: collapse; }
+.rh-table :is(td,th) { padding: .55em .5em; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
+.rh-table :first-child:is(td,th) { padding-left: 0; }
+.rh-table :last-child:is(td,th) { padding-right: 0; }
+.rh-table thead th { border-block: 1px solid var(--line-strong); font-weight: 600; }
+.rh-table tbody th { font-weight: 400; }
+.rh-table td { min-width: 4.5em; }
+.rh-table td:nth-child(2) { min-width: 11em; }
+.rh-toc-sections a { display: block; }
+.rh-notes :is(p,li,dd,dt,h2,h3,figcaption), .rh-toc { overflow-wrap: anywhere; }
+@container (max-width: 38rem) {
+  .rh-numbered { display: block; }
+  .rh-tag { display: block; width: fit-content; margin: .2rem 0 0 auto; }
+  .rh-table table { font-size: .9em; }
+  .rh-table td:nth-child(2) { min-width: 9em; }
+}
+
+@media (min-width: 88rem) { :root { --site-frame-page: 80rem; } }
+@media (min-width: 97rem) { :root { --site-frame-page: 85rem; } }
+@container (max-width: 22rem) {
+  .rh-nobreak { overflow-x: auto; vertical-align: middle; line-height: 1.35; scrollbar-width: thin; }
+}
+@container (max-width: 21rem) {
+  .site-header > .site-brand { padding-inline-end: 0; padding-top: var(--utility-size, 2.75rem); }
+  .site-brand .site-title { font-size: 1.12rem; }
+  .rh-title { font-size: 1.55rem; }
+  .rh-box, .rh-questions { padding-inline: .4rem; }
+  .rh-list { padding-left: .95rem; }
+  .rh-pager { display: grid; }
 }

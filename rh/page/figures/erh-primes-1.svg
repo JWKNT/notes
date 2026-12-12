@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 164" role="img" aria-label="In order, five cells select lifts at heights zero, b, minus b, b and zero. The thick inner segments are the trimmed cores.">
+  <path stroke="var(--line-strong)" stroke-width="1.4" d="M46 20H496 M46 63H496 M46 106H496"/>
+  <g stroke="var(--line-strong)" stroke-width="1.5">
+    <path d="M46 13v14 M133 13v14 M229 13v14 M310 13v14 M409 13v14 M496 13v14"/>
+    <path d="M46 56v14 M133 56v14 M229 56v14 M310 56v14 M409 56v14 M496 56v14"/>
+    <path d="M46 99v14 M133 99v14 M229 99v14 M310 99v14 M409 99v14 M496 99v14"/>
+  </g>
+  <path stroke="var(--blue)" stroke-width="3" d="M46 63H133 M133 20H229 M229 106H310 M310 20H409 M409 63H496 M76 144h42"/>
+  <path stroke="var(--tone-teal)" stroke-width="10" d="M53 63H126 M140 20H222 M236 106H303 M317 20H402 M416 63H489 M276 144h42"/>
+  <g font-size="20" text-anchor="end">
+    <text x="30" y="26" font-style="italic">b</text>
+    <text x="30" y="69">0</text>
+    <text x="30" y="112">−<tspan font-style="italic">b</tspan></text>
+  </g>
+  <g font-size="19">
+    <text x="130" y="150">Selected lift</text>
+    <text x="330" y="150">Trimmed core</text>
+  </g>
+</svg>

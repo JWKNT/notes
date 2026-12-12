@@ -2,6 +2,6 @@
   "name": "rh-notes",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs && node tools/publish.mjs" },
+  "scripts": { "build": "node build.mjs && python3 tools/tex2plain.py --publish && node tools/publish.mjs" },
   "dependencies": { "temml": "0.14.0" }
 }

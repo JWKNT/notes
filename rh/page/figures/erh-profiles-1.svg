@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 212" role="img" aria-label="Two shares occupy perpendicular unit segments. As P turns from zero to pi over two, the first projection falls from one to zero and the second rises from zero to one. Shading marks their minimum, peaking at pi over four.">
+  <path d="M256 168 C295 134.49 334 101.19 373 77.49 C412 101.19 451 134.49 490 168Z" fill="var(--blue)" fill-opacity=".15"/>
+  <g fill="none" stroke="var(--muted)" stroke-width="1.4">
+    <path d="M11 168H194 M28 181V13 M185 164l9 4-9 4 M24 22l4-9 4 9"/>
+    <path d="M245 168H509 M256 176V13 M500 164l9 4-9 4 M252 22l4-9 4 9"/>
+    <path d="M373 168V77.49" stroke-dasharray="5 4"/>
+  </g>
+  <g stroke-linecap="round" fill="none" stroke-width="3">
+    <path stroke="var(--tone-teal)" d="M28 168H156 M256 40 C295 40 334 53.79 373 77.49 C412 101.19 451 134.49 490 168"/>
+    <path stroke="var(--tone-ochre)" d="M28 168V40 M256 168 C295 134.49 334 101.19 373 77.49 C412 53.79 451 40 490 40"/>
+    <path stroke="var(--blue)" stroke-width="2.3" stroke-linejoin="round" d="M28 168 118 78 M106 81l12-3-3 12"/>
+  </g>
+  <circle cx="28" cy="168" r="4" fill="var(--blue)"/>
+  <g text-anchor="middle" font-size="20">
+    <text x="15" y="193" font-style="italic">O</text>
+    <text x="126" y="69" font-style="italic" class="fig-accent-text">P</text>
+    <text x="136" y="195" style="color:var(--tone-teal)"><tspan font-style="italic">a</tspan> on <tspan font-style="italic">U</tspan></text>
+    <text x="69" y="48" style="color:var(--tone-ochre)"><tspan font-style="italic">b</tspan> on <tspan font-style="italic">V</tspan></text>
+    <text x="300" y="27" font-style="italic" style="color:var(--tone-teal)">h<tspan font-size="14" dy="5">U</tspan></text>
+    <text x="446" y="27" font-style="italic" style="color:var(--tone-ochre)">h<tspan font-size="14" dy="5">V</tspan></text>
+    <text x="350" y="143" class="fig-accent-text" font-style="italic">f</text>
+    <text x="256" y="195">0</text>
+    <text x="373" y="195">π/4</text>
+    <text x="490" y="195">π/2</text>
+    <text x="517" y="158" font-style="italic">θ</text>
+  </g>
+</svg>

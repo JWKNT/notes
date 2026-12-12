@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Chapter 35 of 44 of the notes on the Riemann hypothesis and its proof, in the part Inside the Lifts.">
+    <meta name="description" content="Chapter 35 of the notes on the extended Riemann hypothesis for Dedekind zeta functions. Why the correction can be read for free.">
     <link rel="canonical" href="https://jehlp.net/notes/rh/35/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="jehlp.net">
-    <meta property="og:title" content="Steering the Weights · Riemann Hypothesis">
-    <meta property="og:description" content="Chapter 35 of 44 of the notes on the Riemann hypothesis and its proof, in the part Inside the Lifts.">
+    <meta property="og:title" content="Why the correction can be read for free · Extended Riemann Hypothesis">
+    <meta property="og:description" content="Chapter 35 of the notes on the extended Riemann hypothesis for Dedekind zeta functions. Why the correction can be read for free.">
     <meta property="og:url" content="https://jehlp.net/notes/rh/35/">
     <meta property="og:image" content="https://jehlp.net/site-theme/v2/cards/notes.png">
     <meta property="og:image:width" content="600">
@@ -16,535 +16,246 @@
     <meta property="og:image:alt" content="The Notes symbol">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#fbfaf7">
-    <title>Steering the Weights · Riemann Hypothesis · jehlp.net</title>
+    <title>Why the correction can be read for free · Extended Riemann Hypothesis · jehlp.net</title>
     <link rel="icon" href="../assets/favicon.png" type="image/png">
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=mxh7npqa">
+    <link rel="stylesheet" href="../styles.css?v=09d449c1ce">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
     <a class="skip-link" href="#notes">Skip to the notes</a>
     <header class="site-header site-header--identity">
-      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="../">Riemann Hypothesis</a></h1></div>
+      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="../">Extended Riemann Hypothesis</a></h1></div>
       <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
     </header>
-    <div class="rh-shell">
+    <div class="rh-reader"><div class="rh-shell">
       <nav class="rh-toc" aria-label="Contents">
         <details open>
           <summary>Contents</summary>
           <ol>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="../">The Question</a>
+          <a class="rh-toc-part-name" href="../">The size of the discrepancy</a>
           <ol>
-          <li class="rh-toc-note"><a href="../"><span class="rh-toc-number">1</span><span>The Riemann Hypothesis</span></a></li>
-          <li class="rh-toc-note"><a href="../2/"><span class="rh-toc-number">2</span><span>Zeroes as Waves</span></a></li>
-          <li class="rh-toc-note"><a href="../3/"><span class="rh-toc-number">3</span><span>Characters and GRH</span></a></li>
-          <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>From Zeroes to an Inequality</span></a></li>
-          <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>One Side Is Enough</span></a></li>
+          <li class="rh-toc-note"><a href="../"><span class="rh-toc-number">1</span><span>The extended Riemann hypothesis</span></a></li>
+          <li class="rh-toc-note"><a href="../2/"><span class="rh-toc-number">2</span><span>From a choice of outputs to a sum over primes</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="../6/">The Strategy</a>
+          <a class="rh-toc-part-name" href="../3/">From zeros to primes</a>
           <ol>
-          <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>Chebyshev's Principle</span></a></li>
-          <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>Integers in a Wider World</span></a></li>
-          <li class="rh-toc-note"><a href="../8/"><span class="rh-toc-number">8</span><span>The Lemniscate Sine</span></a></li>
-          <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The Sum over Inert Primes</span></a></li>
-          <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>Twisted Zeroes</span></a></li>
-          <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>The Walk, Redone</span></a></li>
-          <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>The Blueprint</span></a></li>
+          <li class="rh-toc-note"><a href="../3/"><span class="rh-toc-number">3</span><span>Arithmetic in a number field</span></a></li>
+          <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>Places, the product formula and Frobenius</span></a></li>
+          <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>How a zero contributes to a count</span></a></li>
+          <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>The prime sum and the zeros that contribute to it</span></a></li>
+          <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>From a dominant zero to common intervals</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="../13/">The Tools</a>
+          <a class="rh-toc-part-name" href="../8/">Two bounds on one gain</a>
           <ol>
-          <li class="rh-toc-note"><a href="../13/"><span class="rh-toc-number">13</span><span>The Gram Determinant</span></a></li>
-          <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>The Field E</span></a></li>
-          <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Frobenius</span></a></li>
-          <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>Why Inert Primes Divide</span></a></li>
-          <li class="rh-toc-note"><a href="../17/"><span class="rh-toc-number">17</span><span>Theta Functions</span></a></li>
-          <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Thetas in Many Variables</span></a></li>
-          <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Jets and Ramps</span></a></li>
-          <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>Size and the Period</span></a></li>
-          <li class="rh-toc-note"><a href="../21/"><span class="rh-toc-number">21</span><span>The Lemniscate on the Scales</span></a></li>
-          <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>The Accounting</span></a></li>
+          <li class="rh-toc-note"><a href="../8/"><span class="rh-toc-number">8</span><span>From matrix rank to placed tensors</span></a></li>
+          <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The product formula for a placed tensor</span></a></li>
+          <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>The gain from copying exact outputs</span></a></li>
+          <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>A test for multiplicity</span></a></li>
+          <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>Two bounds on the same gain</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="../23/">The Vectors</a>
+          <a class="rh-toc-part-name" href="../13/">The cost of a read</a>
           <ol>
-          <li class="rh-toc-note"><a href="../23/"><span class="rh-toc-number">23</span><span>Hermitian Spaces</span></a></li>
-          <li class="rh-toc-note"><a href="../24/"><span class="rh-toc-number">24</span><span>A Lift You Already Know</span></a></li>
-          <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="../13/"><span class="rh-toc-number">13</span><span>Copying a signal to a new point</span></a></li>
+          <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>Sharing a signal among several points</span></a></li>
+          <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Counting powers by varying a score</span></a></li>
+          <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>A measure for the cost of powers</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="../26/">The Construction</a>
+          <a class="rh-toc-part-name" href="../17/">The arithmetic bound</a>
           <ol>
-          <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>Two Routes</span></a></li>
-          <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Source Forms</span></a></li>
-          <li class="rh-toc-note"><a href="../28/"><span class="rh-toc-number">28</span><span>Target Forms</span></a></li>
-          <li class="rh-toc-note"><a href="../29/"><span class="rh-toc-number">29</span><span>The Poincaré Map</span></a></li>
-          <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Closing the Loop</span></a></li>
+          <li class="rh-toc-note"><a href="../17/"><span class="rh-toc-number">17</span><span>How Frobenius pays for a power</span></a></li>
+          <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Turning a universal tag test into finite calculations</span></a></li>
+          <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Activation and the product formula</span></a></li>
+          <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>From the prime excess to exact outputs</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="../31/">Inside the Lifts</a>
+          <a class="rh-toc-part-name" href="../21/">Independent digits</a>
           <ol>
-          <li class="rh-toc-note"><a href="../31/"><span class="rh-toc-number">31</span><span>Translations That Do Not Commute</span></a></li>
-          <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>The Weil Representation</span></a></li>
-          <li class="rh-toc-note"><a href="../33/"><span class="rh-toc-number">33</span><span>The Kernel and the Lift</span></a></li>
-          <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>Definite and Indefinite Lifts</span></a></li>
-          <li class="rh-toc-note is-current"><a href="../35/" aria-current="page"><span class="rh-toc-number">35</span><span>Steering the Weights</span></a>
+          <li class="rh-toc-note"><a href="../21/"><span class="rh-toc-number">21</span><span>The extra digits in an output</span></a></li>
+          <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>Reading the shares in order</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../23/">Reflection and filtering</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../23/"><span class="rh-toc-number">23</span><span>Using direction to control a product</span></a></li>
+          <li class="rh-toc-note"><a href="../24/"><span class="rh-toc-number">24</span><span>A permutation and its reflected copy</span></a></li>
+          <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Why a permuted wire can attain full distance</span></a></li>
+          <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>The filtered power</span></a></li>
+          <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Measuring a residue read on a bounded range of radii</span></a></li>
+          <li class="rh-toc-note"><a href="../28/"><span class="rh-toc-number">28</span><span>Three estimates propagated through the circuit</span></a></li>
+          <li class="rh-toc-note"><a href="../29/"><span class="rh-toc-number">29</span><span>The cost of reading the surviving residue</span></a></li>
+          <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Why filtering preserves the required depth</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="../31/">High digits and the conclusion</a>
+          <ol>
+          <li class="rh-toc-note"><a href="../31/"><span class="rh-toc-number">31</span><span>High digits and angular displacement</span></a></li>
+          <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>An ordered factorization for products of matrices</span></a></li>
+          <li class="rh-toc-note"><a href="../33/"><span class="rh-toc-number">33</span><span>The integer correction</span></a></li>
+          <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>The correction at the test primes</span></a></li>
+          <li class="rh-toc-note is-current"><a href="../35/" aria-current="page"><span class="rh-toc-number">35</span><span>Why the correction can be read for free</span></a>
             <ul class="rh-toc-sections">
-              <li><a href="#a-weight-is-a-refined-degree">A Weight Is a Refined Degree</a></li>
-              <li><a href="#the-top-road-terraces">The Top Road: Terraces</a></li>
-              <li><a href="#the-bottom-road-blocks">The Bottom Road: Blocks</a></li>
-              <li><a href="#why-the-roads-arrive-together">Why the Roads Arrive Together</a></li>
+              <li><a href="#s35-1">35.1 The quotient by known signals</a></li>
+              <li><a href="#s35-2">35.2 The uniqueness supplied by the walls</a></li>
+              <li><a href="#s35-3">35.3 Auxiliary splits for all orders of the letters</a></li>
+              <li><a href="#s35-4">35.4 Commuting matrices on the levels</a></li>
+              <li><a href="#s35-5">35.5 How far a known pad can move the clock</a></li>
+              <li><a href="#s35-6">35.6 Returning to the digit</a></li>
             </ul></li>
-          <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>Twisted Lifts</span></a></li>
-          <li class="rh-toc-note"><a href="../37/"><span class="rh-toc-number">37</span><span>The Prime N</span></a></li>
+          <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>Returning to the critical strip</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="../38/">The Seesaw</a>
+          <a class="rh-toc-part-name" href="../37/">Appendices</a>
           <ol>
-          <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">38</span><span>The Hinge</span></a></li>
-          <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">39</span><span>One Step Up</span></a></li>
-          <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">40</span><span>Two Steps Make a Lift</span></a></li>
-          <li class="rh-toc-note"><a href="../41/"><span class="rh-toc-number">41</span><span>No New Denominators</span></a></li>
-          <li class="rh-toc-note"><a href="../42/"><span class="rh-toc-number">42</span><span>Back on the Top Road</span></a></li>
-          </ol>
-        </li>
-        <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="../43/">Looking Back</a>
-          <ol>
-          <li class="rh-toc-note"><a href="../43/"><span class="rh-toc-number">43</span><span>What Is Proved and What Is Owed</span></a></li>
-          <li class="rh-toc-note"><a href="../44/"><span class="rh-toc-number">44</span><span>Words and Letters</span></a></li>
+          <li class="rh-toc-note"><a href="../37/"><span class="rh-toc-number">A</span><span>Joint convexity and the choice of a common tensor value</span></a></li>
+          <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">B</span><span>Two consequences for prime counts</span></a></li>
+          <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">C</span><span>A complete multiplicity calculation over a finite field</span></a></li>
+          <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">D</span><span>Dependencies and notation</span></a></li>
           </ol>
         </li>
           </ol>
         </details>
-        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+        <script>
+          (() => {
+            const toc = document.currentScript.parentElement;
+            const details = toc.querySelector('details');
+            const summary = details.querySelector('summary');
+            let compact;
+            function fitContents() {
+              const folded = getComputedStyle(summary).display !== 'none';
+              if (folded === compact) return;
+              compact = folded;
+              details.open = !compact;
+              if (!compact) toc.scrollTop = toc.querySelector('.is-current').offsetTop - toc.clientHeight / 3;
+            }
+            fitContents();
+            new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
+            details.addEventListener('keydown', event => {
+              if (compact && event.key === 'Escape') {
+                details.open = false;
+                summary.focus();
+              }
+            });
+            details.addEventListener('click', event => {
+              if (compact && event.target.closest('a[href^="#"]')) details.open = false;
+            });
+          })();
+        </script>
       </nav>
       <main id="notes" class="prose rh-notes" tabindex="-1">
-<h2 class="rh-title"><span class="rh-title-number">35</span> Steering the Weights</h2>
+<h2 class="rh-title"><span class="rh-title-number">35</span> Why the correction can be read for free</h2>
 <section class="rh-section rh-lead">
-<aside class="rh-note rh-note--recall"><p>From <a href="../28/">Target Forms</a>: the type of a form says how it behaves at the infinite places. On a definite space it is the weight. On an indefinite one it is named by a list of numbers, a Harish-Chandra parameter.</p></aside>
-<p><a href="../34/">Definite and Indefinite Lifts</a> listed four things that are fixed before a single lift is taken: the spaces, the types, the characters and the data at the primes. This note is the second, the types. Every lift changes the type of the forms it carries. If the types drifted, a lift somewhere along the bottom road would send our forms to <span class="rh-nobreak"><math><mn>0</mn></math>,</span> or to forms of a type nobody planned for, and the two roads would not meet. So the types are steered, at every label and at every one of the <math><mi>m</mi></math> lifts. There is a rule for each road and a check at the end.</p>
-<div class="rh-box rh-box--idea" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Idea</span> <span class="rh-box-title">If you skim this note</span></p>
-<p>The top road keeps its types as pictures made of columns, the bottom road as lists of numbers, and the two are steered by the same few numbers. At the end the two types fit together. The Seesaw part (<a href="../38/">The Hinge</a> to <a href="../42/">Back on the Top Road</a>) uses only that last fact, not the details. Two things from here do come back: the gap <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>,</span> and the reason the further directions of <a href="../19/">Jets and Ramps</a> come about <math><mi>k</mi></math> at a time.</p>
-</div>
+<p>There is one last danger. The correction that makes the prime test work could give away the very digit we wanted to keep hidden. To check this, set aside everything we can already read from the low observations and see what remains of the correction.</p>
+<p>At a test prime the correction terms reproduced the part of <span class="rh-nobreak"><math><mrow><mi>b</mi><mi>y</mi></mrow></math></span> that could still contribute. Now return to the original circuit and reduce modulo <span class="rh-nobreak"><math><msup><mi>α</mi><mi>N</mi></msup></math></span> in <span class="rh-nobreak"><math><mrow><msub><mi>G</mi><mi>N</mi></msub><mo>=</mo><msub><mi class="mathcal">𝒪</mi><mi>K</mi></msub><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>α</mi><mi>N</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≃</mo><mi>ℤ</mi><mi>/</mi><msup><mi>q</mi><mi class="tml-med-pad">N</mi></msup><mi>ℤ</mi></mrow></math></span> (Section <a href="../21/">21</a>). Here each <span class="rh-nobreak"><math><msub><mi>R</mi><mi>e</mi></msub></math></span> must be known on <span class="rh-nobreak"><math><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></math></span> after the low reads.</p>
+<p>We again use Lemma <a href="../32/#lem-window-cancel">32.2</a>. In the tag test we excluded side pieces to force <span class="rh-nobreak"><math><mi>m</mi></math></span> low signals into their bands. Here one revealed pad suffices. Once we identify signals whose difference is known, every nonzero pad block moves by less than <span class="rh-nobreak"><math><msub><mi>v</mi><mn>0</mn></msub></math>.</span> Choosing the expansion that requires at least <span class="rh-nobreak"><math><msub><mi>v</mi><mn>0</mn></msub></math></span> at that slot makes the entire window vanish.</p>
 </section>
 
-<section class="rh-section" aria-labelledby="a-weight-is-a-refined-degree">
-<h3 id="a-weight-is-a-refined-degree">A Weight Is a Refined Degree</h3>
-<p>The monomial <math><msup><mi>x</mi><mi class="tml-sml-pad">d</mi></msup></math> has one number attached to it, its degree: scale <math><mi>x</mi></math> by <math><mi>c</mi></math> and the monomial is multiplied by <span class="rh-nobreak"><math><msup><mi>c</mi><mi class="tml-sml-pad">d</mi></msup></math>.</span> A polynomial in the entries of a matrix can be scaled in many more ways, one for each row, and a weight records all of them.</p>
-<aside class="rh-note rh-note--recall"><p>From <a href="../32/">The Weil Representation</a>: at one label the variables are the entries of a map between two spaces, a matrix. Here it has <math><mi>n</mi></math> rows, one for each direction of a space of rank <span class="rh-nobreak"><math><mi>n</mi></math>.</span></p></aside>
-<div class="rh-box rh-box--definition" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Weight</span></p>
-<p>A weight for a space of rank <math><mi>n</mi></math> is a list of whole numbers <span class="rh-nobreak"><math><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>≥</mo><mi>⋯</mi><mo>≥</mo><msub><mi>λ</mi><mi>n</mi></msub></mrow></math>.</span> Its model polynomial is</p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msubsup><mi>det</mi><mn>1</mn><mrow><mspace width="0.1667em"></mspace><msub><mi>λ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>λ</mi><mn>2</mn></msub></mrow></msubsup><mo>⁡</mo><mspace width="0.1667em"></mspace><mtext> </mtext><msubsup><mi>det</mi><mn>2</mn><mrow><mspace width="0.1667em"></mspace><msub><mi>λ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>λ</mi><mn>3</mn></msub></mrow></msubsup><mo>⁡</mo><mspace width="0.1667em"></mspace><mtext> </mtext><mi>⋯</mi><mtext> </mtext><msubsup><mi>det</mi><mi>n</mi><mrow><mspace width="0.1667em"></mspace><msub><mi>λ</mi><mi>n</mi></msub></mrow></msubsup><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math></div>
-<p>where <math><mrow><msub><mi>det</mi><mi>h</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> is the determinant of the top left <math><mrow><mi>h</mi><mo>×</mo><mi>h</mi></mrow></math> corner of the matrix of variables.</p>
-</div>
-<aside class="rh-note rh-note--aside"><p>So <math><mrow><msub><mi>det</mi><mn>1</mn></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mo>=</mo><msub><mi>x</mi><mn>11</mn></msub></mrow></math> and <span class="rh-nobreak"><math><mrow><msub><mi>det</mi><mn>2</mn></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mo>=</mo><msub><mi>x</mi><mn>11</mn></msub><msub><mi>x</mi><mn>22</mn></msub><mo>−</mo><msub><mi>x</mi><mn>12</mn></msub><msub><mi>x</mi><mn>21</mn></msub></mrow></math>.</span> These corner determinants are called minors.</p></aside>
-<p>What the list measures: scale row <math><mi>i</mi></math> of the matrix by <span class="rh-nobreak"><math><msub><mi>c</mi><mi>i</mi></msub></math>,</span> and the model polynomial is multiplied by <span class="rh-nobreak"><math><mrow><msubsup><mi>c</mi><mn>1</mn><msub class="tml-sml-pad"><mi>λ</mi><mn>1</mn></msub></msubsup><msubsup><mi>c</mi><mn>2</mn><msub class="tml-sml-pad"><mi>λ</mi><mn>2</mn></msub></msubsup><mi>⋯</mi><msubsup><mi>c</mi><mi>n</mi><msub class="tml-sml-pad"><mi>λ</mi><mi>n</mi></msub></msubsup></mrow></math>.</span> A symmetry of the space acts by mixing the rows. Mix the rows of the model polynomial’s matrix in every possible way, and add up what you get: that family of polynomials is what the weight stands for. A form “of weight <math><mi>λ</mi></math>” has its values in that family.</p>
-<aside class="rh-note rh-note--figure"><figure class="rh-figure">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="A Young diagram with a row of three boxes over a row of one box. The first column has height 2 and stands for the minor det 2. The other two columns have height 1 and stand for det 1.">
-  <rect class="fig-fill-soft" x="52" y="44" width="36" height="72"/>
-  <rect class="fig-line" x="52" y="44" width="36" height="36" fill="none" stroke-width="1.2"/>
-  <rect class="fig-line" x="88" y="44" width="36" height="36" fill="none" stroke-width="1.2"/>
-  <rect class="fig-line" x="124" y="44" width="36" height="36" fill="none" stroke-width="1.2"/>
-  <rect class="fig-line" x="52" y="80" width="36" height="36" fill="none" stroke-width="1.2"/>
-  <rect class="fig-accent" x="52" y="44" width="36" height="72" fill="none" stroke-width="2"/>
-  <text class="fig-accent-text" x="70.0" y="32" font-size="16" text-anchor="middle">det<tspan font-size="13" dy="4">2</tspan></text>
-  <text x="106.0" y="32" font-size="16" text-anchor="middle">det<tspan font-size="13" dy="4">1</tspan></text>
-  <text x="142.0" y="32" font-size="16" text-anchor="middle">det<tspan font-size="13" dy="4">1</tspan></text>
-</svg>
-<figcaption>The diagram of <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>:</span> one column of height <math><mn>2</mn></math> and two of height <span class="rh-nobreak"><math><mn>1</mn></math>.</span></figcaption>
-</figure></aside>
-<p>A weight is easiest to hold as a picture. Draw a row of <math><msub><mi>λ</mi><mn>1</mn></msub></math> boxes, a row of <math><msub><mi>λ</mi><mn>2</mn></msub></math> boxes under it, and so on. That is the Young diagram of the weight. Now read it by columns and not by rows.</p>
-<div class="rh-box rh-box--idea" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Idea</span> <span class="rh-box-title">A column is a minor</span></p>
-<p>A column of height <math><mi>h</mi></math> in the diagram is one factor <math><mrow><msub><mi>det</mi><mi>h</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> in the model polynomial. The diagram is a picture of the polynomial.</p>
-</div>
-<div class="rh-box rh-box--example" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Example</span></p>
-<p>The weight <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> has rows of <math><mn>3</mn></math> and <math><mn>1</mn></math> boxes. Its columns have heights <span class="rh-nobreak"><math><mn>2</mn></math>,</span> <span class="rh-nobreak"><math><mn>1</mn></math>,</span> <span class="rh-nobreak"><math><mn>1</mn></math>.</span> So its model polynomial is <span class="rh-nobreak"><math><mrow><msub><mi>det</mi><mn>2</mn></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mo>⋅</mo><msubsup><mi>det</mi><mn>1</mn><mn>2</mn></msubsup><mo>⁡</mo><mspace width="0.1667em"></mspace><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mn>11</mn></msub><msub><mi>x</mi><mn>22</mn></msub><mo>−</mo><msub><mi>x</mi><mn>12</mn></msub><msub><mi>x</mi><mn>21</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msubsup><mi>x</mi><mn>11</mn><mn class="tml-sml-pad">2</mn></msubsup></mrow></math>.</span> The degree is <span class="rh-nobreak"><math><mn>4</mn></math>,</span> the number of boxes.</p>
-</div>
-<p>A column of full height <math><mi>n</mi></math> is the whole determinant <span class="rh-nobreak"><math><mrow><msub><mi>det</mi><mi>n</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math>.</span> Mixing the rows only multiplies it by the determinant of the symmetry, so a stack of full columns is the dullest part of a weight: a power of the determinant.</p>
-<p>On the top road every type is a weight, one diagram at each label. The polynomial in the datum of a lift (<a href="../33/">The Kernel and the Lift</a>) is a product of powers of minors, and the diagrams say which powers.</p>
+<section class="rh-section" aria-labelledby="s35-1">
+<h3 id="s35-1">35.1 The quotient by known signals</h3>
+<aside class="rh-note rh-note--term"><p><strong>Zero in the quotient</strong> means that the signal is already known on the chosen profile. Its numerical value can be anything.</p></aside>
+<p>Fix a packet, lane and bit. We want to ignore known differences even after multiplying by a letter. This requires a profile on which every letter is known. In the letter sector <span class="rh-nobreak"><math><mrow><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub><mo>&gt;</mo><mn>0</mn></mrow></math></span> and the walls guarantee only zero. Take <span class="rh-nobreak"><math><mrow><msub><mi>H</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>10</mn><mi>ℓ</mi><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo></msub></mrow></math>,</span> which vanishes there and dominates <span class="rh-nobreak"><math><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></math></span> in each end cell by <a href="../31/#eq-high-coordinates">(31.2)</a>.</p>
+<p>Include the low residue copies. A signal is a column with one entry in <span class="rh-nobreak"><math><msub><mi>G</mi><mi>N</mi></msub></math></span> per assignment of the center labels. For the set <span class="rh-nobreak"><math><mi class="mathcal">𝒮</mi></math></span> of such columns form the quotient</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>Q</mi><mo>=</mo><mi class="mathcal">𝒮</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>u</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>u</mi><mtext> is known on </mtext><msub><mi>H</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>v</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mtext> </mtext><mo stretchy="false">⟺</mo><mtext> </mtext><mi>u</mi><mo>−</mo><mi>v</mi><mtext> is known on </mtext><msub><mi>H</mi><mn>0</mn></msub><mi>.</mi></mrow></math></div>
+<p>Thus <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></span> means exactly that <span class="rh-nobreak"><math><mi>u</mi></math></span> is known on <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math>.</span> Known signals are closed under sums and scalar multiples by Theorem <a href="../14/#thm-knowledge">14.2</a>, so both operations make sense on classes. This gives a <em>module</em>, like a vector space with scalars in a ring where division may fail.</p>
+<p>Each integral letter <span class="rh-nobreak"><math><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math></span> is known on <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math></span> since off its sector <span class="rh-nobreak"><math><mrow><msub><mi>h</mi><mi>U</mi></msub><mo>≥</mo><mi>Z</mi><mi>‖</mi><mi>P</mi><mi>‖</mi><mo>≥</mo><msub><mi>H</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> For every split <span class="rh-nobreak"><math><mrow><mi>P</mi><mo>=</mo><msub><mi>P</mi><mn>1</mn></msub><mo>+</mo><msub><mi>P</mi><mn>2</mn></msub></mrow></math></span> we have <span class="rh-nobreak"><math><mrow><msub><mi>H</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><msub><mi>H</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><msub><mi>H</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mn>2</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> with equality for <span class="rh-nobreak"><math><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow></math>.</span> Thus <span class="rh-nobreak"><math><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>∗</mo><msub><mi>H</mi><mn>0</mn></msub><mo>=</mo><msub><mi>H</mi><mn>0</mn></msub></mrow></math>.</span> If <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>v</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math>,</span> the product rule gives knowledge of <span class="rh-nobreak"><math><mrow><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo>−</mo><mi>v</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> on <span class="rh-nobreak"><math><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>∗</mo><msub><mi>H</mi><mn>0</mn></msub></mrow></math>.</span> Hence <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>↦</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math></span> is well defined and linear.</p>
+<p>The multiplier is the fixed signal <span class="rh-nobreak"><math><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math>.</span> Even though <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>,</span> its action can be nonzero. For example, in pairs modulo constant pairs, <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></span> yet multiplying by <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math></span> fixes every pair.</p>
 </section>
 
-<section class="rh-section" aria-labelledby="the-top-road-terraces">
-<h3 id="the-top-road-terraces">The Top Road: Terraces</h3>
-<aside class="rh-note rh-note--aside"><p>Each lift has a setting, its character (<a href="../33/">The Kernel and the Lift</a>). Part of it is a whole number, the weight of the lift: <math><msub><mi>κ</mi><mi>j</mi></msub></math> for lift number <span class="rh-nobreak"><math><mi>j</mi></math>.</span></p></aside>
-<p>Because a column is a minor, the top road is described by saying which columns its diagrams have, and how a lift changes them. Call a run of columns of the same height a terrace.</p>
-<aside class="rh-note rh-note--aside"><p>The reason is a classical symmetry, due to Howe. A polynomial in a matrix with <math><msup><mi>n</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math> rows and <math><mi>n</mi></math> columns has the same diagram whether you ask the small group or the large one.</p></aside>
-<div class="rh-box rh-box--theorem" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">The column rule</span></p>
-<p>A lift from a space of rank <math><mi>n</mi></math> to a larger one keeps every column of the diagram that is shorter than <span class="rh-nobreak"><math><mi>n</mi></math>.</span> The stack of full columns, with the weight of the lift added in, settles into a terrace of columns of height <span class="rh-nobreak"><math><mi>n</mi></math>.</span> Above it a fresh stack of full columns of the new rank appears.</p>
+<section class="rh-section" aria-labelledby="s35-2">
+<h3 id="s35-2">35.2 The uniqueness supplied by the walls</h3>
+<p>To select blocks we need a unique component in each cell. Call a signal confined to <span class="rh-nobreak"><math><mi>C</mi></math></span> if it is known on some profile <span class="rh-nobreak"><math><msub><mi>f</mi><mi>C</mi></msub></math></span> with <span class="rh-nobreak"><math><mrow><msub><mi>f</mi><mi>C</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mi>Z</mi><mi>‖</mi><mi>P</mi><mi>‖</mi></mrow></math></span> off the open cell <span class="rh-nobreak"><math><mi>C</mi></math>.</span> Let <span class="rh-nobreak"><math><msub><mi>Q</mi><mi>C</mi></msub></math></span> consist of classes with confined representatives. Addition and scalar multiplication preserve confinement since even the minimum of the profiles retains this bound outside <span class="rh-nobreak"><math><mi>C</mi></math>.</span></p>
+<div class="rh-box rh-box--theorem" id="lem-free-direct" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Lemma</span> <span class="rh-box-title">35.1</span></p>
+<p>The sum of the <span class="rh-nobreak"><math><msub><mi>Q</mi><mi>C</mi></msub></math></span> in <span class="rh-nobreak"><math><mi>Q</mi></math></span> is direct. More precisely, let <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∑</mo><mi>C</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mi>u</mi><mi>C</mi></msub><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math></span> with <span class="rh-nobreak"><math><msub><mi>u</mi><mi>C</mi></msub></math></span> confined to <span class="rh-nobreak"><math><mi>C</mi></math>.</span> If <span class="rh-nobreak"><math><mi>u</mi></math></span> is known on a profile <span class="rh-nobreak"><math><mi>f</mi></math></span> dominating <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math></span> in the open cell <span class="rh-nobreak"><math><msub><mi>C</mi><mn>0</mn></msub></math>,</span> then <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mi>u</mi><msub><mi>C</mi><mn>0</mn></msub></msub><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</span></p>
 </div>
-<p>This is how the counts of the proof come out, and we state it without proof. So the diagram grows by one terrace for each lift, as tall as the space that was just left, and the earlier terraces are never touched. After <math><mi>m</mi></math> lifts the diagram has a terrace for each space the vectors passed through, like the rings of a tree. How wide is each terrace? It is set by the weights of the lifts.</p>
-<aside class="rh-note rh-note--term"><p><strong><span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>.</span></strong> One fixed whole number, the gap: the weights of two consecutive lifts differ by <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>.</span> The proof takes <span class="rh-nobreak"><math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mo>=</mo><mn>2</mn><msup><mi>r</mi><mn class="tml-sml-pad">8</mn></msup></mrow></math>,</span> with <math><mi>r</mi></math> the rank of <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>0</mn></msub></math>.</span></p></aside>
-<ul class="rh-list">
-  <li>The first terrace, height <span class="rh-nobreak"><math><mi>k</mi></math>,</span> is left by the first lift. On <math><msub><mi>X</mi><mn>0</mn></msub></math> there was no stack to start from, so its width is about the weight of the first lift, which is about <span class="rh-nobreak"><math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> the order of the label.</li>
-  <li>Each later terrace, height <span class="rh-nobreak"><math><msub><mi>n</mi><mi>j</mi></msub></math>,</span> is left by lift number <span class="rh-nobreak"><math><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></math>.</span> The weights of consecutive lifts differ by <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>,</span> so its width is about <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>.</span></li>
-</ul>
-<p>Here “about” hides corrections: of the size of <math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math> in the first terrace, and of the size of the ranks in the others. The order <math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is astronomically larger than <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>,</span> so they never matter. The diagrams on the top road come out the same at every stage, apart from the full stack on top and the number of terraces:</p>
-<ul class="rh-list">
-  <li>height <span class="rh-nobreak"><math><mn>1</mn></math>:</span> exactly <math><mi>a</mi></math> columns at the a-places, and none elsewhere (these were on <math><msub><mi>X</mi><mn>0</mn></msub></math> already);</li>
-  <li>height <span class="rh-nobreak"><math><mi>k</mi></math>,</span> the rank of <span class="rh-nobreak"><math><msub><mi>X</mi><mn>0</mn></msub></math>:</span> about <math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> columns;</li>
-  <li>height <span class="rh-nobreak"><math><mrow><msub><mi>n</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>n</mi><mn>2</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>n</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math>:</span> about <math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math> columns each.</li>
-</ul>
-<figure class="rh-figure">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 196" role="img" aria-label="Three Young diagrams at one a-place, for the toy chain with made-up counts. On X0, of rank 3, two columns of height 1. On X1, of rank 6, one shaded column of height 6 for the power of the full determinant, then a new terrace of three columns of height 3, then the two columns of height 1. On X2, of rank 9, a shaded column of height 9, a new terrace of two columns of height 6, then the three columns of height 3 and the two of height 1, unchanged.">
-  <defs>
-    <marker id="terrace-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path class="fig-fill-ink" d="M0 1 L9 5 L0 9 Z"/>
-    </marker>
-  </defs>
-  <rect class="fig-line" x="70" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="82" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <line class="fig-faint" x1="60" y1="20" x2="60" y2="56" stroke-width="1"/>
-  <text class="fig-muted" x="54" y="56" font-size="15" text-anchor="end">3</text>
-  <text class="fig-math" x="82" y="162" font-size="18" text-anchor="middle">X<tspan font-size="13" dy="4">0</tspan></text>
-  <rect class="fig-fill-soft" x="230" y="20" width="12" height="72"/>
-  <rect class="fig-line" x="230" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="230" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="230" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="230" y="56" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="230" y="68" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="230" y="80" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="242" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="242" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="242" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="242" y="20" width="12" height="36" fill="none" stroke-width="1.8"/>
-  <rect class="fig-line" x="254" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="254" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="254" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="254" y="20" width="12" height="36" fill="none" stroke-width="1.8"/>
-  <rect class="fig-line" x="266" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="266" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="266" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="266" y="20" width="12" height="36" fill="none" stroke-width="1.8"/>
-  <rect class="fig-line" x="278" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="290" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <line class="fig-faint" x1="220" y1="20" x2="220" y2="92" stroke-width="1"/>
-  <text class="fig-muted" x="214" y="92" font-size="15" text-anchor="end">6</text>
-  <text class="fig-math" x="266" y="162" font-size="18" text-anchor="middle">X<tspan font-size="13" dy="4">1</tspan></text>
-  <rect class="fig-fill-soft" x="440" y="20" width="12" height="108"/>
-  <rect class="fig-line" x="440" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="440" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="440" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="440" y="56" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="440" y="68" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="440" y="80" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="440" y="92" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="440" y="104" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="440" y="116" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="452" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="452" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="452" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="452" y="56" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="452" y="68" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="452" y="80" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="452" y="20" width="12" height="72" fill="none" stroke-width="1.8"/>
-  <rect class="fig-line" x="464" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="464" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="464" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="464" y="56" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="464" y="68" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="464" y="80" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="464" y="20" width="12" height="72" fill="none" stroke-width="1.8"/>
-  <rect class="fig-line" x="476" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="476" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="476" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="488" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="488" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="488" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="500" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="500" y="32" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="500" y="44" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="512" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <rect class="fig-line" x="524" y="20" width="12" height="12" fill="none" stroke-width="1"/>
-  <line class="fig-faint" x1="430" y1="20" x2="430" y2="128" stroke-width="1"/>
-  <text class="fig-muted" x="424" y="128" font-size="15" text-anchor="end">9</text>
-  <text class="fig-math" x="488" y="162" font-size="18" text-anchor="middle">X<tspan font-size="13" dy="4">2</tspan></text>
-  <line class="fig-ink" x1="120" y1="60" x2="190" y2="60" stroke-width="1.2" marker-end="url(#terrace-arrow)"/>
-  <text x="155" y="50" font-size="15" text-anchor="middle">lift 1</text>
-  <line class="fig-ink" x1="330" y1="60" x2="400" y2="60" stroke-width="1.2" marker-end="url(#terrace-arrow)"/>
-  <text x="365" y="50" font-size="15" text-anchor="middle">lift 2</text>
-</svg>
-<figcaption>The diagrams at one a-place in the toy chain, through two lifts, with made-up small widths. Shaded: the stack of full columns. Outlined in colour: the terrace each lift leaves behind.</figcaption>
-</figure>
-<p>The picture is the toy chain of <a href="../26/">Two Routes</a>, with <math><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math>,</span> so the ranks are <span class="rh-nobreak"><math><mn>3</mn></math>,</span> <span class="rh-nobreak"><math><mn>6</mn></math>,</span> <span class="rh-nobreak"><math><mn>9</mn></math>.</span> The widths are made up and not to scale: <span class="rh-nobreak"><math><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow></math>,</span> and terraces of <math><mn>3</mn></math> and <math><mn>2</mn></math> columns where the proof has about <math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and about <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>.</span></p>
-<aside class="rh-note rh-note--recall"><p>From <a href="../19/">Jets and Ramps</a>: each a-place has one distinguished direction, differentiated to the enormous order <span class="rh-nobreak"><math><mi>a</mi></math>,</span> and every label has about <math><mi>k</mi></math> further directions, differentiated to an order <span class="rh-nobreak"><math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p></aside>
-<p>Look at the first two terraces, because they are old friends. At an a-place the diagram has <math><mi>a</mi></math> columns of height <span class="rh-nobreak"><math><mn>1</mn></math>,</span> which is the factor <span class="rh-nobreak"><math><msubsup><mi>x</mi><mn>11</mn><mi class="tml-sml-pad">a</mi></msubsup></math>:</span> one direction, differentiated <math><mi>a</mi></math> times. That is the distinguished direction of <a href="../19/">Jets and Ramps</a>. A column of height <math><mi>k</mi></math> is a minor that uses <math><mi>k</mi></math> directions at once, and there are about <math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> of them. Those are the further directions, <math><mi>k</mi></math> at a time, at order <span class="rh-nobreak"><math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> They come <math><mi>k</mi></math> at a time because the first lift leaves a terrace as tall as the space it leaves, and that space is <span class="rh-nobreak"><math><msub><mi>X</mi><mn>0</mn></msub></math>,</span> of rank <span class="rh-nobreak"><math><mi>k</mi></math>.</span> The orders of differentiation of the Tools are sitting in the weight.</p>
+<p><strong>Proof.</strong></p>
+<p>The difference <span class="rh-nobreak"><math><mrow><mi>u</mi><mo>−</mo><msub><mo movablelimits="false">∑</mo><mi>C</mi></msub><msub><mi>u</mi><mi>C</mi></msub></mrow></math></span> is known on <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math>.</span> Subtracting it and all the other components from <span class="rh-nobreak"><math><mi>u</mi></math></span> gives knowledge of <span class="rh-nobreak"><math><msub><mi>u</mi><msub><mi>C</mi><mn>0</mn></msub></msub></math></span> on</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi>min</mi><mo>⁡</mo></mrow><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>f</mi><mo separator="true">,</mo><msub><mi>H</mi><mn>0</mn></msub><mo separator="true">,</mo><munder><mi>min</mi><mrow><mi>C</mi><mo>≠</mo><msub><mi>C</mi><mn>0</mn></msub></mrow></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>f</mi><mi>C</mi></msub><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo><mi>.</mi></mrow></math></div>
+<p>Inside the open cell <span class="rh-nobreak"><math><msub><mi>C</mi><mn>0</mn></msub></math></span> this profile equals <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math></span> because every other component has a wall there. Everywhere else, including the boundary, <span class="rh-nobreak"><math><msub><mi>f</mi><msub><mi>C</mi><mn>0</mn></msub></msub></math></span> dominates <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math>.</span> Taking the maximum gives <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mi>u</mi><msub><mi>C</mi><mn>0</mn></msub></msub><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</span> Taking <span class="rh-nobreak"><math><mrow><mi>u</mi><mo>=</mo><mn>0</mn></mrow></math></span> and applying this to each cell proves directness.</p>
+<div class="rh-qed" aria-label="End of proof">□</div>
+<p>Thus two confined splits of the same class agree cell by cell in <span class="rh-nobreak"><math><mi>Q</mi></math>,</span> even with different auxiliary labels.</p>
 </section>
 
-<section class="rh-section" aria-labelledby="the-bottom-road-blocks">
-<h3 id="the-bottom-road-blocks">The Bottom Road: Blocks</h3>
-<aside class="rh-note rh-note--recall"><p>From <a href="../28/">Target Forms</a>: the staircase is a list of numbers that ends in <math><mi>m</mi></math> steps going down, each one a huge gap below the one before. It was drawn there.</p></aside>
-<p>On the bottom road the types are Harish-Chandra parameters, and we can now write the staircase down. At a label with order <math><mi>κ</mi></math> it is the list</p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd style="padding-left:0em;padding-right:0em;"><mrow><munder><munder><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>k</mi><mn>2</mn></mfrac></mstyle><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mtext> </mtext><mtext> </mtext><mi>…</mi><mo separator="true">,</mo><mtext> </mtext><mtext> </mtext><mn>1</mn><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>k</mi><mn>2</mn></mfrac></mstyle></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>stem</mtext></munder></mrow></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:0em;"><mrow><mo form="prefix" stretchy="false">−</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>κ</mi><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="1em"></mspace><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>κ</mi><mo>+</mo><mn>2</mn><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="1em"></mspace><mi>…</mi><mo separator="true">,</mo><mspace width="1em"></mspace><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>κ</mi><mo>+</mo><mi>m</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mtd></mtr></mtable></math></div>
-<p>The stem is a tight cluster: <math><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math> numbers packed around <span class="rh-nobreak"><math><mn>0</mn></math>,</span> one unit apart. Then come the <math><mi>m</mi></math> steps, each a single number, <math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math> apart. That is <math><mrow><mi>r</mi><mo>=</mo><mi>k</mi><mo>+</mo><mi>m</mi><mo>−</mo><mn>1</mn></mrow></math> numbers, one for each dimension of <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>0</mn></msub></math>.</span> The list belongs to the whole of <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>0</mn></msub></math>:</span> it is not split into a part for <math><msub><mi>X</mi><mn>0</mn></msub></math> and a part for the string, which is why the counts (<math><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math> and <span class="rh-nobreak"><math><mi>m</mi></math>)</span> are not the ranks of those two pieces.</p>
-<p>What are the steps for? They keep the numbers of the list far apart, and two things depend on that. The space of target forms of this type is finite-dimensional, as <a href="../28/">Target Forms</a> said, so the vectors live in a space the proof can fill (<a href="../29/">The Poincaré Map</a>). And the block rule below, in the version the proof uses, needs a wide gap between the numbers of the two signs: the stem and the steps.</p>
-<aside class="rh-note rh-note--aside"><p>The staircase, as the sources write it, has no <math><mi>a</mi></math> in it and is the same at every label. On the top road the order <math><mi>a</mi></math> sits in the columns of height <span class="rh-nobreak"><math><mn>1</mn></math>.</span> How the bottom road carries it is not opened in these notes.</p></aside>
-<p>The stem never changes, and the steps never move. Between the stem and the first step there is a long empty stretch, and below every step there is an empty gap of width <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>.</span> Each lift uses the gap below one step.</p>
-<div class="rh-box rh-box--theorem" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">The block rule</span></p>
-<p>A theta lift into a space of rank <math><mi>t</mi></math> larger changes a Harish-Chandra parameter in one way only: it inserts a block of <math><mi>t</mi></math> consecutive numbers, one unit apart. Every number already in the list stays where it is. Where the block goes is one of the settings of the lift.</p>
-</div>
-<aside class="rh-note rh-note--aside"><p>This goes back to theorems of Jian-Shu Li (1990) and Annegret Paul (1999) on how theta lifts act on types of the discrete kind. The setting is again the weight of the lift.</p></aside>
-<p>The block of lift number <math><mi>j</mi></math> is centred at <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><msub><mi>κ</mi><mi>j</mi></msub></mrow></math>,</span> the weight of the lift with a minus sign. The proof takes</p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>κ</mi><mi>j</mi></msub><mo>=</mo><mi>κ</mi><mo>+</mo><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>j</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mspace width="2em"></mspace><mo form="prefix" stretchy="false">(</mo><mi>j</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>m</mi><mo form="postfix" stretchy="false">)</mo></mrow></math></div>
-<p>That is half a gap below step number <span class="rh-nobreak"><math><mi>j</mi></math>,</span> as far from the step above it as from the step below it. The middle of the gap is the place where the new block is farthest from both neighbours.</p>
-<p>The block is <math><mrow><mi>t</mi><mo>=</mo><mn>5</mn><mi>r</mi></mrow></math> numbers wide and the gap is <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mo>=</mo><mn>2</mn><msup><mi>r</mi><mn class="tml-sml-pad">8</mn></msup></mrow></math> wide, so in the proof the block is a speck in the middle of a huge empty stretch.</p>
-<div class="rh-box rh-box--example" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Example</span> <span class="rh-box-title">The toy chain</span></p>
-<p>Take the toy values of <a href="../28/">Target Forms</a>: <span class="rh-nobreak"><math><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math>,</span> <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>=</mo><mn>4</mn></mrow></math>,</span> <span class="rh-nobreak"><math><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math>,</span> <math><mrow><mi>κ</mi><mo>=</mo><mn>10</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mo>=</mo><mn>100</mn></mrow></math>.</span> The stem is <math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math> and the steps are <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>110</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>210</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>310</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>410</mn></mrow></math>:</span> six numbers for the rank <math><mn>6</mn></math> of <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>0</mn></msub></math>.</span> Lift <math><mn>1</mn></math> centres its block at <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><msub><mi>κ</mi><mn>1</mn></msub><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>160</mn></mrow></math>,</span> halfway between <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>110</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>210</mn></mrow></math>,</span> and the block is <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>159</mn><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>160</mn><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math>.</span> Now the list has eight numbers, the rank of <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>1</mn></msub></math>.</span> Lift <math><mn>2</mn></math> puts <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>259</mn><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>260</mn><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math> halfway between <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>210</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>310</mn></mrow></math>.</span></p>
-</div>
-<div class="rh-box rh-box--careful" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Careful</span></p>
-<p>A lift does not add a step. All <math><mi>m</mi></math> steps are in the list from the start, on <span class="rh-nobreak"><math><msub><mi>Y</mi><mn>0</mn></msub></math>.</span> A lift adds a block, half a gap below a step. After <math><mi>j</mi></math> lifts the list has <math><mrow><mi>r</mi><mo>+</mo><mi>j</mi><mi>t</mi></mrow></math> numbers, the rank of <span class="rh-nobreak"><math><msub><mi>Y</mi><mi>j</mi></msub></math>.</span></p>
-</div>
-<p>So on the bottom road the address of the forms after each lift is known in advance: the staircase, with a block under each of the first <math><mi>j</mi></math> steps. The integral was never computed. The block rule did the work.</p>
-<p>The weights <math><msub><mi>κ</mi><mi>j</mi></msub></math> steer both roads. On top, the differences between them set the widths of the terraces. Below, they set where the blocks go. That shared source is the reason the two roads can be made to meet.</p>
+<section class="rh-section" aria-labelledby="s35-3">
+<h3 id="s35-3">35.3 Auxiliary splits for all orders of the letters</h3>
+<p>Component selection is linear wherever confined decompositions exist, since adding two decompositions gives one for the sum. The circuit supplies splits in one order. Window cancellation can reorder letters, so we arrange extra splits for every order.</p>
+<p>For each packet, lane and bit make these splits before adding the low residue copies. Split <span class="rh-nobreak"><math><mi>y</mi></math></span> by the fan to obtain level zero. Multiply each piece at level <span class="rh-nobreak"><math><mrow><mi>i</mi><mo>&lt;</mo><mn>2</mn><mi>k</mi></mrow></math></span> separately by each integral letter and split each product to make level <span class="rh-nobreak"><math><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></math>.</span> All inputs are available at the origin. We need these identities only in <span class="rh-nobreak"><math><msub><mi>G</mi><mi>N</mi></msub></math>,</span> so we may lift each reduced product to a fixed representative before splitting. Use walls of strength <span class="rh-nobreak"><math><mi>Z</mi></math></span> throughout.</p>
+<p>Polynomial branching over <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>k</mi></mrow></math></span> steps gives at most <span class="rh-nobreak"><math><mrow><mi>n</mi><mrow><mspace width="0.1667em"></mspace><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>m</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> extra splits. The output and low signals ignore the new labels, so their widths stay fixed even with error <span class="rh-nobreak"><math><mrow><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><msup><mi>m</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> per split, at most <span class="rh-nobreak"><math><mrow><mi>n</mi><msup><mi>m</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>200</mn></mrow></msup></mrow></math></span> in total. Every tag test restricts to the old labels via the projection forgetting the new ones.</p>
 </section>
 
-<section class="rh-section" aria-labelledby="why-the-roads-arrive-together">
-<h3 id="why-the-roads-arrive-together">Why the Roads Arrive Together</h3>
-<aside class="rh-note rh-note--recall"><p>From <a href="../26/">Two Routes</a>: <math><msub><mi>Y</mi><mi>m</mi></msub></math> is <math><msub><mi>X</mi><mi>m</mi></msub></math> with one basis vector left out, and a form on <math><msub><mi>X</mi><mi>m</mi></msub></math> can be restricted to <span class="rh-nobreak"><math><msub><mi>Y</mi><mi>m</mi></msub></math>.</span></p></aside>
-<p>The two roads cannot end at the same weight, because the last spaces have different ranks: <math><msub><mi>n</mi><mi>m</mi></msub></math> on top and <math><mrow><msub><mi>n</mi><mi>m</mi></msub><mo>−</mo><mn>1</mn></mrow></math> below. What has to happen is that the top road’s weight, looked at by the smaller group, contains the bottom road’s weight. There is a classical rule for that.</p>
-<div class="rh-box rh-box--theorem" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">The branching rule</span></p>
-<p>Restrict a weight <math><mi>λ</mi></math> of rank <math><mi>n</mi></math> to rank <span class="rh-nobreak"><math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span> Its family of polynomials breaks up into the families of smaller weights <span class="rh-nobreak"><math><mi>μ</mi></math>,</span> and the ones that appear are exactly those that interlace with <span class="rh-nobreak"><math><mi>λ</mi></math>:</span></p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>≥</mo><msub><mi>μ</mi><mn>2</mn></msub></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>≥</mo><mi>⋯</mi><mo>≥</mo><msub><mi>μ</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≥</mo><msub><mi>λ</mi><mi>n</mi></msub></mrow></mtd></mtr></mtable></math></div>
+<section class="rh-section" aria-labelledby="s35-4">
+<h3 id="s35-4">35.4 Commuting matrices on the levels</h3>
+<aside class="rh-note rh-note--aside"><p>The level counts how many multiplications have occurred. Two paths can have the same numerical result and still finish at different levels.</p></aside>
+<p>Let <span class="rh-nobreak"><math><mrow><msub><mi>E</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>C</mi></mrow></msub><mo>⊂</mo><msub><mi>Q</mi><mi>C</mi></msub></mrow></math></span> be the span of the auxiliary piece classes at level <span class="rh-nobreak"><math><mi>i</mi></math></span> in <span class="rh-nobreak"><math><mi>C</mi></math>,</span> and put</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mrow><munder><mo movablelimits="false">⨁</mo><mi>C</mi></munder></mrow><msub><mi>E</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>C</mi></mrow></msub><mtext> </mtext><mo>⊂</mo><mi>Q</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>E</mi><mo>=</mo><mrow><munderover><mo movablelimits="false">⨁</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mn>2</mn><mi>k</mi></mrow></munderover></mrow><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mrow><munder><mo movablelimits="false">⨁</mo><mi>C</mi></munder></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mrow><munderover><mo movablelimits="false">⨁</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mn>2</mn><mi>k</mi></mrow></munderover></mrow><msub><mi>E</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>C</mi></mrow></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow></math></div>
+<p>The sum over cells is direct inside <span class="rh-nobreak"><math><mi>Q</mi></math></span> by Lemma <a href="#lem-free-direct">35.1</a>. For the sum over levels we keep a separate copy at each level, even for a class occurring more than once. For an integral letter <span class="rh-nobreak"><math><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></math></span> put</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>M</mi><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></msub><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>∈</mo><msub><mi>E</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>∈</mo><msub><mi>E</mi><mi>i</mi></msub><mo separator="true">,</mo><mtext> </mtext><mi>i</mi><mo>&lt;</mo><mn>2</mn><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>M</mi><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></msub><msub><mi>|</mi><msub><mi>E</mi><mrow><mn>2</mn><mi>k</mi></mrow></msub></msub><mo>=</mo><mn>0.</mn></mrow></math></div>
+<p>Indeed for a generating piece <span class="rh-nobreak"><math><mi>u</mi></math></span> the auxiliary split of <span class="rh-nobreak"><math><mrow><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>u</mi></mrow></math></span> expresses <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math></span> as a sum of next-level pieces. Linearity extends this to <span class="rh-nobreak"><math><msub><mi>E</mi><mi>i</mi></msub></math>.</span> The operators commute since either order gives <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><msup><mi>b</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math></span> two levels later, or zero if the level would exceed <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>k</mi></mrow></math>.</span></p>
+<p>For a bit, <span class="rh-nobreak"><math><msubsup><mi>M</mi><mi>b</mi><mn class="tml-med-pad">2</mn></msubsup></math></span> and <span class="rh-nobreak"><math><msub><mi>M</mi><mi>b</mi></msub></math></span> put <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>b</mi><mi>u</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math></span> on <em>different levels</em> <span class="rh-nobreak"><math><mrow><mi>i</mi><mo>+</mo><mn>2</mn></mrow></math></span> and <span class="rh-nobreak"><math><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></math></span> before truncation. Idempotence was needed to derive <a href="../33/#eq-bits-separated">(33.3)</a>. We now evaluate only its fixed correction circuits, whose windows require only commutation.</p>
+<p>Run one such circuit on <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>∈</mo><msub><mi>E</mi><mn>0</mn></msub></mrow></math>.</span> At every node of letter count <span class="rh-nobreak"><math><mi>i</mi></math></span> the model gives the actual component classes in <span class="rh-nobreak"><math><msub><mi>E</mi><mi>i</mi></msub></math>.</span> Indeed the initial splits of <span class="rh-nobreak"><math><mi>y</mi></math></span> agree in <span class="rh-nobreak"><math><mi>Q</mi></math></span> cell by cell by Lemma <a href="#lem-free-direct">35.1</a>. At a letter node with actual input <span class="rh-nobreak"><math><mi>v</mi></math></span> and output <span class="rh-nobreak"><math><msup><mi>v</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math></span> we have</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>M</mi><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></msub><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>C</mi></munder></mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mi>v</mi><mi>C</mi></msub><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mrow><munder><mo movablelimits="false">∑</mo><mi>C</mi></munder></mrow><msub><mi>v</mi><mi>C</mi></msub><mo fence="true" form="postfix" stretchy="true">]</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></munder></mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msubsup><mi>v</mi><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msubsup><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>.</mi></mrow></math></div>
+<p>The actual pieces are confined to their cells, so uniqueness identifies their classes with the model components. Cellwise linear combinations preserve agreement and combine only equal counts. The bound of <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>k</mi></mrow></math></span> letters prevents truncation.</p>
+</section>
+
+<section class="rh-section" aria-labelledby="s35-5">
+<h3 id="s35-5">35.5 How far a known pad can move the clock</h3>
+<aside class="rh-note rh-note--aside"><p>A pad comes from a fixed set of representatives, one per residue. Knowing its residue identifies the entire pad and hence its reduction to any precision.</p></aside>
+<div class="rh-box rh-box--theorem" id="lem-pad-speed" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Lemma</span> <span class="rh-box-title">35.2  [<a href="../40/#ref-OAI">OAI, Lemma 20.4</a>]</span></p>
+<p>Once its low residue copy is present, the pad operator <span class="rh-nobreak"><math><msub><mi>M</mi><mi>A</mi></msub></math></span> has zero block from <span class="rh-nobreak"><math><mi>C</mi></math></span> to <span class="rh-nobreak"><math><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math></span> whenever <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>C</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≥</mo><msub><mi>v</mi><mn>0</mn></msub></mrow></math>.</span></p>
 </div>
-<div class="rh-box rh-box--example" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Example</span></p>
-<p><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>5</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> interlace: <span class="rh-nobreak"><math><mrow><mn>5</mn><mo>≥</mo><mn>4</mn><mo>≥</mo><mn>3</mn><mo>≥</mo><mn>2</mn><mo>≥</mo><mn>1</mn></mrow></math>.</span> But <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>5</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> do not, because <math><mrow><mn>3</mn><mo>≥</mo><mn>4</mn></mrow></math> fails.</p>
-</div>
-<p>In pictures: <math><mi>μ</mi></math> interlaces with <math><mi>λ</mi></math> when the diagram of <math><mi>μ</mi></math> sits inside that of <math><mi>λ</mi></math> and what is left over never has two boxes in one column.</p>
-<figure class="rh-figure">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="Left, the toy diagram of rank 15, with rows 12, 10, 10, 7, 7, 7, 5, 5, 5, 3, 3, 3, 1, 1, 1. The shaded boxes form a diagram of rank 14 inside it, with rows 11, 10, 8, 7, 7, 6, 5, 5, 4, 3, 3, 2, 1, 1. The unshaded boxes left over never lie two in one column. Right, the two lists written in a zigzag, each lower number between the two upper numbers beside it.">
-  <rect class="fig-fill-soft" x="40" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="73" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="73" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="84" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="84" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="95" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="95" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="106" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="106" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="117" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="117" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="128" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="128" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="139" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="139" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="150" y="18" width="11" height="11"/>
-  <rect class="fig-line" x="150" y="18" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="161" y="18" width="11" height="11" fill="none" stroke-width="1.6"/>
-  <rect class="fig-fill-soft" x="40" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="73" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="73" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="84" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="84" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="95" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="95" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="106" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="106" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="117" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="117" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="128" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="128" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="139" y="29" width="11" height="11"/>
-  <rect class="fig-line" x="139" y="29" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="40" y="40" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="40" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="40" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="40" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="40" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="40" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="73" y="40" width="11" height="11"/>
-  <rect class="fig-line" x="73" y="40" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="84" y="40" width="11" height="11"/>
-  <rect class="fig-line" x="84" y="40" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="95" y="40" width="11" height="11"/>
-  <rect class="fig-line" x="95" y="40" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="106" y="40" width="11" height="11"/>
-  <rect class="fig-line" x="106" y="40" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="117" y="40" width="11" height="11"/>
-  <rect class="fig-line" x="117" y="40" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="128" y="40" width="11" height="11" fill="none" stroke-width="1.6"/>
-  <rect class="fig-accent" x="139" y="40" width="11" height="11" fill="none" stroke-width="1.6"/>
-  <rect class="fig-fill-soft" x="40" y="51" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="51" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="51" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="51" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="51" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="51" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="73" y="51" width="11" height="11"/>
-  <rect class="fig-line" x="73" y="51" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="84" y="51" width="11" height="11"/>
-  <rect class="fig-line" x="84" y="51" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="95" y="51" width="11" height="11"/>
-  <rect class="fig-line" x="95" y="51" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="106" y="51" width="11" height="11"/>
-  <rect class="fig-line" x="106" y="51" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="40" y="62" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="62" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="62" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="62" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="62" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="62" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="73" y="62" width="11" height="11"/>
-  <rect class="fig-line" x="73" y="62" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="84" y="62" width="11" height="11"/>
-  <rect class="fig-line" x="84" y="62" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="95" y="62" width="11" height="11"/>
-  <rect class="fig-line" x="95" y="62" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="106" y="62" width="11" height="11"/>
-  <rect class="fig-line" x="106" y="62" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="40" y="73" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="73" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="73" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="73" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="73" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="73" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="73" y="73" width="11" height="11"/>
-  <rect class="fig-line" x="73" y="73" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="84" y="73" width="11" height="11"/>
-  <rect class="fig-line" x="84" y="73" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="95" y="73" width="11" height="11"/>
-  <rect class="fig-line" x="95" y="73" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="106" y="73" width="11" height="11" fill="none" stroke-width="1.6"/>
-  <rect class="fig-fill-soft" x="40" y="84" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="84" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="84" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="84" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="84" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="84" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="73" y="84" width="11" height="11"/>
-  <rect class="fig-line" x="73" y="84" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="84" y="84" width="11" height="11"/>
-  <rect class="fig-line" x="84" y="84" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="40" y="95" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="95" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="95" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="95" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="95" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="95" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="73" y="95" width="11" height="11"/>
-  <rect class="fig-line" x="73" y="95" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="84" y="95" width="11" height="11"/>
-  <rect class="fig-line" x="84" y="95" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="40" y="106" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="106" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="106" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="106" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="106" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="106" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="73" y="106" width="11" height="11"/>
-  <rect class="fig-line" x="73" y="106" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="84" y="106" width="11" height="11" fill="none" stroke-width="1.6"/>
-  <rect class="fig-fill-soft" x="40" y="117" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="117" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="117" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="117" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="117" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="117" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="40" y="128" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="128" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="128" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="128" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="62" y="128" width="11" height="11"/>
-  <rect class="fig-line" x="62" y="128" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="40" y="139" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="139" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="51" y="139" width="11" height="11"/>
-  <rect class="fig-line" x="51" y="139" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="62" y="139" width="11" height="11" fill="none" stroke-width="1.6"/>
-  <rect class="fig-fill-soft" x="40" y="150" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="150" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-fill-soft" x="40" y="161" width="11" height="11"/>
-  <rect class="fig-line" x="40" y="161" width="11" height="11" fill="none" stroke-width="1"/>
-  <rect class="fig-accent" x="40" y="172" width="11" height="11" fill="none" stroke-width="1.6"/>
-  <text x="215" y="70" font-size="15" text-anchor="middle">12</text>
-  <text x="242.5" y="70" font-size="15" text-anchor="middle">10</text>
-  <text x="270" y="70" font-size="15" text-anchor="middle">10</text>
-  <text x="297.5" y="70" font-size="15" text-anchor="middle">7</text>
-  <text x="325" y="70" font-size="15" text-anchor="middle">7</text>
-  <text x="352.5" y="70" font-size="15" text-anchor="middle">7</text>
-  <text x="380" y="70" font-size="15" text-anchor="middle">5</text>
-  <text x="407.5" y="70" font-size="15" text-anchor="middle">5</text>
-  <text x="435" y="70" font-size="15" text-anchor="middle">5</text>
-  <text x="462.5" y="70" font-size="15" text-anchor="middle">3</text>
-  <text x="490" y="70" font-size="15" text-anchor="middle">3</text>
-  <text x="517.5" y="70" font-size="15" text-anchor="middle">3</text>
-  <text x="545" y="70" font-size="15" text-anchor="middle">1</text>
-  <text x="572.5" y="70" font-size="15" text-anchor="middle">1</text>
-  <text x="600" y="70" font-size="15" text-anchor="middle">1</text>
-  <text class="fig-accent-text" x="228.75" y="112" font-size="15" text-anchor="middle">11</text>
-  <text x="256.25" y="112" font-size="15" text-anchor="middle">10</text>
-  <text class="fig-accent-text" x="283.75" y="112" font-size="15" text-anchor="middle">8</text>
-  <text x="311.25" y="112" font-size="15" text-anchor="middle">7</text>
-  <text x="338.75" y="112" font-size="15" text-anchor="middle">7</text>
-  <text class="fig-accent-text" x="366.25" y="112" font-size="15" text-anchor="middle">6</text>
-  <text x="393.75" y="112" font-size="15" text-anchor="middle">5</text>
-  <text x="421.25" y="112" font-size="15" text-anchor="middle">5</text>
-  <text class="fig-accent-text" x="448.75" y="112" font-size="15" text-anchor="middle">4</text>
-  <text x="476.25" y="112" font-size="15" text-anchor="middle">3</text>
-  <text x="503.75" y="112" font-size="15" text-anchor="middle">3</text>
-  <text class="fig-accent-text" x="531.25" y="112" font-size="15" text-anchor="middle">2</text>
-  <text x="558.75" y="112" font-size="15" text-anchor="middle">1</text>
-  <text x="586.25" y="112" font-size="15" text-anchor="middle">1</text>
-  <text class="fig-math" x="201" y="70" font-size="15" text-anchor="end">λ</text>
-  <text class="fig-math" x="201" y="112" font-size="15" text-anchor="end">μ</text>
-</svg>
-<figcaption>Interlacing in the toy chain, with the made-up widths. Shaded: a diagram of rank 14 inside the diagram of rank 15. The boxes left over are never two in one column. Right: the same two lists as a zigzag; in colour, the only entries that had any choice.</figcaption>
-</figure>
-<p>The picture is the toy chain after all four lifts, with the same made-up widths: on <span class="rh-nobreak"><math><msub><mi>X</mi><mn>4</mn></msub></math>,</span> of rank <span class="rh-nobreak"><math><mn>15</mn></math>,</span> a full stack of one column and four terraces. Run a finger along the zigzag. Inside a terrace the upper numbers are equal, so the lower number between them has no choice. Only at the edge of a terrace is there any freedom. In the proof the terraces are enormous and the edges are few, so interlacing is a strong condition, and the two roads have to be steered with care to meet it.</p>
-<aside class="rh-note rh-note--aside"><p>On a definite space the weight and the Harish-Chandra parameter carry the same information. One is the other shifted by a fixed list: <math><mi>λ</mi></math> plus the list <span class="rh-nobreak"><math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mi>n</mi><mo>−</mo><mn>3</mn></mrow><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mstyle></mrow></math>.</span> For <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> that gives <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</span></p></aside>
-<p>The proof checks that the weight the top road reaches on <math><msub><mi>X</mi><mi>m</mi></msub></math> and the weight the bottom road reaches on <math><msub><mi>Y</mi><mi>m</mi></msub></math> interlace, at every label. We take the computation on trust: it is a comparison of two explicit lists, both built from the same <span class="rh-nobreak"><math><msub><mi>κ</mi><mi>j</mi></msub></math>.</span></p>
-<p>Without that check the seesaw identity of <a href="../30/">Closing the Loop</a> could be true and empty: both sides could be <span class="rh-nobreak"><math><mn>0</mn></math>.</span> With it, the restricted vectors of the top road have room for the type that the bottom road delivers.</p>
-<div class="rh-box rh-box--idea" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Idea</span> <span class="rh-box-title">Steering, in one line</span></p>
-<p>Columns on the top road, blocks on the bottom road, and interlacing where they meet.</p>
-</div>
-<p>In both rules one setting kept coming up: the weight <math><msub><mi>κ</mi><mi>j</mi></msub></math> of each lift, which sets the width of a terrace and the place of a block. It is part of the character of the lift. That is the third thing on the list, and <a href="../36/">Twisted Lifts</a> is about what happens when the character is changed.</p>
+<p><strong>Proof.</strong></p>
+<p>The copy of <span class="rh-nobreak"><math><mrow><msub><mi>L</mi><mi>A</mi></msub><mo lspace="0.2222em" rspace="0.2222em">mod</mo><mi>α</mi></mrow></math></span> at <span class="rh-nobreak"><math><mrow><mi>V</mi><mi>D</mi></mrow></math></span> recovers <span class="rh-nobreak"><math><mi>A</mi></math>.</span> Together with <span class="rh-nobreak"><math><mi>U</mi></math></span> it gives <span class="rh-nobreak"><math><mrow><mi>A</mi><mo lspace="0.2222em" rspace="0.2222em">mod</mo><msup><mi>α</mi><mi>N</mi></msup></mrow></math></span> on</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>f</mi><mi>A</mi></msub><mo>=</mo><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>h</mi><mi>U</mi></msub><mo separator="true">,</mo><mi>V</mi><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mtext> </mtext><mo>≥</mo><mtext> </mtext><msubsup><mi>u</mi><mo>∗</mo><mn class="tml-sml-pad">35</mn></msubsup><mi>‖</mi><mi>P</mi><mi>‖</mi><mi>.</mi></mrow></math></div>
+<p>Off the letter sector this follows from the walls of strength <span class="rh-nobreak"><math><mrow><mi>Z</mi><mo>=</mo><msubsup><mi>u</mi><mo form="prefix" stretchy="false">∗</mo><mn class="tml-sml-pad">60</mn></msubsup></mrow></math>.</span> In it use <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>≥</mo><mi>‖</mi><mi>P</mi><mi>‖</mi><mi>/</mi><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>M</mi><mn class="tml-med-pad">2</mn></msup></mrow></msqrt></mrow></math></span> and <span class="rh-nobreak"><math><mrow><mi>V</mi><mo>=</mo><msubsup><mi>u</mi><mo form="prefix" stretchy="false">∗</mo><mn class="tml-sml-pad">40</mn></msubsup></mrow></math>.</span></p>
+<p>Suppose a class in <span class="rh-nobreak"><math><msub><mi>E</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>C</mi></mrow></msub></math></span> has nonzero output in <span class="rh-nobreak"><math><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math>.</span> Its confined representative is known on <span class="rh-nobreak"><math><msub><mi>f</mi><mi>C</mi></msub></math>,</span> so its product with <span class="rh-nobreak"><math><mi>A</mi></math></span> is known on <span class="rh-nobreak"><math><mrow><msub><mi>f</mi><mi>C</mi></msub><mo>∗</mo><msub><mi>f</mi><mi>A</mi></msub></mrow></math>.</span> By Lemma <a href="#lem-free-direct">35.1</a> this profile must fall below <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math></span> somewhere in the open cell <span class="rh-nobreak"><math><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math>,</span> or that component would vanish. By the definition of the infimum there is a split <span class="rh-nobreak"><math><mrow><mi>P</mi><mo>=</mo><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo>+</mo><msup><mi>Q</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></mrow></math></span> there with</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>f</mi><mi>C</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><msub><mi>f</mi><mi>A</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>Q</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>10</mn><mi>ℓ</mi><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo></msub><mi>.</mi></mrow></math></div>
+<p>Since <span class="rh-nobreak"><math><mrow><msub><mi>f</mi><mi>C</mi></msub><mo>≥</mo><mn>0</mn></mrow></math></span> and <span class="rh-nobreak"><math><mrow><msub><mi>f</mi><mi>A</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>Q</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><msubsup><mi>u</mi><mo form="prefix" stretchy="false">∗</mo><mn class="tml-sml-pad">35</mn></msubsup><mi>‖</mi><msup><mi>Q</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mi>‖</mi></mrow></math>,</span> the pad can contribute only a small fraction of <span class="rh-nobreak"><math><mi>P</mi></math>,</span></p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mrow><mi>‖</mi><msup><mi>Q</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mi>‖</mi></mrow><mrow><mi>‖</mi><mi>P</mi><mi>‖</mi></mrow></mfrac><mo>&lt;</mo><mn>10</mn><mi>‖</mi><mi>ℓ</mi><mi>‖</mi><msubsup><mi>u</mi><mo>∗</mo><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>35</mn></mrow></msubsup><mo>≤</mo><mn>20</mn><msup><mi>M</mi><mn class="tml-med-pad">2</mn></msup><msubsup><mi>u</mi><mo>∗</mo><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>35</mn></mrow></msubsup><mo rspace="0em">=</mo><mo lspace="0em" rspace="0.2222em">:</mo><mi>ϵ</mi><mi>.</mi></mrow></math></div>
+<p>In particular <span class="rh-nobreak"><math><mrow><mi>‖</mi><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mi>‖</mi><mo>≥</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϵ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>‖</mi><mi>P</mi><mi>‖</mi></mrow></math>.</span> If <span class="rh-nobreak"><math><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math></span> were outside the open cell <span class="rh-nobreak"><math><mi>C</mi></math>,</span> the bound <span class="rh-nobreak"><math><mrow><msub><mi>f</mi><mi>C</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mi>Z</mi><mi>‖</mi><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mi>‖</mi></mrow></math></span> would contradict the strict inequality. Thus <span class="rh-nobreak"><math><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math></span> is in <span class="rh-nobreak"><math><mi>C</mi></math>.</span></p>
+<p>The directions of <span class="rh-nobreak"><math><mi>P</mi></math></span> and <span class="rh-nobreak"><math><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math></span> satisfy</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="true">‖</mo><mfrac><mi>P</mi><mrow><mi>‖</mi><mi>P</mi><mi>‖</mi></mrow></mfrac><mo>−</mo><mfrac><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mrow><mi>‖</mi><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mi>‖</mi></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">‖</mo></mrow><mo>≤</mo><mfrac><mrow><mi>‖</mi><mi>P</mi><mo>−</mo><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mi>‖</mi></mrow><mrow><mi>‖</mi><mi>P</mi><mi>‖</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mo fence="false" stretchy="true" symmetric="true" minsize="1.2em" maxsize="1.2em">|</mo><mi>‖</mi><msup><mi>P</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mi>‖</mi><mo>−</mo><mi>‖</mi><mi>P</mi><mi>‖</mi><mo fence="false" stretchy="true" symmetric="true" minsize="1.2em" maxsize="1.2em">|</mo></mrow><mrow><mi>‖</mi><mi>P</mi><mi>‖</mi></mrow></mfrac><mo>≤</mo><mn>2</mn><mi>ϵ</mi><mi>.</mi></mrow></math></div>
+<p>The clock bound <span class="rh-nobreak"><math><msup><mi>M</mi><mn class="tml-med-pad">7</mn></msup></math></span> applies to this Euclidean distance between unit vectors. Including both sampling errors gives</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>|</mi><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>C</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≤</mo><mn>2</mn><msubsup><mi>u</mi><mo>∗</mo><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>20</mn></mrow></msubsup><mo>+</mo><mn>40</mn><msup><mi>M</mi><mn class="tml-med-pad">9</mn></msup><msubsup><mi>u</mi><mo>∗</mo><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>35</mn></mrow></msubsup><mo>=</mo><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>q</mi><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><msub><mi>v</mi><mn>0</mn></msub><mi>.</mi></mrow></math></div>
+<div class="rh-qed" aria-label="End of proof">□</div>
+</section>
+
+<section class="rh-section" aria-labelledby="s35-6">
+<h3 id="s35-6">35.6 Returning to the digit</h3>
+<p>Every correction term uses a pad in its selected window <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">[</mo><mi>v</mi><mo separator="true">,</mo><mn>2</mn><mi>v</mi><mo form="postfix" stretchy="false">)</mo></mrow></math>.</span> In the first expansion of Lemma <a href="../32/#lem-window-cancel">32.2</a> that slot must move by at least <span class="rh-nobreak"><math><mi>v</mi></math>.</span> By Lemma <a href="#lem-pad-speed">35.2</a> it moves by less than <span class="rh-nobreak"><math><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>≤</mo><mi>v</mi></mrow></math>.</span> Hence the window and the whole product vanish in the level model. Each actual output component <span class="rh-nobreak"><math><msub><mi>v</mi><mi>C</mi></msub></math></span> has <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mi>v</mi><mi>C</mi></msub><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>,</span> so it is known on <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math>.</span></p>
+<p>For an end cell <span class="rh-nobreak"><math><mi>C</mi></math>,</span> the two profiles on which we know <span class="rh-nobreak"><math><msub><mi>v</mi><mi>C</mi></msub></math></span> give</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>H</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>f</mi><mi>C</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub><mi>.</mi></mrow></math></div>
+<p>Indeed <span class="rh-nobreak"><math><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>≥</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></mrow></math></span> inside <span class="rh-nobreak"><math><mi>C</mi></math></span> by <a href="../31/#eq-high-coordinates">(31.2)</a>, and <span class="rh-nobreak"><math><mrow><msub><mi>f</mi><mi>C</mi></msub><mo>≥</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></mrow></math></span> everywhere else, including the boundary. Adding these components gives knowledge of <span class="rh-nobreak"><math><msub><mi>R</mi><mi>e</mi></msub></math></span> on <span class="rh-nobreak"><math><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></math>.</span></p>
+<p>In <a href="../33/#eq-packet-correction">(33.4)</a> we reduce the <em>integer</em> <span class="rh-nobreak"><math><mrow><msub><mi>β</mi><mi>j</mi></msub><mi>/</mi><msup><mi>γ</mi><msub><mi>d</mi><mo form="prefix" stretchy="false">∗</mo></msub></msup></mrow></math></span> modulo <span class="rh-nobreak"><math><msup><mi>α</mi><mi>N</mi></msup></math></span> as a whole, since <span class="rh-nobreak"><math><mi>γ</mi></math></span> has no inverse here. The permutation entries are known on profiles dominating <span class="rh-nobreak"><math><mrow><mn>1000</mn><mi>|</mi><mi>s</mi><mi>|</mi></mrow></math>,</span> so the identity <span class="rh-nobreak"><math><mrow><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub><mo>∗</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub><mo>=</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></mrow></math></span> carries the same knowledge through all the permutations and sums. We conclude that <span class="rh-nobreak"><math><mrow><mi>z</mi><mo>−</mo><msub><mi>β</mi><mi>j</mi></msub><mi>o</mi><mo lspace="0.2222em" rspace="0.2222em">mod</mo><msup><mi>α</mi><mi>N</mi></msup></mrow></math></span> is known on <span class="rh-nobreak"><math><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></math></span> and hence on <span class="rh-nobreak"><math><mrow><mi>F</mi><mo>≤</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></mrow></math>.</span> Every step used a finite set of identities and the rules of Theorem <a href="../14/#thm-knowledge">14.2</a>, so the conclusion persists when the other digits are added.</p>
+<p>This verifies the last condition needed for Theorem <a href="../31/#thm-high-digit">31.2</a>.</p>
 </section>
 <aside class="rh-questions" aria-label="Questions and answers">
 <dl>
-<dt>Why do the weights have to be steered at all?</dt>
-<dd>Every lift changes the type of the forms it carries. If the types drifted, some lift on the bottom road would send the forms to <math><mn>0</mn></math> or to a type nobody planned for, and the two roads would not meet.</dd>
-<dt>How does a lift change the weight on the top road?</dt>
-<dd>A weight is a diagram whose columns are corner minors. A lift keeps every column, and the stack of full columns settles into a new terrace as tall as the space just left. The first terrace is about <math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> wide and each later one about <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>,</span> because consecutive lifts differ in weight by <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow></math>.</span></dd>
-<dt>Why do the further directions of the Tools come about <math><mi>k</mi></math> at a time?</dt>
-<dd>A column of height <math><mi>k</mi></math> is a minor in <math><mi>k</mi></math> directions at once. The first lift leaves a terrace as tall as <span class="rh-nobreak"><math><msub><mi>X</mi><mn>0</mn></msub></math>,</span> whose rank is <span class="rh-nobreak"><math><mi>k</mi></math>,</span> and about <math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> columns wide. So at every label there are <math><mi>k</mi></math> directions differentiated together to the order <span class="rh-nobreak"><math><mrow><mi>κ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></dd>
-<dt>How does a lift change the type on the bottom road?</dt>
-<dd>The type is the staircase: a stem and <math><mi>m</mi></math> steps, all there from the start. A lift inserts one block of <math><mi>t</mi></math> consecutive numbers half a gap below a step and moves nothing else. In the toy with <math><mrow><mi>κ</mi><mo>=</mo><mn>10</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mo>=</mo><mn>100</mn></mrow></math>,</span> the first block is <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>159</mn><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>160</mn><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math>,</span> halfway between the steps <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>110</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>210</mn></mrow></math>.</span></dd>
-<dt>How do we know the two roads end at types that fit?</dt>
-<dd>The last spaces differ in rank by one, so the two weights cannot be equal. What is needed is that the top road’s weight, restricted, contains the bottom road’s weight. The branching rule says that happens exactly when the two lists interlace, and the proof checks that they do.</dd>
+<dt>Suppose a sum of confined pieces is known on <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math>.</span> How do we know each piece on <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math>?</span></dt>
+<dd>Inside its open cell, all the other pieces have large support, so we can subtract them from the sum. Outside the cell, including on the boundary, the piece itself has large support. Taking the better bound in each direction covers the whole plane.</dd>
+<dt>Why is one pad enough here when the size estimate needed at least <span class="rh-nobreak"><math><mi>m</mi></math>?</span></dt>
+<dd>The size estimate needed a large saving in the product. Here a single pad in the selected window makes the operator vanish in the quotient. The window expansion requires that slot to advance by at least <span class="rh-nobreak"><math><mrow><mi>v</mi><mo>≥</mo><msub><mi>v</mi><mn>0</mn></msub></mrow></math>,</span> and a revealed pad has no nonzero block that moves that far.</dd>
+<dt>How do we interpret <span class="rh-nobreak"><math><mrow><msub><mi>β</mi><mi>j</mi></msub><mi>/</mi><msup><mi>γ</mi><msub><mi>d</mi><mo form="prefix" stretchy="false">∗</mo></msub></msup></mrow></math></span> modulo <span class="rh-nobreak"><math><msup><mi>α</mi><mi>N</mi></msup></math></span> if <span class="rh-nobreak"><math><mi>γ</mi></math></span> is not invertible?</dt>
+<dd><a href="../33/">The integer calculation</a> proved that the quotient is already an algebraic integer. Reduce that integer as one number. No inverse of <span class="rh-nobreak"><math><mi>γ</mi></math></span> in the residue ring is needed.</dd>
 </dl>
 </aside>
-<nav class="rh-pager" aria-label="Notes before and after"><a class="rh-pager-previous" rel="prev" href="../34/"><span aria-hidden="true">←</span> Definite and Indefinite Lifts</a><a class="rh-pager-next" rel="next" href="../36/">Twisted Lifts <span aria-hidden="true">→</span></a></nav>
+<nav class="rh-pager" aria-label="Notes before and after"><a class="rh-pager-previous" rel="prev" href="../34/"><span aria-hidden="true">←</span> The correction at the test primes</a><a class="rh-pager-next" rel="next" href="../36/">Returning to the critical strip <span aria-hidden="true">→</span></a></nav>
       </main>
-    </div>
+    </div></div>
   </body>
 </html>

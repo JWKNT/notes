@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 505 268" role="img" aria-label="Starting at the origin, a vector of slope minus two followed by a vector of slope one gives a horizontal displacement of three.">
+  <g fill="none" stroke="var(--muted)" stroke-width="1.4">
+    <path d="M19 96H316 M37 205V24 M307 92l9 4-9 4 M33 33l4-9 4 9"/>
+    <path d="M103 96V228" stroke-dasharray="5 4"/>
+    <path d="M37 96 116.2 254.4" stroke="var(--tone-teal)"/>
+    <path d="M37 96 109.6 23.4" stroke="var(--tone-ochre)"/>
+  </g>
+  <g fill="none" stroke-width="3.1" stroke-linejoin="round">
+    <path d="M37 96 103 228 M93 220l10 8v-13" stroke="var(--tone-teal)"/>
+    <path d="M103 228 232 99 M229 112l3-13" stroke="var(--tone-ochre)"/>
+    <path d="M37 96H235 M220 89l15 7" stroke="var(--blue)"/>
+  </g>
+  <g font-size="20" text-anchor="middle">
+    <text x="23" y="118" font-style="italic">O</text>
+    <text x="37" y="16" font-style="italic">r</text>
+    <text x="329" y="102" font-style="italic">s</text>
+    <text x="103" y="84">1</text>
+    <text x="235" y="84">3</text>
+    <g style="color:var(--tone-teal)">
+      <text x="62" y="248"><tspan font-style="italic">r</tspan> = −2<tspan font-style="italic">s</tspan></text>
+      <text x="53" y="171" font-style="italic">P<tspan font-size="15" dy="5">x</tspan></text>
+      <text x="410" y="91"><tspan font-style="italic">P</tspan><tspan font-style="italic" font-size="15" dy="5">x</tspan><tspan dy="-5"> = (1, −2)</tspan></text>
+    </g>
+    <g style="color:var(--tone-ochre)">
+      <text x="145" y="30"><tspan font-style="italic">r</tspan> = <tspan font-style="italic">s</tspan></text>
+      <text x="190" y="177" font-style="italic">P<tspan font-size="15" dy="5">y</tspan></text>
+      <text x="405" y="130"><tspan font-style="italic">P</tspan><tspan font-style="italic" font-size="15" dy="5">y</tspan><tspan dy="-5"> = (2, 2)</tspan></text>
+    </g>
+    <g class="fig-accent-text">
+      <text x="170" y="80" font-style="italic">P<tspan font-size="15" dy="5">w</tspan></text>
+      <text x="405" y="169"><tspan font-style="italic">P</tspan><tspan font-style="italic" font-size="15" dy="5">w</tspan><tspan dy="-5"> = (3, 0)</tspan></text>
+    </g>
+  </g>
+</svg>

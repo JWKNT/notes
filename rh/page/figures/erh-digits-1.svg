@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 241" role="img" aria-label="The support divided by s vanishes between slopes 2 and 3, where the read F divided by s equals one. The read tapers to zero within a strip of width two over L sub zero on either side.">
+  <rect x="175" y="31" width="144" height="130" fill="var(--tone-teal)" fill-opacity=".12"/>
+  <g fill="none" stroke="var(--muted)" stroke-width="1.5">
+    <path d="M20 161H492 M31 168V14 M483 157l9 4-9 4 M27 23l4-9 4 9 M26 112h5 M26 63h5"/>
+    <path d="M79 161V63H415V161" stroke-dasharray="2 4"/>
+  </g>
+  <g fill="none" stroke-width="3.3">
+    <path d="M50.2 33.6 175 161H319L443.8 33.6" stroke="var(--blue)"/>
+    <path d="M31 161H79L127 112H367L415 161H473" stroke="var(--tone-ochre)"/>
+  </g>
+  <g fill="none" stroke="var(--muted-strong)" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M79 202H175 M88 198l-9 4 9 4 M166 198l9 4-9 4"/>
+    <path d="M319 202H415 M328 198l-9 4 9 4 M406 198l9 4-9 4"/>
+  </g>
+  <g font-size="20" text-anchor="middle">
+    <text x="14" y="118">1</text>
+    <text x="14" y="69">2</text>
+    <text x="175" y="186">2</text>
+    <text x="319" y="186">3</text>
+    <text x="247" y="52" style="color:var(--tone-teal)">Ω</text>
+    <text x="247" y="100" style="color:var(--tone-ochre)"><tspan font-style="italic">F</tspan>/<tspan font-style="italic">s</tspan></text>
+    <text x="479" y="37" class="fig-accent-text"><tspan font-style="italic">h</tspan><tspan font-style="italic" font-size="15" dy="5">K</tspan><tspan font-style="italic" font-size="12" dy="4">y</tspan><tspan dy="-9">/</tspan><tspan font-style="italic">s</tspan></text>
+    <text x="498" y="143"><tspan font-style="italic">t</tspan> = <tspan font-style="italic">r</tspan>/<tspan font-style="italic">s</tspan></text>
+    <text x="127" y="229">2/<tspan font-style="italic">L</tspan>₀</text>
+    <text x="367" y="229">2/<tspan font-style="italic">L</tspan>₀</text>
+  </g>
+</svg>

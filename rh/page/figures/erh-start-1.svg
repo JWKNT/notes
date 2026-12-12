@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 272" role="img" aria-label="At t-degree two, the three terms in the product have u-degrees zero, one and two. The path from the origin through (1,1) to (2,1) picks out p squared times u.">
+  <g stroke="var(--muted)" stroke-width="1.3" fill="none">
+    <path d="M43 227H403 M60 238V27"/>
+    <path d="M394 223l9 4-9 4 M56 36l4-9 4 9"/>
+    <path d="M297 27V227" stroke-dasharray="5 5"/>
+  </g>
+  <g fill="none" stroke-width="2.8" stroke-linejoin="round">
+    <path stroke="var(--tone-teal)" d="M60 227 178.5 141H287 M165 143l13.5-2-6 12 M275 135l12 6"/>
+    <path stroke="var(--blue)" d="M60 227 288 144 M278 154l10-10"/>
+  </g>
+  <g fill="var(--tone-ochre)">
+    <circle cx="297" cy="55" r="5"/>
+    <circle cx="297" cy="227" r="5"/>
+  </g>
+  <circle cx="297" cy="141" r="5" fill="var(--blue)"/>
+  <g font-size="20">
+    <text x="42" y="17">deg<tspan dy="5" font-size="14" font-style="italic">u</tspan></text>
+    <text x="411" y="232">deg<tspan dy="5" font-size="14" font-style="italic">t</tspan></text>
+    <text x="139" y="130" style="color:var(--tone-teal)">(1, 1)</text>
+    <text x="311" y="61" style="color:var(--tone-ochre)"><tspan font-style="italic">u</tspan>²</text>
+    <text x="311" y="147" class="fig-accent-text"><tspan font-style="italic">p</tspan>²<tspan font-style="italic">u</tspan></text>
+    <text x="311" y="253" style="color:var(--tone-ochre)">1</text>
+  </g>
+</svg>

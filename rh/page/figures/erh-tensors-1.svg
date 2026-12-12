@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 262" role="img" aria-label="A triangle K gains a vertex V. A double arrow parallel to P shows the gap between the old supporting line and its parallel through V.">
+  <path d="M39 202 139 37 304 162Z" fill="var(--tone-teal)" fill-opacity=".11" stroke="var(--tone-teal)" stroke-width="2.3"/>
+  <path d="M39 202H419L139 37" stroke="var(--tone-ochre)" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+  <g fill="none" stroke-width="1.8">
+    <path stroke="var(--tone-teal)" d="M264 82 339 232"/>
+    <path stroke="var(--tone-ochre)" d="M359 82 444 252"/>
+  </g>
+  <g fill="none" stroke="var(--blue)" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M39 202 229 107 M215 107h14l-8 11"/>
+    <path d="M324 202 400 164 M332 191l-8 11h14 M386 164h14l-8 11"/>
+  </g>
+  <circle cx="304" cy="162" r="4.6" fill="var(--tone-teal)"/>
+  <circle cx="419" cy="202" r="4.6" fill="var(--tone-ochre)"/>
+  <g font-size="21" font-style="italic">
+    <text x="19" y="224">O</text>
+    <text x="130" y="24">K</text>
+    <text x="174" y="116" class="fig-accent-text">P</text>
+    <text x="432" y="204" style="color:var(--tone-ochre)">V</text>
+  </g>
+</svg>

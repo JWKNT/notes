@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 246" role="img" aria-label="The lower envelope of f and g is positive from 1 to 4 and peaks at 2. Raising both intercepts translates the full graph up by one half.">
+  <path d="M117 183 207 95 387 183Z" fill="var(--tone-teal)" fill-opacity=".16"/>
+  <g fill="none" stroke="var(--blue)" stroke-width="1.5">
+    <path d="M12 183H456 M27 234V12 M447 179l9 4-9 4 M23 21l4-9 4 9 M117 179v8 M207 179v8 M387 179v8"/>
+    <path d="M207 95 277 26 M72 29 207 95" stroke-dasharray="6 5"/>
+    <path d="M207 95V178" stroke="var(--muted)" stroke-dasharray="2 4"/>
+    <path d="M72 227 207 95 432 205" stroke="var(--tone-teal)" stroke-width="3.5"/>
+    <path d="M72 205 207 73 432 183 M297 136v-16m-4 8 4-8 4 8" stroke="var(--tone-ochre)" stroke-width="2.3" stroke-linejoin="round"/>
+  </g>
+  <g text-anchor="middle" font-size="20">
+    <text x="117" y="209">1</text>
+    <text x="207" y="209">2</text>
+    <text x="387" y="209">4</text>
+    <text x="472" y="189" font-style="italic">s</text>
+    <text x="289" y="28" class="fig-accent-text" font-style="italic">f</text>
+    <text x="59" y="28" class="fig-accent-text" font-style="italic">g</text>
+    <text x="244" y="158" style="color:var(--tone-teal)"><tspan font-style="italic">W</tspan>₊</text>
+    <text x="343" y="107" style="color:var(--tone-ochre)"><tspan font-style="italic">W</tspan> + ½</text>
+  </g>
+</svg>

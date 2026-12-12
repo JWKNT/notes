@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Notes on the Riemann hypothesis and its proof: a motivated story, told one idea at a time, from the zeta function to the seesaw identity.">
+    <meta name="description" content="Notes on the proposed proof of the extended Riemann hypothesis for Dedekind zeta functions in OpenAI’s December 2026 preprint.">
     <link rel="canonical" href="https://jehlp.net/notes/rh/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="jehlp.net">
-    <meta property="og:title" content="Riemann Hypothesis">
-    <meta property="og:description" content="Notes on the Riemann hypothesis and its proof: a motivated story, told one idea at a time, from the zeta function to the seesaw identity.">
+    <meta property="og:title" content="Extended Riemann Hypothesis">
+    <meta property="og:description" content="Notes on the proposed proof of the extended Riemann hypothesis for Dedekind zeta functions in OpenAI’s December 2026 preprint.">
     <meta property="og:url" content="https://jehlp.net/notes/rh/">
     <meta property="og:image" content="https://jehlp.net/site-theme/v2/cards/notes.png">
     <meta property="og:image:width" content="600">
@@ -16,305 +16,208 @@
     <meta property="og:image:alt" content="The Notes symbol">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#fbfaf7">
-    <title>Riemann Hypothesis · jehlp.net</title>
+    <title>Extended Riemann Hypothesis · jehlp.net</title>
     <link rel="icon" href="assets/favicon.png" type="image/png">
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="styles.css?v=mxh7npqa">
+    <link rel="stylesheet" href="styles.css?v=09d449c1ce">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
     <a class="skip-link" href="#notes">Skip to the notes</a>
     <header class="site-header site-header--identity">
-      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="./">Riemann Hypothesis</a></h1></div>
+      <div class="site-brand"><img class="site-mark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate(-18%2032%2032)%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%222.3%22%20transform%3D%22translate(1%205)%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M32%2032C22%2013%205%2015%205%2032S22%2051%2032%2032%2059%2013%2059%2032%2042%2051%2032%2032Z%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="32" height="32" alt=""><h1 class="site-title"><a href="./">Extended Riemann Hypothesis</a></h1></div>
       <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
     </header>
-    <div class="rh-shell">
+    <div class="rh-reader"><div class="rh-shell">
       <nav class="rh-toc" aria-label="Contents">
         <details open>
           <summary>Contents</summary>
           <ol>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="./">The Question</a>
+          <a class="rh-toc-part-name" href="./">The size of the discrepancy</a>
           <ol>
-          <li class="rh-toc-note is-current"><a href="./" aria-current="page"><span class="rh-toc-number">1</span><span>The Riemann Hypothesis</span></a>
+          <li class="rh-toc-note is-current"><a href="./" aria-current="page"><span class="rh-toc-number">1</span><span>The extended Riemann hypothesis</span></a>
             <ul class="rh-toc-sections">
-              <li><a href="#the-zeta-function">The Zeta Function</a></li>
-              <li><a href="#a-function-built-from-primes">A Function Built from Primes</a></li>
-              <li><a href="#past-the-edge-of-the-series">Past the Edge of the Series</a></li>
-              <li><a href="#the-functional-equation">The Functional Equation</a></li>
-              <li><a href="#the-hypothesis">The Hypothesis</a></li>
+              <li><a href="#critical-line">The critical line</a></li>
+              <li><a href="#a-zero">What a zero would cost</a></li>
+              <li><a href="#s1-1">1.1 Where the contradiction occurs</a></li>
+              <li><a href="#scales">Reading the estimates</a></li>
             </ul></li>
-          <li class="rh-toc-note"><a href="2/"><span class="rh-toc-number">2</span><span>Zeroes as Waves</span></a></li>
-          <li class="rh-toc-note"><a href="3/"><span class="rh-toc-number">3</span><span>Characters and GRH</span></a></li>
-          <li class="rh-toc-note"><a href="4/"><span class="rh-toc-number">4</span><span>From Zeroes to an Inequality</span></a></li>
-          <li class="rh-toc-note"><a href="5/"><span class="rh-toc-number">5</span><span>One Side Is Enough</span></a></li>
+          <li class="rh-toc-note"><a href="2/"><span class="rh-toc-number">2</span><span>From a choice of outputs to a sum over primes</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="6/">The Strategy</a>
+          <a class="rh-toc-part-name" href="3/">From zeros to primes</a>
           <ol>
-          <li class="rh-toc-note"><a href="6/"><span class="rh-toc-number">6</span><span>Chebyshev's Principle</span></a></li>
-          <li class="rh-toc-note"><a href="7/"><span class="rh-toc-number">7</span><span>Integers in a Wider World</span></a></li>
-          <li class="rh-toc-note"><a href="8/"><span class="rh-toc-number">8</span><span>The Lemniscate Sine</span></a></li>
-          <li class="rh-toc-note"><a href="9/"><span class="rh-toc-number">9</span><span>The Sum over Inert Primes</span></a></li>
-          <li class="rh-toc-note"><a href="10/"><span class="rh-toc-number">10</span><span>Twisted Zeroes</span></a></li>
-          <li class="rh-toc-note"><a href="11/"><span class="rh-toc-number">11</span><span>The Walk, Redone</span></a></li>
-          <li class="rh-toc-note"><a href="12/"><span class="rh-toc-number">12</span><span>The Blueprint</span></a></li>
+          <li class="rh-toc-note"><a href="3/"><span class="rh-toc-number">3</span><span>Arithmetic in a number field</span></a></li>
+          <li class="rh-toc-note"><a href="4/"><span class="rh-toc-number">4</span><span>Places, the product formula and Frobenius</span></a></li>
+          <li class="rh-toc-note"><a href="5/"><span class="rh-toc-number">5</span><span>How a zero contributes to a count</span></a></li>
+          <li class="rh-toc-note"><a href="6/"><span class="rh-toc-number">6</span><span>The prime sum and the zeros that contribute to it</span></a></li>
+          <li class="rh-toc-note"><a href="7/"><span class="rh-toc-number">7</span><span>From a dominant zero to common intervals</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="13/">The Tools</a>
+          <a class="rh-toc-part-name" href="8/">Two bounds on one gain</a>
           <ol>
-          <li class="rh-toc-note"><a href="13/"><span class="rh-toc-number">13</span><span>The Gram Determinant</span></a></li>
-          <li class="rh-toc-note"><a href="14/"><span class="rh-toc-number">14</span><span>The Field E</span></a></li>
-          <li class="rh-toc-note"><a href="15/"><span class="rh-toc-number">15</span><span>Frobenius</span></a></li>
-          <li class="rh-toc-note"><a href="16/"><span class="rh-toc-number">16</span><span>Why Inert Primes Divide</span></a></li>
-          <li class="rh-toc-note"><a href="17/"><span class="rh-toc-number">17</span><span>Theta Functions</span></a></li>
-          <li class="rh-toc-note"><a href="18/"><span class="rh-toc-number">18</span><span>Thetas in Many Variables</span></a></li>
-          <li class="rh-toc-note"><a href="19/"><span class="rh-toc-number">19</span><span>Jets and Ramps</span></a></li>
-          <li class="rh-toc-note"><a href="20/"><span class="rh-toc-number">20</span><span>Size and the Period</span></a></li>
-          <li class="rh-toc-note"><a href="21/"><span class="rh-toc-number">21</span><span>The Lemniscate on the Scales</span></a></li>
-          <li class="rh-toc-note"><a href="22/"><span class="rh-toc-number">22</span><span>The Accounting</span></a></li>
+          <li class="rh-toc-note"><a href="8/"><span class="rh-toc-number">8</span><span>From matrix rank to placed tensors</span></a></li>
+          <li class="rh-toc-note"><a href="9/"><span class="rh-toc-number">9</span><span>The product formula for a placed tensor</span></a></li>
+          <li class="rh-toc-note"><a href="10/"><span class="rh-toc-number">10</span><span>The gain from copying exact outputs</span></a></li>
+          <li class="rh-toc-note"><a href="11/"><span class="rh-toc-number">11</span><span>A test for multiplicity</span></a></li>
+          <li class="rh-toc-note"><a href="12/"><span class="rh-toc-number">12</span><span>Two bounds on the same gain</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="23/">The Vectors</a>
+          <a class="rh-toc-part-name" href="13/">The cost of a read</a>
           <ol>
-          <li class="rh-toc-note"><a href="23/"><span class="rh-toc-number">23</span><span>Hermitian Spaces</span></a></li>
-          <li class="rh-toc-note"><a href="24/"><span class="rh-toc-number">24</span><span>A Lift You Already Know</span></a></li>
-          <li class="rh-toc-note"><a href="25/"><span class="rh-toc-number">25</span><span>Lifts</span></a></li>
+          <li class="rh-toc-note"><a href="13/"><span class="rh-toc-number">13</span><span>Copying a signal to a new point</span></a></li>
+          <li class="rh-toc-note"><a href="14/"><span class="rh-toc-number">14</span><span>Sharing a signal among several points</span></a></li>
+          <li class="rh-toc-note"><a href="15/"><span class="rh-toc-number">15</span><span>Counting powers by varying a score</span></a></li>
+          <li class="rh-toc-note"><a href="16/"><span class="rh-toc-number">16</span><span>A measure for the cost of powers</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="26/">The Construction</a>
+          <a class="rh-toc-part-name" href="17/">The arithmetic bound</a>
           <ol>
-          <li class="rh-toc-note"><a href="26/"><span class="rh-toc-number">26</span><span>Two Routes</span></a></li>
-          <li class="rh-toc-note"><a href="27/"><span class="rh-toc-number">27</span><span>Source Forms</span></a></li>
-          <li class="rh-toc-note"><a href="28/"><span class="rh-toc-number">28</span><span>Target Forms</span></a></li>
-          <li class="rh-toc-note"><a href="29/"><span class="rh-toc-number">29</span><span>The Poincaré Map</span></a></li>
-          <li class="rh-toc-note"><a href="30/"><span class="rh-toc-number">30</span><span>Closing the Loop</span></a></li>
+          <li class="rh-toc-note"><a href="17/"><span class="rh-toc-number">17</span><span>How Frobenius pays for a power</span></a></li>
+          <li class="rh-toc-note"><a href="18/"><span class="rh-toc-number">18</span><span>Turning a universal tag test into finite calculations</span></a></li>
+          <li class="rh-toc-note"><a href="19/"><span class="rh-toc-number">19</span><span>Activation and the product formula</span></a></li>
+          <li class="rh-toc-note"><a href="20/"><span class="rh-toc-number">20</span><span>From the prime excess to exact outputs</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="31/">Inside the Lifts</a>
+          <a class="rh-toc-part-name" href="21/">Independent digits</a>
           <ol>
-          <li class="rh-toc-note"><a href="31/"><span class="rh-toc-number">31</span><span>Translations That Do Not Commute</span></a></li>
-          <li class="rh-toc-note"><a href="32/"><span class="rh-toc-number">32</span><span>The Weil Representation</span></a></li>
-          <li class="rh-toc-note"><a href="33/"><span class="rh-toc-number">33</span><span>The Kernel and the Lift</span></a></li>
-          <li class="rh-toc-note"><a href="34/"><span class="rh-toc-number">34</span><span>Definite and Indefinite Lifts</span></a></li>
-          <li class="rh-toc-note"><a href="35/"><span class="rh-toc-number">35</span><span>Steering the Weights</span></a></li>
-          <li class="rh-toc-note"><a href="36/"><span class="rh-toc-number">36</span><span>Twisted Lifts</span></a></li>
-          <li class="rh-toc-note"><a href="37/"><span class="rh-toc-number">37</span><span>The Prime N</span></a></li>
+          <li class="rh-toc-note"><a href="21/"><span class="rh-toc-number">21</span><span>The extra digits in an output</span></a></li>
+          <li class="rh-toc-note"><a href="22/"><span class="rh-toc-number">22</span><span>Reading the shares in order</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="38/">The Seesaw</a>
+          <a class="rh-toc-part-name" href="23/">Reflection and filtering</a>
           <ol>
-          <li class="rh-toc-note"><a href="38/"><span class="rh-toc-number">38</span><span>The Hinge</span></a></li>
-          <li class="rh-toc-note"><a href="39/"><span class="rh-toc-number">39</span><span>One Step Up</span></a></li>
-          <li class="rh-toc-note"><a href="40/"><span class="rh-toc-number">40</span><span>Two Steps Make a Lift</span></a></li>
-          <li class="rh-toc-note"><a href="41/"><span class="rh-toc-number">41</span><span>No New Denominators</span></a></li>
-          <li class="rh-toc-note"><a href="42/"><span class="rh-toc-number">42</span><span>Back on the Top Road</span></a></li>
+          <li class="rh-toc-note"><a href="23/"><span class="rh-toc-number">23</span><span>Using direction to control a product</span></a></li>
+          <li class="rh-toc-note"><a href="24/"><span class="rh-toc-number">24</span><span>A permutation and its reflected copy</span></a></li>
+          <li class="rh-toc-note"><a href="25/"><span class="rh-toc-number">25</span><span>Why a permuted wire can attain full distance</span></a></li>
+          <li class="rh-toc-note"><a href="26/"><span class="rh-toc-number">26</span><span>The filtered power</span></a></li>
+          <li class="rh-toc-note"><a href="27/"><span class="rh-toc-number">27</span><span>Measuring a residue read on a bounded range of radii</span></a></li>
+          <li class="rh-toc-note"><a href="28/"><span class="rh-toc-number">28</span><span>Three estimates propagated through the circuit</span></a></li>
+          <li class="rh-toc-note"><a href="29/"><span class="rh-toc-number">29</span><span>The cost of reading the surviving residue</span></a></li>
+          <li class="rh-toc-note"><a href="30/"><span class="rh-toc-number">30</span><span>Why filtering preserves the required depth</span></a></li>
           </ol>
         </li>
         <li class="rh-toc-part">
-          <a class="rh-toc-part-name" href="43/">Looking Back</a>
+          <a class="rh-toc-part-name" href="31/">High digits and the conclusion</a>
           <ol>
-          <li class="rh-toc-note"><a href="43/"><span class="rh-toc-number">43</span><span>What Is Proved and What Is Owed</span></a></li>
-          <li class="rh-toc-note"><a href="44/"><span class="rh-toc-number">44</span><span>Words and Letters</span></a></li>
+          <li class="rh-toc-note"><a href="31/"><span class="rh-toc-number">31</span><span>High digits and angular displacement</span></a></li>
+          <li class="rh-toc-note"><a href="32/"><span class="rh-toc-number">32</span><span>An ordered factorization for products of matrices</span></a></li>
+          <li class="rh-toc-note"><a href="33/"><span class="rh-toc-number">33</span><span>The integer correction</span></a></li>
+          <li class="rh-toc-note"><a href="34/"><span class="rh-toc-number">34</span><span>The correction at the test primes</span></a></li>
+          <li class="rh-toc-note"><a href="35/"><span class="rh-toc-number">35</span><span>Why the correction can be read for free</span></a></li>
+          <li class="rh-toc-note"><a href="36/"><span class="rh-toc-number">36</span><span>Returning to the critical strip</span></a></li>
+          </ol>
+        </li>
+        <li class="rh-toc-part">
+          <a class="rh-toc-part-name" href="37/">Appendices</a>
+          <ol>
+          <li class="rh-toc-note"><a href="37/"><span class="rh-toc-number">A</span><span>Joint convexity and the choice of a common tensor value</span></a></li>
+          <li class="rh-toc-note"><a href="38/"><span class="rh-toc-number">B</span><span>Two consequences for prime counts</span></a></li>
+          <li class="rh-toc-note"><a href="39/"><span class="rh-toc-number">C</span><span>A complete multiplicity calculation over a finite field</span></a></li>
+          <li class="rh-toc-note"><a href="40/"><span class="rh-toc-number">D</span><span>Dependencies and notation</span></a></li>
           </ol>
         </li>
           </ol>
         </details>
-        <script>if (matchMedia('(max-width: 61.99rem)').matches) document.currentScript.previousElementSibling.open = false; else { const toc = document.currentScript.parentElement, here = toc.querySelector('.is-current'); if (here && toc.scrollHeight > toc.clientHeight) toc.scrollTop = here.offsetTop - toc.clientHeight / 3; }</script>
+        <script>
+          (() => {
+            const toc = document.currentScript.parentElement;
+            const details = toc.querySelector('details');
+            const summary = details.querySelector('summary');
+            let compact;
+            function fitContents() {
+              const folded = getComputedStyle(summary).display !== 'none';
+              if (folded === compact) return;
+              compact = folded;
+              details.open = !compact;
+              if (!compact) toc.scrollTop = toc.querySelector('.is-current').offsetTop - toc.clientHeight / 3;
+            }
+            fitContents();
+            new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
+            details.addEventListener('keydown', event => {
+              if (compact && event.key === 'Escape') {
+                details.open = false;
+                summary.focus();
+              }
+            });
+            details.addEventListener('click', event => {
+              if (compact && event.target.closest('a[href^="#"]')) details.open = false;
+            });
+          })();
+        </script>
       </nav>
       <main id="notes" class="prose rh-notes" tabindex="-1">
-<aside class="rh-part" id="part" aria-label="Part one: The Question">
-<p class="rh-part-head"><span class="rh-part-number">Part one</span> <span class="rh-part-name">The Question</span></p>
-<p>What the Riemann hypothesis says, and what it would take to prove it. The zeroes of the zeta function turn out to be waves in the count of the primes, and the hypothesis says that none of those waves is louder than <span class="rh-nobreak"><math><msqrt><mrow><mi>x</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></math>.</span> Dirichlet characters widen the question from one function to a whole family, which is GRH. The part then trades the hypothesis for one inequality about primes, and ends with Landau’s theorem, which says that a bound from one side is all that is needed.</p>
+<aside class="rh-part" id="part" aria-label="Part one">
+<p class="rh-part-head"><span class="rh-part-number">Part one</span> <span class="rh-part-name">The size of the discrepancy</span></p>
+<p>If two whole numbers between <span class="rh-nobreak"><math><mn>0</mn></math></span> and <span class="rh-nobreak"><math><mn>100</mn></math></span> agree modulo <span class="rh-nobreak"><math><mn>3</mn></math>,</span> <span class="rh-nobreak"><math><mn>5</mn></math></span> and <span class="rh-nobreak"><math><mn>7</mn></math>,</span> they must be equal. Their difference is a multiple of <span class="rh-nobreak"><math><mn>105</mn></math>.</span> The argument extends this observation to many outputs at once. We start with the size of the error that a zero off the line would produce.</p>
 </aside>
-<h2 class="rh-title"><span class="rh-title-number">1</span> The Riemann Hypothesis</h2>
+<h2 class="rh-title"><span class="rh-title-number">1</span> The extended Riemann hypothesis</h2>
 <section class="rh-section rh-lead">
-<p>In 1859 Bernhard Riemann wrote down a guess about where one particular function is equal to zero. The guess resisted every attack for 167 years. In November 2026 L. Alpöge announced a proof, produced with Claude, an AI model made by Anthropic, and checked line by line in Lean. Lean is a proof assistant: a program that accepts a proof only when every step of it follows from the rules of logic. These notes follow a shortened version of that proof.</p>
-<p>The proof is long and hard, so we go slowly: one idea at a time, each with its reason for being there. We assume calculus, complex numbers, a little linear algebra and the idea of a group, and no number theory at all. Anything else is explained when it arrives, or plainly marked as a fact to take on faith. We start with the function itself.</p>
+<p>These notes follow <a href="https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">OpenAI’s December 11, 2026 preprint</a> on Dedekind zeta functions. The proposed proof connects two questions. How far can a count of primes depart from its expected value? How many digits can remain hidden after we observe the remainders of a collection of numbers?</p>
+<aside class="rh-note rh-note--term"><p><strong>A short route.</strong> Read <a href="2/">the example with digits</a>, then <a href="12/">the two bounds</a> and <a href="36/">the conclusion</a>. <a href="40/#sD-1">Appendix D</a> lists the inputs the argument needs.</p></aside>
 </section>
 
-<section class="rh-section" aria-labelledby="the-zeta-function">
-<h3 id="the-zeta-function">The Zeta Function</h3>
-<div class="rh-box rh-box--definition" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">The zeta function</span></p>
-<p>For a complex number <math><mi>s</mi></math> with real part bigger than <span class="rh-nobreak"><math><mn>1</mn></math>,</span> define</p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>∞</mi></munderover></mrow><mfrac><mn>1</mn><msup><mi>n</mi><mi>s</mi></msup></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><msup><mn>2</mn><mi>s</mi></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mn>4</mn><mi>s</mi></msup></mfrac><mo>+</mo><mi>⋯</mi></mrow></math></div>
-</div>
-<p>For real <math><mi>s</mi></math> this sum was famous long before Riemann. For example <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>9</mn></mfrac></mstyle><mo>+</mo><mi>⋯</mi><mo>=</mo><msup><mi>π</mi><mn>2</mn></msup><mi>/</mi><mn>6</mn></mrow></math>,</span> a result of Euler. At <math><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow></math> the sum becomes the harmonic series <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>+</mo><mi>⋯</mi></mrow></math>,</span> which grows without bound, and that is where the trouble starts.</p>
-<p>Riemann’s step was to let <math><mi>s</mi></math> be complex. For real <math><mi>s</mi></math> bigger than <math><mn>1</mn></math> the series is a sum of positive numbers and can never be zero. The zeroes this whole story is about are complex, and to find them <math><mi>s</mi></math> has to leave the real line.</p>
-<aside class="rh-note rh-note--term"><p><strong><math><mi>σ</mi></math> and <span class="rh-nobreak"><math><mi>t</mi></math>.</span></strong> The traditional letters for the real and imaginary parts of <span class="rh-nobreak"><math><mi>s</mi></math>.</span> We use them only in this note.</p></aside>
-<p>What does <math><msup><mi>n</mi><mi>s</mi></msup></math> even mean when <math><mi>s</mi></math> is complex? A power of a positive number is defined through the exponential: <span class="rh-nobreak"><math><mrow><msup><mi>n</mi><mi>s</mi></msup><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>s</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></msup></mrow></math>,</span> where <math><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow></math> is the natural log. For real <math><mi>s</mi></math> this is the power you know. For complex <math><mrow><mi>s</mi><mo>=</mo><mi>σ</mi><mo>+</mo><mi>i</mi><mi>t</mi></mrow></math> the exponential splits, <span class="rh-nobreak"><math><mrow><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mi class="tml-sml-pad">a</mi></msup><mo>⋅</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>i</mi><mi>b</mi></mrow></msup></mrow></math>,</span> and so</p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup><mo>=</mo><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>σ</mi></mrow></msup><mo>⋅</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>i</mi><mi>t</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></msup><mo separator="true">,</mo></mrow></math></div>
-<p>a positive number <math><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>σ</mi></mrow></msup></math> times a point on the unit circle. So the real part of <math><mi>s</mi></math> decides how big each term is, and the imaginary part only spins it around. That is why convergence depends on <math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> alone: <span class="rh-nobreak"><math><mrow><mi>|</mi><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup><mi>|</mi><mo>=</mo><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></msup></mrow></math>,</span> and the sum of <math><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>σ</mi></mrow></msup></math> converges exactly when <span class="rh-nobreak"><math><mrow><mi>σ</mi><mo>&gt;</mo><mn>1</mn></mrow></math>.</span> Keep this picture in mind, because it comes back: real parts are sizes, imaginary parts are rotations.</p>
-<p>The region <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math>,</span> everything to the right of the vertical line through <span class="rh-nobreak"><math><mn>1</mn></math>,</span> is called a half plane.</p>
-</section>
-
-<section class="rh-section" aria-labelledby="a-function-built-from-primes">
-<h3 id="a-function-built-from-primes">A Function Built from Primes</h3>
-<p>Why would anyone care about this particular sum? Because of something Euler found in 1737: the sum over all positive whole numbers can be rewritten as a product over the primes alone.</p>
-<div class="rh-box rh-box--theorem" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">Euler’s product</span></p>
-<p>For <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math>,</span></p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>∞</mi></munderover></mrow><mfrac><mn>1</mn><msup><mi>n</mi><mi>s</mi></msup></mfrac><mo>=</mo><mrow><munder><mo movablelimits="false">∏</mo><mi>p</mi></munder></mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><msup><mi>p</mi><mi class="tml-med-pad">s</mi></msup></mrow></mfrac></mrow></math></div>
-<p>where the product has one factor for each prime <span class="rh-nobreak"><math><mi>p</mi></math>.</span></p>
-</div>
-<p>The reason is that each positive whole number has a unique prime factorization. For any prime <math><mi>p</mi></math> we have <span class="rh-nobreak"><math><mrow><mi>|</mi><msup><mi>p</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup><mi>|</mi><mo>&lt;</mo><mn>1</mn></mrow></math>,</span> so we can use the geometric series</p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><msup><mi>x</mi><mn class="tml-sml-pad">3</mn></msup><mo>+</mo><mi>⋯</mi></mrow></math></div>
-<p>with <span class="rh-nobreak"><math><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><msup><mi>p</mi><mi class="tml-med-pad">s</mi></msup></mrow></math>:</span></p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><msup><mi>p</mi><mi class="tml-med-pad">s</mi></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><msup><mi>p</mi><mi class="tml-med-pad">s</mi></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mi>p</mi><mrow class="tml-med-pad"><mn>2</mn><mi>s</mi></mrow></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mi>p</mi><mrow class="tml-med-pad"><mn>3</mn><mi>s</mi></mrow></msup></mfrac><mo>+</mo><mi>⋯</mi></mrow></math></div>
-<p>Now multiply these brackets together, one for each prime:</p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><msup><mn>2</mn><mi>s</mi></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mn>4</mn><mi>s</mi></msup></mfrac><mo>+</mo><mi>⋯</mi><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mn>9</mn><mi>s</mi></msup></mfrac><mo>+</mo><mi>⋯</mi><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mspace width="1em"></mspace><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><msup><mn>5</mn><mi>s</mi></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mn>25</mn><mi>s</mi></msup></mfrac><mo>+</mo><mi>⋯</mi><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mi>⋯</mi></mrow></mtd></mtr></mtable></math></div>
-<p>Distributing means picking one term from each bracket, with the term <math><mn>1</mn></math> from all but finitely many of them, and multiplying the picks. That is the same as choosing a power of each prime. For example <math><mrow><mn>12</mn><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>⋅</mo><mn>3</mn></mrow></math> comes from picking <math><mrow><mn>1</mn><mi>/</mi><msup><mn>4</mn><mi>s</mi></msup></mrow></math> in the first bracket, <math><mrow><mn>1</mn><mi>/</mi><msup><mn>3</mn><mi>s</mi></msup></mrow></math> in the second, and <math><mn>1</mn></math> in every other: <span class="rh-nobreak"><math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><msup><mn>4</mn><mi>s</mi></msup></mfrac></mstyle><mo>⋅</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac></mstyle><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><msup><mn>12</mn><mi>s</mi></msup></mfrac></mstyle></mrow></math>.</span> Every positive whole number <math><mi>n</mi></math> is such a product in exactly one way, so <math><mrow><mn>1</mn><mi>/</mi><msup><mi>n</mi><mi>s</mi></msup></mrow></math> shows up exactly once, and we get the sum back.</p>
-<p>A taste in numbers: at <math><mrow><mi>s</mi><mo>=</mo><mn>2</mn></mrow></math> the factors for <span class="rh-nobreak"><math><mn>2</mn></math>,</span> <span class="rh-nobreak"><math><mn>3</mn></math>,</span> <math><mn>5</mn></math> and <math><mn>7</mn></math> are <span class="rh-nobreak"><math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>4</mn><mn>3</mn></mfrac></mstyle></math>,</span> <span class="rh-nobreak"><math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>9</mn><mn>8</mn></mfrac></mstyle></math>,</span> <math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>25</mn><mn>24</mn></mfrac></mstyle></math> and <span class="rh-nobreak"><math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>49</mn><mn>48</mn></mfrac></mstyle></math>.</span> Their product is <span class="rh-nobreak"><math><mn>1.595</mn></math>,</span> already most of the way to <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>π</mi><mn>2</mn></msup><mi>/</mi><mn>6</mn><mo>=</mo><mn>1.645</mn></mrow></math>,</span> and every further prime nudges it a little closer.</p>
-<div class="rh-box rh-box--idea" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Idea</span></p>
-<p>This identity is the bridge between analysis and arithmetic. The left side is a smooth function we can do calculus on. The right side is a list of the primes. Whatever we learn about one is a fact about the other.</p>
-</div>
-<p>One thing we learn right away: zeta has no zeroes in the half plane where its formula works. No factor of the product is zero. That alone is not enough: the product <math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⋅</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo>⋅</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mi>⋯</mi></mrow></math> has no zero factor either, yet its partial products <math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo separator="true">,</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo separator="true">,</mo><mi>…</mi></mrow></math> sink to <span class="rh-nobreak"><math><mn>0</mn></math>.</span></p>
-<p>What saves Euler’s product is that its factors approach <math><mn>1</mn></math> quickly. Take logs, which turns the product into a sum. The log of the factor for <math><mi>p</mi></math> is about <math><mrow><mn>1</mn><mi>/</mi><msup><mi>p</mi><mi class="tml-med-pad">s</mi></msup></mrow></math> in size, and the sizes <math><mrow><mn>1</mn><mi>/</mi><msup><mi>p</mi><mi class="tml-med-pad">σ</mi></msup></mrow></math> have a finite sum, being some of the terms of the convergent sum of <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><msup><mi>n</mi><mi>σ</mi></msup></mrow></math>.</span> So <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is a finite number, and <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> its exponential, cannot be <span class="rh-nobreak"><math><mn>0</mn></math>.</span> (In the sinking product the logs are about <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mi>/</mi><mi>n</mi></mrow></math> and add up to <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mi>∞</mi></mrow></math>:</span> the harmonic series again.) This is what it means for a product to converge: its partial products settle on a limit that is not zero.</p>
-<p>So the zeroes, if there are any, are hiding somewhere the series cannot see.</p>
-</section>
-
-<section class="rh-section" aria-labelledby="past-the-edge-of-the-series">
-<h3 id="past-the-edge-of-the-series">Past the Edge of the Series</h3>
-<p>The series only makes sense for <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math>.</span> But a function can outlive the formula that first defined it. The geometric series <math><mrow><mn>1</mn><mo>+</mo><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><mi>⋯</mi></mrow></math> only converges for <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>x</mi><mi>|</mi><mo>&lt;</mo><mn>1</mn></mrow></math>,</span> yet it equals <math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> there, and <math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> makes perfectly good sense for every <math><mi>x</mi></math> except <span class="rh-nobreak"><math><mn>1</mn></math>.</span> The series was a keyhole. The function is the whole room.</p>
-<p>For that to be more than a figure of speech, there must be only one room behind the keyhole. For functions of a real variable there is not: a curve drawn over one interval can be continued past its end in endlessly many smooth ways. Functions of a complex variable are different.</p>
-<aside class="rh-note rh-note--term"><p><strong>Complex differentiable.</strong> A function <math><mi>f</mi></math> is complex differentiable at <math><mi>s</mi></math> when <math><mrow><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>s</mi><mo>+</mo><mi>h</mi><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>s</mi><mo form="postfix" stretchy="false">)</mo><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo><mi>/</mi><mi>h</mi></mrow></math> has one and the same limit however the complex number <math><mi>h</mi></math> shrinks to <span class="rh-nobreak"><math><mn>0</mn></math>.</span> The series for zeta is such a function.</p></aside>
-<p>Take on faith that complex differentiable functions are rigid: if two of them, defined on the same region in one piece, agree on a patch of it, however small, they agree on all of it. A function seen through a keyhole is already known completely.</p>
-<aside class="rh-note rh-note--term"><p><strong>Pole.</strong> A point <math><mi>a</mi></math> where a function blows up like <math><mrow><mi>c</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>−</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for some constant <span class="rh-nobreak"><math><mi>c</mi></math>.</span> Worse blow-ups, like <span class="rh-nobreak"><math><mrow><mi>c</mi><mi>/</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>−</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math>,</span> are also called poles, and the plain kind is called a simple pole.</p></aside>
-<div class="rh-box rh-box--definition" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Definition</span> <span class="rh-box-title">Analytic continuation</span></p>
-<p>Take on faith as well that zeta has a room. There is a complex differentiable function, defined at every complex number except <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow></math>,</span> that agrees with the series where the series converges. By rigidity there is only one, and from now on that function is what <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> means. Extending a function this way is called analytic continuation. At <math><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow></math> the extended zeta has a pole: it blows up like <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> which is the harmonic series making itself felt.</p>
+<section class="rh-section" aria-labelledby="critical-line">
+<h3 id="critical-line">The critical line</h3>
+<p>Write a complex number as <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>=</mo><mi>σ</mi><mo>+</mo><mi>i</mi><mi>t</mi></mrow></math>,</span> where <span class="rh-nobreak"><math><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>.</span> Its real part <span class="rh-nobreak"><math><mi>σ</mi></math></span> gives its horizontal coordinate. Its imaginary part <span class="rh-nobreak"><math><mi>t</mi></math></span> gives its height. For <span class="rh-nobreak"><math><mrow><mi>σ</mi><mo>&gt;</mo><mn>1</mn></mrow></math></span> the ordinary Riemann zeta function begins as the sum</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>2</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup><mo>+</mo><msup><mn>3</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup><mo>+</mo><mi>⋯</mi><mi>.</mi></mrow></math></div>
+<p>Each term <span class="rh-nobreak"><math><mrow><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>n</mi></mrow></msup></mrow></math></span> has size <span class="rh-nobreak"><math><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>σ</mi></mrow></msup></math></span> and angle <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mi>t</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>n</mi></mrow></math>.</span> On the real axis the terms here are positive. Away from it, terms can point in opposite directions.</p>
+<p>The sum extends uniquely to a function analytic everywhere except for a simple pole at <span class="rh-nobreak"><math><mn>1</mn></math>.</span> We use this extension in the strip where the series no longer converges. <a href="5/#s5-1">Chapter 5</a> explains the extension and the symmetry of its zeros.</p>
+<p>Write <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi></mrow></math></span> for the real part. In <span class="rh-nobreak"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>&lt;</mo><mn>1</mn></mrow></math></span> each zero <span class="rh-nobreak"><math><mi>ρ</mi></math></span> has a reflection <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>−</mo><mover><mi>ρ</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover></mrow></math></span> about <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>.</span> The Riemann hypothesis says that each zero there equals its reflection.</p>
+<p>A number field <span class="rh-nobreak"><math><mi>K</mi></math></span> is a field that is also a finite-dimensional vector space over <span class="rh-nobreak"><math><mi>ℚ</mi></math>.</span> Its integers can have different primes. For example, among the <span class="rh-nobreak"><math><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow></math></span> with <span class="rh-nobreak"><math><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo>∈</mo><mi>ℤ</mi></mrow></math></span> and <span class="rh-nobreak"><math><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math></span> we have <span class="rh-nobreak"><math><mrow><mn>5</mn><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mo>+</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> whereas <span class="rh-nobreak"><math><mn>3</mn></math></span> remains prime. The Dedekind zeta function <span class="rh-nobreak"><math><msub><mi>ζ</mi><mi>K</mi></msub></math></span> replaces the positive integers in the sum by the nonzero integral ideals of this arithmetic, each counted according to its size (Section <a href="3/#s3-3">3.3</a>). For <span class="rh-nobreak"><math><mrow><mi>K</mi><mo>=</mo><mi>ℚ</mi></mrow></math></span> this recovers <span class="rh-nobreak"><math><mi>ζ</mi></math>.</span></p>
+<div class="rh-box rh-box--theorem" id="thm-erh" role="note">
+<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">1.1  Extended Riemann hypothesis (ERH), [<a href="40/#ref-OAI">OAI, Theorem 1.1</a>]</span></p>
+<p>Let <span class="rh-nobreak"><math><mi>K</mi></math></span> be any number field. If <span class="rh-nobreak"><math><mrow><msub><mi>ζ</mi><mi>K</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></span> and <span class="rh-nobreak"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow></math>,</span> then <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>ρ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>.</span></p>
 </div>
 </section>
 
-<section class="rh-section" aria-labelledby="the-functional-equation">
-<h3 id="the-functional-equation">The Functional Equation</h3>
-<p>How do we get our hands on the extended function? Riemann found a mirror. It uses one new function.</p>
-<p>Gamma is the factorial with the gaps filled in: a complex differentiable function with <math><mrow><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>s</mi><mspace width="0.1667em"></mspace><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> so that <math><mrow><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>n</mi><mo form="postfix" stretchy="false">!</mo></mrow></math> for whole numbers <span class="rh-nobreak"><math><mi>n</mi></math>.</span> Read backwards, the rule says <span class="rh-nobreak"><math><mrow><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>s</mi></mrow></math>,</span> so Gamma has a pole at <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow></math>,</span> and then, by the same rule again, at <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>3</mn></mrow></math> and so on. Take on faith that it has no other poles and that it is never zero.</p>
-<aside class="rh-note rh-note--aside"><p>The equation is from Riemann’s paper of 1859, and we take it on faith. Its proof rests on a symmetry that we meet much later, as Jacobi’s inversion in <a href="24/">A Lift You Already Know</a>.</p></aside>
-<div class="rh-box rh-box--theorem" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Theorem</span> <span class="rh-box-title">The functional equation</span></p>
-<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mn>2</mn><mi>s</mi></msup><msup><mi>π</mi><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mi>sin</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mrow><mi>π</mi><mi>s</mi></mrow><mn>2</mn></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
-<p>This relates <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> to <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> The points <math><mi>s</mi></math> and <math><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></math> are reflections of each other through the point <span class="rh-nobreak"><math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></math>,</span> so the equation takes everything we know about the half plane <math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math> and carries it over to the half plane <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow></math>.</span></p>
-</div>
-<figure class="rh-figure">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="The complex plane cut by two vertical lines, at real part 0 and at real part 1. To the right of 1 the series works. A point s there and the point 1 minus s are joined by a line through the point one half. The point 1 minus s lies to the left of 0. The strip between the two lines is reached by neither.">
-  <defs>
-    <marker id="mirror-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path class="fig-fill-accent" d="M0 1 L9 5 L0 9 Z"/>
-    </marker>
-  </defs>
-  <rect class="fig-fill-soft" x="368" y="12" width="252" height="236"/>
-  <line class="fig-line" x1="24" y1="130" x2="620" y2="130" stroke-width="1"/>
-  <line class="fig-line" x1="296" y1="12" x2="296" y2="248" stroke-width="1"/>
-  <line class="fig-line" x1="368" y1="12" x2="368" y2="248" stroke-width="1"/>
-  <line class="fig-accent" x1="236.4" y1="215.3" x2="427.6" y2="44.7" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#mirror-arrow)" marker-end="url(#mirror-arrow)"/>
-  <circle class="fig-fill-ink" cx="332" cy="130" r="3.5"/>
-  <circle class="fig-ink fig-fill-paper" cx="368" cy="130" r="4.5" stroke-width="1.5"/>
-  <g class="fig-fill-accent">
-    <circle cx="432.8" cy="40" r="4"/><circle cx="231.2" cy="220" r="4"/>
-  </g>
-  <g font-size="15" text-anchor="middle">
-    <text x="286" y="152">0</text><text x="332" y="152">½</text><text x="379" y="152">1</text>
-  </g>
-  <g font-size="19" class="fig-math fig-accent-text" text-anchor="middle">
-    <text x="452" y="40">s</text>
-    <text x="192" y="232">1 − s</text>
-  </g>
-  <g font-size="15" class="fig-muted" text-anchor="middle" font-style="italic">
-    <text x="530" y="212">the series works</text>
-    <text x="150" y="44">the mirror image</text>
-    <text x="150" y="66">of the right side</text>
-    <text x="332" y="34">neither</text>
-  </g>
-  <text class="fig-muted" x="382" y="118" font-size="15">pole</text>
-</svg>
-<figcaption>The plane so far. To the right of <math><mn>1</mn></math> the series works. The functional equation reflects that half plane through the point <span class="rh-nobreak"><math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></math>,</span> onto the half plane to the left of <span class="rh-nobreak"><math><mn>0</mn></math>.</span> The strip in between is reached by neither.</figcaption>
-</figure>
-<p>On that left half plane the zeroes are easy to find. Go through the factors on the right side for <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow></math>.</span> The powers <math><msup><mn>2</mn><mi>s</mi></msup></math> and <math><msup><mi>π</mi><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></msup></math> are never zero. Gamma is never zero. And <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is not zero, because <math><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></math> lies in the half plane where Euler’s product rules zeroes out. That leaves the sine, which vanishes exactly at the even integers. So to the left of <math><mn>0</mn></math> zeta vanishes at <math><mrow><mi>s</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>4</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>6</mn><mo separator="true">,</mo><mi>…</mi></mrow></math> and nowhere else. These are called the <strong>trivial zeroes</strong> of zeta.</p>
-<p>To see one by hand: at <math><mrow><mi>s</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>2</mn></mrow></math> the five factors are <span class="rh-nobreak"><math><mrow><msup><mn>2</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn></mrow></msup><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle></mrow></math>,</span> <span class="rh-nobreak"><math><msup><mi>π</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>3</mn></mrow></msup></math>,</span> <span class="rh-nobreak"><math><mrow><mrow><mi>sin</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>π</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>,</span> <math><mrow><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math> and <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>1.202</mn></mrow></math>.</span> One is zero and the others are finite, so <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</span></p>
-<div class="rh-box rh-box--careful" role="note">
-<p class="rh-box-head"><span class="rh-box-kind">Careful</span></p>
-<p>The sine also vanishes at <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mi>…</mi></mrow></math>,</span> but zeta does not. A zero can be cancelled by a pole, the way <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>⋅</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mi>s</mi></mfrac></mstyle><mo>=</mo><mn>1</mn></mrow></math>.</span> At <math><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow></math> the zero of the sine meets the pole of <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> which is the pole of zeta at <span class="rh-nobreak"><math><mn>1</mn></math>.</span> At <math><mrow><mi>s</mi><mo>=</mo><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mi>…</mi></mrow></math> it meets a pole of <span class="rh-nobreak"><math><mrow><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> because <math><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></math> is then a negative integer, and those are poles of Gamma.</p>
-</div>
-<p>So the series covers the half plane to the right of <math><mn>1</mn></math> and finds no zeroes, and the mirror covers the half plane to the left of <math><mn>0</mn></math> and finds only the trivial ones. What neither reaches is the strip in between, <span class="rh-nobreak"><math><mrow><mn>0</mn><mo>≤</mo><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow></math>,</span> called the <strong>critical strip</strong>. Every other zero of zeta lives there. These are the <strong>nontrivial zeroes</strong>, and they are the ones the story is about.</p>
-<p>Take on faith that the strip is not empty: zeta has infinitely many zeroes in it. The lowest are at <span class="rh-nobreak"><math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>±</mo><mn>14.13</mn><mi>i</mi></mrow></math>,</span> <math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>±</mo><mn>21.02</mn><mi>i</mi></mrow></math> and <span class="rh-nobreak"><math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>±</mo><mn>25.01</mn><mi>i</mi></mrow></math>,</span> and <math><mn>29</mn></math> of them have imaginary part between <math><mn>0</mn></math> and <span class="rh-nobreak"><math><mn>100</mn></math>.</span> (Inside the strip neither the series nor the mirror computes zeta. Other formulas do, and we will not need them.)</p>
-<p>The mirror still says one thing about the strip: its zeroes come in symmetric pairs. Two reflections are at work.</p>
+<section class="rh-section" aria-labelledby="a-zero">
+<h3 id="a-zero">What a zero would cost</h3>
+<aside class="rh-note rh-note--recall"><p>From <a href="5/#s5-3">the contour calculation</a>, a zero <span class="rh-nobreak"><math><mi>ρ</mi></math></span> contributes a factor <span class="rh-nobreak"><math><msup><mi>X</mi><mrow class="tml-med-pad"><mi>ρ</mi><mo>−</mo><mn>1</mn></mrow></msup></math>.</span> Its size is <span class="rh-nobreak"><math><msup><mi>X</mi><mrow class="tml-med-pad"><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>ρ</mi><mo>−</mo><mn>1</mn></mrow></msup></math>.</span></p></aside>
+<p>Suppose a zero has real part <span class="rh-nobreak"><math><mrow><mi>β</mi><mo>=</mo><mn>0.51</mn></mrow></math>.</span> Its contribution to a suitable prime count near <span class="rh-nobreak"><math><mi>X</mi></math>,</span> with weights <span class="rh-nobreak"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi></mrow></math>,</span> has size on the scale <span class="rh-nobreak"><math><msup><mi>X</mi><mn class="tml-med-pad">0.51</mn></msup></math>.</span> Our count gives each prime weight about <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>p</mi></mrow></math>,</span> so this contribution shrinks to scale <span class="rh-nobreak"><math><msup><mi>X</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>0.49</mn></mrow></msup></math>.</span> It can have either sign.</p>
+<p>The proof finds a positive discrepancy and uses a congruence at each counted prime <span class="rh-nobreak"><math><mi>m</mi></math></span> times. Two scales govern the choice of <span class="rh-nobreak"><math><mi>m</mi></math>.</span> The discrepancy must grow after multiplication by <span class="rh-nobreak"><math><mi>m</mi></math>,</span> while the cost of the auxiliary observations, roughly <span class="rh-nobreak"><math><msup><mi>m</mi><mn>2</mn></msup></math>,</span> must remain small compared with <span class="rh-nobreak"><math><mi>X</mi></math>.</span> For <span class="rh-nobreak"><math><mi>m</mi></math></span> near <span class="rh-nobreak"><math><msup><mi>X</mi><mn class="tml-med-pad">0.4995</mn></msup></math></span> these tests give</p>
+<div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>m</mi><msup><mi>X</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>0.49</mn></mrow></msup><mo>≈</mo><msup><mi>X</mi><mn class="tml-med-pad">0.0095</mn></msup><mo>→</mo><mi>∞</mi><mo separator="true">,</mo><mspace width="2em"></mspace><msup><mi>m</mi><mn>2</mn></msup><mi>/</mi><mi>X</mi><mo>≈</mo><msup><mi>X</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>0.001</mn></mrow></msup><mo>→</mo><mn>0.</mn></mrow></math></div>
+<p>In general we need an exponent strictly between <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></math></span> and <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>.</span> Such a choice exists precisely when <span class="rh-nobreak"><math><mrow><mi>β</mi><mo>&gt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>.</span></p>
+</section>
+
+<section class="rh-section" aria-labelledby="s1-1">
+<h3 id="s1-1">1.1 Where the contradiction occurs</h3>
+<aside class="rh-note rh-note--term"><p><strong>One digit.</strong> In base <span class="rh-nobreak"><math><mn>5</mn></math>,</span> knowing the last two digits of a three-place string still leaves five possible first digits. Leading zeros are allowed.</p></aside>
+<p>Suppose that after some observations an output still has <span class="rh-nobreak"><math><mi>q</mi></math></span> possible values. Revealing it gives one base-<span class="rh-nobreak"><math><mi>q</mi></math></span> digit. The argument measures this gain by a generalization of matrix rank. Enough divisibility would force almost all the gain to disappear. We will build outputs that retain many independent digits.</p>
 <ul class="rh-list">
-  <li>If <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> at a point <math><mi>s</mi></math> of the strip, then <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</span> The left side of the functional equation is zero there, and none of the other factors on the right is zero or infinite at such a point, so the last factor must be zero.</li>
-  <li>If <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> then <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mover><mi>s</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>,</span> where <math><mover><mi>s</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover></math> is the complex conjugate of <span class="rh-nobreak"><math><mi>s</mi></math>.</span> Every <math><mi>n</mi></math> is real, so conjugating the term <math><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup></math> gives <span class="rh-nobreak"><math><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mover><mi>s</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover></mrow></msup></math>,</span> and therefore <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mover><mi>s</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><menclose notation="top" class="tml-overline"><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></menclose></mrow></math> where the series converges. Rigidity carries this identity over to the whole plane.</li>
+  <li>Part <a href="3/#part">II</a> finds a positive discrepancy that persists as we rescale the primes. Theorem <a href="6/#thm-prime-excess">6.3</a> gives the precise statement used in the rest of the argument.</li>
+  <li>Part <a href="8/#part">III</a> defines the increase after allowing for auxiliary observations. Section <a href="12/">12</a> states both bounds and deduces the theorem from them.</li>
+  <li>Parts <a href="13/#part">IV</a> and <a href="17/#part">V</a> bound the gain per output by a quantity tending to zero under a multiplicity test and the prime excess. We estimate powers, then recover the outputs by interpolation.</li>
+  <li>Parts <a href="21/#part">VI</a>–<a href="31/#part">VIII</a> construct an array passing the same test in which the extra digits still distinguish independent choices. The resulting increase grows without bound.</li>
 </ul>
-<p>Follow one point through both. If <math><mrow><mn>0.7</mn><mo>+</mo><mn>14</mn><mi>i</mi></mrow></math> were a zero, the first reflection would give a zero at <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0.7</mn><mo>+</mo><mn>14</mn><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0.3</mn><mo>−</mo><mn>14</mn><mi>i</mi></mrow></math>,</span> and the second would send that one to <span class="rh-nobreak"><math><mrow><mn>0.3</mn><mo>+</mo><mn>14</mn><mi>i</mi></mrow></math>.</span> The points <math><mrow><mn>0.7</mn><mo>+</mo><mn>14</mn><mi>i</mi></mrow></math> and <math><mrow><mn>0.3</mn><mo>+</mo><mn>14</mn><mi>i</mi></mrow></math> are at the same height, at equal distances on either side of the vertical line <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math>.</span> That line is called the <strong>critical line</strong>.</p>
+<p>We assume calculus and linear algebra. We introduce further concepts as needed and state the specialized results we use, in particular the arithmetic tensor comparison of [<a href="40/#ref-ACH">ACH</a>]. Appendix <a href="40/">D</a> lists the main inputs, locates the arguments in [<a href="40/#ref-OAI">OAI</a>] and gives a <a href="40/#sD-2">guide to notation</a>. This is an exposition of the December 11 preprint. It does not independently verify the proposed proof or its dependencies.</p>
 </section>
 
-<section class="rh-section" aria-labelledby="the-hypothesis">
-<h3 id="the-hypothesis">The Hypothesis</h3>
-<p>So zeroes in the strip come in mirror pairs, one on each side of the critical line. The Riemann hypothesis says that each pair is really a single zero sitting on the mirror:</p>
-<div class="ui-equation rh-key" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn><mtext> </mtext><mtext> and </mtext><mtext> </mtext><mn>0</mn><mo>≤</mo><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mn>1</mn><mtext> </mtext><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mtext> </mtext><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math></div>
-<p>In words: every nontrivial zero of zeta has real part <span class="rh-nobreak"><math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></math>.</span></p>
-<figure class="rh-figure">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" role="img" aria-label="The complex plane with the critical strip between real part 0 and 1, the critical line at real part one half carrying the nontrivial zeroes, the trivial zeroes at −2, −4 and −6, and the pole at 1.">
-  <rect class="fig-fill-soft" x="438" y="12" width="54" height="266"/>
-  <line class="fig-line" x1="30" y1="145" x2="622" y2="145" stroke-width="1"/>
-  <line class="fig-line" x1="438" y1="12" x2="438" y2="278" stroke-width="1"/>
-  <line class="fig-line" x1="492" y1="12" x2="492" y2="278" stroke-width="1"/>
-  <line class="fig-accent" x1="465" y1="12" x2="465" y2="278" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <g class="fig-fill-ink">
-    <circle cx="330" cy="145" r="4"/><circle cx="222" cy="145" r="4"/><circle cx="114" cy="145" r="4"/>
-  </g>
-  <g class="fig-fill-accent">
-    <circle cx="465" cy="89.9" r="4"/><circle cx="465" cy="63" r="4"/><circle cx="465" cy="47.5" r="4"/><circle cx="465" cy="26.4" r="4"/>
-    <circle cx="465" cy="200.1" r="4"/><circle cx="465" cy="227" r="4"/><circle cx="465" cy="242.5" r="4"/><circle cx="465" cy="263.6" r="4"/>
-  </g>
-  <circle class="fig-ink fig-fill-paper" cx="492" cy="145" r="4.5" stroke-width="1.5"/>
-  <g font-size="15" text-anchor="middle">
-    <text x="330" y="168">−2</text><text x="222" y="168">−4</text><text x="114" y="168">−6</text>
-    <text x="428" y="168">0</text><text x="503" y="168">1</text>
-  </g>
-  <g font-size="15" class="fig-muted">
-    <text x="222" y="122" text-anchor="middle">trivial zeroes</text>
-    <text x="506" y="134">pole</text>
-    <text x="506" y="95">½ + 14.13i</text>
-    <text x="506" y="205">½ − 14.13i</text>
-    <text x="222" y="222" text-anchor="middle" font-style="italic">reached by the functional equation</text>
-    <text x="566" y="236" text-anchor="middle" font-style="italic">the series</text>
-    <text x="566" y="259" text-anchor="middle" font-style="italic">converges</text>
-    <text x="428" y="32" text-anchor="end">critical strip</text>
-  </g>
-  <text class="fig-accent-text" x="506" y="32" font-size="15">critical line</text>
-</svg>
-<figcaption>The zeroes of zeta. The trivial zeroes sit at the negative even integers. All the others lie in the critical strip, and the hypothesis says they lie on the line down its middle.</figcaption>
-</figure>
-<p>The zeroes listed above are on the line. Computers have checked billions more, and every one of them sits on the line. But a check, however long, is not a proof.</p>
-<p>It is fair to ask why anyone should care where a function vanishes. The answer is in the next note: each zero is a wave in the distribution of the primes, and how far to the right the zero sits is how big its wave gets.</p>
+<section class="rh-section" aria-labelledby="scales">
+<h3 id="scales">Reading the estimates</h3>
+<p>All logarithms are natural. For a positive <span class="rh-nobreak"><math><mi>g</mi></math></span> the notation <span class="rh-nobreak"><math><mrow><mi>f</mi><mo>=</mo><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> or <span class="rh-nobreak"><math><mrow><mi>f</mi><mo>≪</mo><mi>g</mi></mrow></math></span> means <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>f</mi><mi>|</mi><mo>≤</mo><mi>C</mi><mi>g</mi></mrow></math></span> for a constant independent of the parameter tending to infinity. A subscript records allowed dependence, as in <span class="rh-nobreak"><math><mrow><msub><mi>O</mi><mi>K</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> We write <span class="rh-nobreak"><math><mrow><mi>f</mi><mo>≍</mo><mi>g</mi></mrow></math></span> for positive quantities whose ratio is bounded above and bounded away from zero, <span class="rh-nobreak"><math><mrow><mi>f</mi><mo>∼</mo><mi>g</mi></mrow></math></span> when the ratio tends to one, and <span class="rh-nobreak"><math><mrow><mi>f</mi><mo>=</mo><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> when <span class="rh-nobreak"><math><mrow><mi>f</mi><mi>/</mi><mi>g</mi><mo>→</mo><mn>0</mn></mrow></math>.</span> In a one-sided bound <span class="rh-nobreak"><math><mrow><mi>f</mi><mo>≤</mo><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> the assertion is <span class="rh-nobreak"><math><mrow><mi>lim sup</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>f</mi><mo>≤</mo><mn>0</mn></mrow></math>.</span> We fix small positive exponents before taking limits.</p>
 </section>
 <aside class="rh-questions" aria-label="Questions and answers">
 <dl>
-<dt>Why does a sum over every whole number know anything about the primes?</dt>
-<dd>Zeta is the sum of <math><mrow><mn>1</mn><mi>/</mi><msup><mi>n</mi><mi>s</mi></msup></mrow></math> over all positive whole numbers <span class="rh-nobreak"><math><mi>n</mi></math>,</span> and Euler found that for <math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math> the same sum can be rewritten as a product over the primes alone. Every whole number is a product of prime powers in exactly one way, so multiplying out the product gives each <math><mrow><mn>1</mn><mi>/</mi><msup><mi>n</mi><mi>s</mi></msup></mrow></math> exactly once. Whatever we learn about the sum is then a fact about the primes.</dd>
-<dt>Why can’t the series itself tell us where the zeroes are?</dt>
-<dd>The series only makes sense for <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math>,</span> because the real part of <math><mi>s</mi></math> decides how big each term is and the imaginary part only spins it around. In that half plane no factor of Euler’s product is zero, and the factors approach <math><mn>1</mn></math> quickly enough that the product settles on a limit that is not zero. So <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≠</mo><mn>0</mn></mrow></math> there, and the zeroes are hiding somewhere the series cannot see.</dd>
-<dt>How can zeta have a value at a point where its series does not converge?</dt>
-<dd>A function can outlive the formula that first defined it, the way <math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> makes sense for every <math><mi>x</mi></math> except <math><mn>1</mn></math> while <math><mrow><mn>1</mn><mo>+</mo><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><mi>⋯</mi></mrow></math> only converges for <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>x</mi><mi>|</mi><mo>&lt;</mo><mn>1</mn></mrow></math>.</span> Complex differentiable functions are rigid: two of them that agree on a small patch agree everywhere. So there is only one complex differentiable function that agrees with the series where the series converges, and that function is what <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> means. It is defined at every complex number except <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow></math>,</span> where it has a pole.</dd>
-<dt>What does the functional equation tell us?</dt>
-<dd>It relates <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> to <span class="rh-nobreak"><math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> so it takes everything we know about the half plane <math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math> and carries it over to the half plane <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow></math>.</span> There the only factor that can vanish is the sine, so the zeroes sit at <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>4</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>6</mn><mo separator="true">,</mo><mi>…</mi></mrow></math>,</span> the trivial zeroes. Every other zero lives in the critical strip <span class="rh-nobreak"><math><mrow><mn>0</mn><mo>≤</mo><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow></math>,</span> which neither the series nor the mirror reaches.</dd>
-<dt>Why is <math><mrow><mi>Re</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math> the line the hypothesis picks?</dt>
-<dd>Two reflections act on the zeroes in the strip: the functional equation sends a zero <math><mi>s</mi></math> to a zero <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></math>,</span> and conjugation sends a zero <math><mi>s</mi></math> to a zero <span class="rh-nobreak"><math><mover><mi>s</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover></math>.</span> Together they make the zeroes symmetric across that line, so they come in mirror pairs, one on each side. The Riemann hypothesis says that each pair is really a single zero sitting on the mirror: every nontrivial zero has real part <span class="rh-nobreak"><math><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></math>.</span></dd>
-<dt>If <math><mrow><mn>0.6</mn><mo>+</mo><mn>30</mn><mi>i</mi></mrow></math> were a zero of zeta, which other points would have to be zeroes too?</dt>
-<dd>The reflection <math><mrow><mi>s</mi><mo>↦</mo><mn>1</mn><mo>−</mo><mi>s</mi></mrow></math> gives <span class="rh-nobreak"><math><mrow><mn>0.4</mn><mo>−</mo><mn>30</mn><mi>i</mi></mrow></math>.</span> Conjugating the two points gives <math><mrow><mn>0.6</mn><mo>−</mo><mn>30</mn><mi>i</mi></mrow></math> and <span class="rh-nobreak"><math><mrow><mn>0.4</mn><mo>+</mo><mn>30</mn><mi>i</mi></mrow></math>.</span> So a zero off the critical line would bring three more with it, and the four would sit two on each side of the line. The hypothesis says that this never happens.</dd>
+<dt>Where would a zero with real part <span class="rh-nobreak"><math><mn>0.49</mn></math></span> enter the argument?</dt>
+<dd>Its reflection has real part <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>−</mo><mn>0.49</mn><mo>=</mo><mn>0.51</mn></mrow></math></span> and the same imaginary part. The example above applies to that reflected zero.</dd>
+<dt>Could the same choice of multiplicity exclude a zero on the line?</dt>
+<dd>No. Write <span class="rh-nobreak"><math><mi>m</mi></math></span> on the scale of <span class="rh-nobreak"><math><msup><mi>X</mi><mi class="tml-med-pad">a</mi></msup></math>.</span> For a fixed weight, one zero on the line contributes on the scale <span class="rh-nobreak"><math><msup><mi>X</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></math>.</span> Amplifying it to a growing quantity needs <span class="rh-nobreak"><math><mrow><mi>a</mi><mo>&gt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>,</span> while <span class="rh-nobreak"><math><mrow><msup><mi>m</mi><mn>2</mn></msup><mi>/</mi><mi>X</mi></mrow></math></span> tends to zero only for <span class="rh-nobreak"><math><mrow><mi>a</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>.</span></dd>
+<dt>Which familiar hypotheses would follow?</dt>
+<dd>The field <span class="rh-nobreak"><math><mi>ℚ</mi></math></span> gives the usual Riemann hypothesis. <a href="36/#s36-1">Chapter 36</a> explains the implication for finite-order Hecke characters, including Dirichlet characters.</dd>
 </dl>
 </aside>
-<nav class="rh-pager" aria-label="Notes before and after"><span></span><a class="rh-pager-next" rel="next" href="2/">Zeroes as Waves <span aria-hidden="true">→</span></a></nav>
+<nav class="rh-pager" aria-label="Notes before and after"><span></span><a class="rh-pager-next" rel="next" href="2/">From a choice of outputs to a sum over primes <span aria-hidden="true">→</span></a></nav>
       </main>
-    </div>
+    </div></div>
   </body>
 </html>
