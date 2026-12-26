@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -101,6 +101,7 @@
               <li><a href="#s22-1">22.1 The gain that must survive sharing</a></li>
               <li><a href="#s22-2">22.2 The carry into position <span class="rh-nobreak"><math><mi>j</mi></math></span></a></li>
               <li><a href="#s22-3">22.3 The cost of the last positions</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
             </ol>
           </details>
@@ -172,6 +173,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -267,7 +293,7 @@
 <p>The middle expression is the sum of the reduction loss and the unused allowance. Both are nonnegative, so each is <span class="rh-nobreak"><math><mrow><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p>
 <p>The remaining problem is local to a single position. We need an integer <span class="rh-nobreak"><math><mi>z</mi></math></span> whose conjugate passes the tag test, yet whose read agrees up to a free correction with a digit <span class="rh-nobreak"><math><mi>o</mi></math></span> of nearly full cost. We now construct it.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why read from the lowest position upwards?</dt>
 <dd>At position <span class="rh-nobreak"><math><mi>j</mi></math></span> all terms from later positions vanish modulo <span class="rh-nobreak"><math><msup><mi>α</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup></math>.</span> The carry into this step is determined before the <span class="rh-nobreak"><math><mi>j</mi></math>th</span> circuit is used. That independence lets us apply the estimate proved for the circuit in isolation.</dd>

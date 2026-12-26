@@ -198,7 +198,7 @@ async function parse(source, number) {
       box = null;
       if (kind === 'questions') {
         if (!blocks.pairs.length || blocks.pairs.some(pair => !pair.answer)) throw new Error(`Note ${number}: a question has no answer`);
-        questions = `<aside class="rh-questions" aria-label="Questions and answers">\n<dl>\n${blocks.pairs.map(pair => `<dt>${inline(pair.question)}</dt>\n<dd>${inline(pair.answer)}</dd>`).join('\n')}\n</dl>\n</aside>`;
+        questions = `<aside class="rh-questions" id="questions" aria-label="Questions and answers">\n<dl>\n${blocks.pairs.map(pair => `<dt>${inline(pair.question)}</dt>\n<dd>${inline(pair.answer)}</dd>`).join('\n')}\n</dl>\n</aside>`;
         continue;
       }
       const style = ['lemma', 'proposition', 'corollary'].includes(kind) ? 'theorem' : kind;
@@ -300,8 +300,10 @@ function render(page, index) {
   const toc = groups.map(group => {
     const notes = group.notes.map(other => {
       const current = other === page;
-      const sections = current && other.headings.length
-        ? `\n            <ul class="rh-toc-sections">\n${other.headings.map(h => `              <li><a href="#${h.id}">${h.title}</a></li>`).join('\n')}\n            </ul>`
+      const targets = [...other.headings];
+      if (other.questions) targets.push({ id: 'questions', title: 'Questions and answers' });
+      const sections = current && targets.length
+        ? `\n            <ul class="rh-toc-sections">\n${targets.map(h => `              <li><a href="#${h.id}">${h.title}</a></li>`).join('\n')}\n            </ul>`
         : '';
       return `          <li class="rh-toc-note${current ? ' is-current' : ''}"><a href="${hrefTo(page.number, other.number)}"${current ? ' aria-current="page"' : ''}><span class="rh-toc-number">${other.label}</span><span>${escapeHtml(other.title)}</span></a>${sections}</li>`;
     }).join('\n');
@@ -388,6 +390,31 @@ ${toc}
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {

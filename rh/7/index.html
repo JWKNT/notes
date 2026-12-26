@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -59,6 +59,7 @@
               <li><a href="#s7-2">7.2 Selecting one zero without assuming a rightmost zero</a></li>
               <li><a href="#s7-3">7.3 Removing tails and prime powers</a></li>
               <li><a href="#s7-4">7.4 Rounding all the weights with a single choice</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
             </ol>
           </details>
@@ -173,6 +174,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -286,7 +312,7 @@
 <p>at every grid point, since <span class="rh-nobreak"><math><mrow><msub><mi>D</mi><mi>m</mi></msub><mi>/</mi><msub><mi>E</mi><mi>X</mi></msub><mo>≪</mo><msup><mi>X</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>6</mn><mi>δ</mi><mo>+</mo><mi>a</mi><mi>ξ</mi></mrow></msup><mo>→</mo><mn>0</mn></mrow></math>.</span> The single trim gives this bound throughout <span class="rh-nobreak"><math><mi class="mathcal">ℋ</mi></math>.</span> Taking <span class="rh-nobreak"><math><mrow><mi>b</mi><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi></mrow></math></span> and <span class="rh-nobreak"><math><mrow><msup><mi>h</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mo>∈</mo><mi>C</mi></mrow></math></span> proves Theorem <a href="../6/#thm-prime-excess">6.3</a> by <a href="../6/#eq-frob-place">(6.2)</a>. Appendix <a href="../38/">B</a> gives a converse.</p>
 <p>Every counted place supplies <span class="rh-nobreak"><math><mrow><mi>h</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>p</mi></msup><mo>≡</mo><mi>x</mi></mrow></math>.</span> We must use it <span class="rh-nobreak"><math><mi>m</mi></math></span> times while paying for the size of the output only once.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why might the zero that dominates differ from the one we started with?</dt>
 <dd>A larger real part improves the rate. A larger height hurts it. The first zero supplies a lower bound for the best rate, even if another zero wins.</dd>

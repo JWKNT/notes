@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -112,6 +112,7 @@
               <li><a href="#s24-3">24.3 Two copies of the plane</a></li>
               <li><a href="#s24-4">24.4 Measuring distance by the value of a wire</a></li>
               <li><a href="#s24-5">24.5 Unfolding the strip and evaluating the increment</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../25/"><span class="rh-toc-number">25</span><span>Why a permuted wire can attain full distance</span></a></li>
           <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>The filtered power</span></a></li>
@@ -174,6 +175,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -316,7 +342,7 @@
 <div class="rh-qed" aria-label="End of proof">□</div>
 <p>We choose <span class="rh-nobreak"><math><mi>n</mi></math></span> after fixing the sets, so no rate of convergence is needed.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>In the triangle, why does reflecting <span class="rh-nobreak"><math><mi>V</mi></math></span> add exactly one unit of width?</dt>
 <dd>The old segment has length <span class="rh-nobreak"><math><msqrt><mn>2</mn></msqrt></math>.</span> The triangle has sides <span class="rh-nobreak"><math><mrow><msqrt><mn>2</mn></msqrt><mo separator="true">,</mo><msqrt><mn>2</mn></msqrt><mo separator="true">,</mo><mn>2</mn></mrow></math>,</span> so its semiperimeter is <span class="rh-nobreak"><math><mrow><msqrt><mn>2</mn></msqrt><mo>+</mo><mn>1</mn></mrow></math>.</span> The difference is <span class="rh-nobreak"><math><mn>1</mn></math>.</span> This computation applies once the two pages have been shown to fit the reflected picture.</dd>

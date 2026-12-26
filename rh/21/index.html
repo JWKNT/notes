@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -100,6 +100,7 @@
               <li><a href="#s21-1">21.1 Certifying the tags without disclosing the extra digits</a></li>
               <li><a href="#s21-2">21.2 The directions in which the copies matter</a></li>
               <li><a href="#s21-3">21.3 What one digit must supply</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../22/"><span class="rh-toc-number">22</span><span>Reading the shares in order</span></a></li>
             </ol>
@@ -172,6 +173,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -289,7 +315,7 @@
 </div>
 <p>We first assemble these circuits to prove Theorem <a href="../12/#thm-lower">12.2</a>. Parts <a href="../23/#part">VII</a> and <a href="../31/#part">VIII</a> then construct one circuit.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why keep a quotient after splitting the difference into three shares?</dt>
 <dd>Their sum determines the difference only modulo <span class="rh-nobreak"><math><msup><mi>α</mi><mi>N</mi></msup></math>.</span> At a test prime away from <span class="rh-nobreak"><math><mi>q</mi></math>,</span> that modulus is a unit, so the congruence gives no useful restriction. Keeping the quotient turns it into an exact identity that survives applying <span class="rh-nobreak"><math><mi>h</mi></math></span> and reducing at the test prime.</dd>

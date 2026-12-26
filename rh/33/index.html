@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -130,6 +130,7 @@
               <li><a href="#s33-5">33.5 Evaluating a window without enumerating paths</a></li>
               <li><a href="#s33-6">33.6 Why the correction is small at every embedding</a></li>
               <li><a href="#s33-7">33.7 The angular budget and the two increments</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../34/"><span class="rh-toc-number">34</span><span>The correction at the test primes</span></a></li>
           <li class="rh-toc-note"><a href="../35/"><span class="rh-toc-number">35</span><span>Why the correction can be read for free</span></a></li>
@@ -176,6 +177,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -299,7 +325,7 @@
 <p>Summing gives precisely the allowance <span class="rh-nobreak"><math><mi>B</mi></math></span> of the full digit definition. The nominal split increments agree in the two characteristics. Thus the initial seed estimate yields <span class="rh-nobreak"><math><mrow><mi>J</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>T</mi><mo form="prefix" stretchy="false">∗</mo></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mi>H</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>B</mi><mo>−</mo><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mi>/</mi><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p>
 <p>Now compare <span class="rh-nobreak"><math><mi>J</mi></math></span> with and without reading <span class="rh-nobreak"><math><mrow><mi>o</mi><mo lspace="0.2222em" rspace="0.2222em">mod</mo><mi>α</mi></mrow></math></span> at <span class="rh-nobreak"><math><mrow><mi>τ</mi><mi>F</mi></mrow></math></span> before these extensions. Each pad costs the same in both calculations. Each split costs the same up to its tolerance, and the read baseline is unchanged. Thus the normalized read increment remains at least <span class="rh-nobreak"><math><mrow><mi>n</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo>−</mo><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Only the tags and free correction remain.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>If <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>=</mo><mn>3</mn></mrow></math></span> and each interval has six assigned slots, what happens when only two pad terms are chosen in total?</dt>
 <dd>Even if both fall in the same interval, at least four slots there still carry its low signal. Every interval has at least the three required slots. This is a term to keep.</dd>

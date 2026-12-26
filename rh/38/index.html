@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -140,6 +140,7 @@
               <li><a href="#sB-3">B.3 The count before removing unwanted powers</a></li>
               <li><a href="#sB-4">B.4 Counting zeros with a constant independent of the field</a></li>
               <li><a href="#sB-5">B.5 Recovering degree one and the class weight</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">C</span><span>A complete multiplicity calculation over a finite field</span></a></li>
           <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">D</span><span>Dependencies and notation</span></a></li>
@@ -174,6 +175,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -274,7 +300,7 @@
 <p>Only terms at rational primes <span class="rh-nobreak"><math><mrow><mi>p</mi><mo>∤</mo><msub><mi>D</mi><mi>L</mi></msub></mrow></math></span> now remain. For each such <span class="rh-nobreak"><math><mi>p</mi></math></span> use the expansion over <span class="rh-nobreak"><math><mi>F</mi></math>.</span> Norm <span class="rh-nobreak"><math><mi>p</mi></math></span> forces <span class="rh-nobreak"><math><mrow><mi>ν</mi><mo>=</mo><mn>1</mn></mrow></math></span> and residue degree one. The multiplier just computed is <span class="rh-nobreak"><math><msubsup><mi>δ</mi><mi>C</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msubsup></math></span> on <span class="rh-nobreak"><math><msub><mi class="mathcal">𝒫</mi><mi>C</mi></msub></math>,</span> proving the weighted formula.</p>
 <p>Choose one nonnegative <span class="rh-nobreak"><math><mi>w</mi></math></span> of integral one and set <span class="rh-nobreak"><math><mrow><mi>η</mi><mo>=</mo><mi>h</mi><mi>/</mi><mi>x</mi></mrow></math>.</span> Under the stated size condition the error is at most <span class="rh-nobreak"><math><mrow><mi>h</mi><mi>/</mi><mn>2</mn></mrow></math></span> for large enough <span class="rh-nobreak"><math><mi>c</mi></math>.</span> Each prime contributes at most <span class="rh-nobreak"><math><mrow><mi>‖</mi><mi>w</mi><msub><mi>‖</mi><mi>∞</mi></msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> before division by <span class="rh-nobreak"><math><msub><mi>δ</mi><mi>C</mi></msub></math>,</span> giving the asserted count.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why is one dilation insufficient for the converse?</dt>
 <dd>The set <span class="rh-nobreak"><math><mi>E</mi></math></span> may depend on <span class="rh-nobreak"><math><mi>X</mi></math>.</span> It could contain just the desired sample points and have logarithmic length zero. Averaging over an interval prevents that choice from producing a persistent excess.</dd>

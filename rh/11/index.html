@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -71,6 +71,7 @@
               <li><a href="#s11-3">11.3 The three rules</a></li>
               <li><a href="#s11-4">11.4 Where a low signal supplies a tag</a></li>
               <li><a href="#s11-5">11.5 The cost of supplying the tags</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../12/"><span class="rh-toc-number">12</span><span>Two bounds on the same gain</span></a></li>
             </ol>
@@ -174,6 +175,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -275,7 +301,7 @@
 <p>Thus the same <span class="rh-nobreak"><math><mi>m</mi></math></span> that amplifies the discrepancy in <a href="../2/#eq-int-margin">(2.2)</a> leaves room for the auxiliary signals.</p>
 <p>A family is <em>admissible</em> if, for all sufficiently large scales, it meets the holding and output conditions of Section <a href="../10/">10</a>, passes the multiplicity test and satisfies these size bounds, including <a href="#eq-budget">(11.5)</a>.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Suppose <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>≥</mo><mn>4</mn></mrow></math></span> and the last spectrum of each of four factors lies in <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>≤</mo><mn>0.26</mn></mrow></math>.</span> To reach <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow></math>,</span> how much must each supply?</dt>
 <dd>Even three at their maximum supply only <span class="rh-nobreak"><math><mn>0.78</mn></math>.</span> Each coordinate must lie in <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0.22,0.26</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math>.</span> One tag per factor throughout that interval suffices for four tags in the product. All partial sums are positive, so the exception for <span class="rh-nobreak"><math><mrow><mn>0</mn><mo>+</mo><mn>0</mn></mrow></math></span> never arises.</dd>

@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -81,6 +81,7 @@
               <li><a href="#s15-2">15.2 Finite arrays at fixed totals</a></li>
               <li><a href="#s15-3">15.3 Operations that leave pressure unchanged</a></li>
               <li><a href="#s15-4">15.4 Replacing actual signals by independent variables</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>A measure for the cost of powers</span></a></li>
             </ol>
@@ -173,6 +174,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -255,7 +281,7 @@
 <p>At the row pair the tap of <span class="rh-nobreak"><math><mi>z</mi></math></span> supplies <span class="rh-nobreak"><math><msup><mi>z</mi><mi class="tml-sml-pad">j</mi></msup></math></span> and offsets the extra row score. Total degree is <span class="rh-nobreak"><math><mrow><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>N</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> for fixed polynomials, so only polynomially many totals occur.</p>
 <p>Subtract the available <span class="rh-nobreak"><math><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> from every old tap <span class="rh-nobreak"><math><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Z</mi><mo>+</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> leaving <span class="rh-nobreak"><math><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Keep the new taps <span class="rh-nobreak"><math><mrow><msub><mi>Q</mi><mi>j</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Z</mi><mo>+</mo><mi>z</mi><mo separator="true">,</mo><mi>V</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Project to sectors whose total <span class="rh-nobreak"><math><mi>Z</mi></math></span>-degree equals the sum of the old model tap degrees. These homogeneous linear forms already account for the whole total. Every new factor must therefore supply degree zero in <span class="rh-nobreak"><math><mi>Z</mi></math></span> in every copy. For instance <span class="rh-nobreak"><math><mrow><msup><mi>Z</mi><mn class="tml-med-pad">2</mn></msup><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Z</mi><mo>+</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>3</mn></msup></mrow></math></span> contributes exactly <span class="rh-nobreak"><math><msup><mi>z</mi><mn class="tml-sml-pad">3</mn></msup></math></span> at degree two. This recovers every nonzero sector of <span class="rh-nobreak"><math><msup><mi>U</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math></span> times <span class="rh-nobreak"><math><mi>M</mi></math>,</span> proving <a href="#eq-pressure-marginal">(15.3)</a> by <a href="#eq-sector-bound">(15.2)</a>.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>For powers <span class="rh-nobreak"><math><mn>0,1,2</mn></math></span> in three copies, how many coordinates have total degree two?</dt>
 <dd>There are three ways to put degree two in a single copy and three ways to put degree one in two copies. All six coordinates belong to one sector. Grouping them preserves their separate entries.</dd>

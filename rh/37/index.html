@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -138,6 +138,7 @@
               <li><a href="#sA-2">A.2 One moving index</a></li>
               <li><a href="#sA-3">A.3 Removing the two crossed endpoints</a></li>
               <li><a href="#sA-4">A.4 One comparison for all number fields</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../38/"><span class="rh-toc-number">B</span><span>Two consequences for prime counts</span></a></li>
           <li class="rh-toc-note"><a href="../39/"><span class="rh-toc-number">C</span><span>A complete multiplicity calculation over a finite field</span></a></li>
@@ -173,6 +174,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -252,7 +278,7 @@
 <p>Finally, enlarge the value of each witness in <a href="#eq-finiteadelic">(A.4)</a> to the supremum <span class="rh-nobreak"><math><mrow><msub><mi>B</mi><mi>v</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> The left side decreases. As <span class="rh-nobreak"><math><mi>S</mi></math></span> increases beyond the denominators, all further summands are nonnegative, and the same right side bounds the increasing sums. This proves convergence and <a href="../9/#eq-adelic">(9.2)</a>.</p>
 <div class="rh-qed" aria-label="End of proof">□</div>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why do the two terms cancel when the indices differ and both operations succeed?</dt>
 <dd>Inserting or removing the smaller index changes by one the number of entries below the larger index. The two orders therefore have opposite signs. In characteristic two their sum is still zero.</dd>

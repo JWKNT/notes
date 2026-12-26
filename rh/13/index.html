@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -78,6 +78,7 @@
               <li><a href="#s13-1">13.1 How powers recover a basis vector</a></li>
               <li><a href="#s13-2">13.2 The width of the new directions</a></li>
               <li><a href="#s13-3">13.3 Where two signals can be used together</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../14/"><span class="rh-toc-number">14</span><span>Sharing a signal among several points</span></a></li>
           <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Counting powers by varying a score</span></a></li>
@@ -172,6 +173,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -259,7 +285,7 @@
 <div class="rh-qed" aria-label="End of proof">□</div>
 <p>This is the elementary form of linear programming duality used here. A point supplies a lower bound for a maximization problem. A combination of the constraints supplies an upper bound. Equality amounts to finding a point and a combination with the same value.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>How much can a copy at the midpoint of a segment cost if both ends hold the signal?</dt>
 <dd>Zero. Adding the midpoint leaves every extreme projection unchanged. The copy bound gives zero as an upper bound, and deletion gives zero as a lower bound. This comparison works even if there was no label at the midpoint to begin with.</dd>

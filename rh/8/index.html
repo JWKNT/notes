@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -67,6 +67,7 @@
               <li><a href="#s8-2">8.2 Two ways of combining arrays</a></li>
               <li><a href="#s8-3">8.3 Measuring the positions</a></li>
               <li><a href="#s8-4">8.4 The calculus of tensor values</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../9/"><span class="rh-toc-number">9</span><span>The product formula for a placed tensor</span></a></li>
           <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>The gain from copying exact outputs</span></a></li>
@@ -173,6 +174,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -294,7 +320,7 @@
 <div class="rh-qed" aria-label="End of proof">□</div>
 <p>Selecting a nonzero entry also proves that a geometric value is nonnegative at any positions. By <a href="#eq-movement">(8.3)</a> the difference from the collapsed value stays bounded under common translations, since we can always collapse to the translated first position. Joint convexity makes the value a convex function along each translation line. A bounded convex function on the whole real line is constant, as any nonzero secant slope forces unbounded growth in one direction. Thus a common translation changes neither kind of value.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why can a linear map square a label?</dt>
 <dd>We give the map the instruction <span class="rh-nobreak"><math><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>↦</mo><msub><mi>e</mi><msup><mi>i</mi><mn>2</mn></msup></msub></mrow></math></span> on each basis vector. It then sends <span class="rh-nobreak"><math><mrow><mn>2</mn><msub><mi>e</mi><mi>i</mi></msub></mrow></math></span> to <span class="rh-nobreak"><math><mrow><mn>2</mn><msub><mi>e</mi><msup><mi>i</mi><mn>2</mn></msup></msub></mrow></math>.</span> The square acts on the name of a vector, while linearity governs its coefficient.</dd>

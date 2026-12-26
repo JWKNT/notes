@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -128,6 +128,7 @@
             <ul class="rh-toc-sections">
               <li><a href="#s36-1">36.1 What follows for other Euler products</a></li>
               <li><a href="#s36-2">36.2 How much cancellation is possible on the line</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
             </ol>
           </details>
@@ -171,6 +172,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -235,7 +261,7 @@
 <p>with one term per equivalence class. At a simple zero this leaves at most one nonzero order, necessarily <span class="rh-nobreak"><math><mn>1</mn></math></span> or <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>.</span></p>
 <p>To fix the sign, let <span class="rh-nobreak"><math><mi>G</mi></math></span> act on itself by translation, as in Section <a href="../6/#s6-6">6.6</a>. Its character <span class="rh-nobreak"><math><mi>D</mi></math></span> is <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>G</mi><mi>|</mi></mrow></math></span> at the identity and zero elsewhere. The matrices permute a basis, so the orthogonal complement of any invariant subspace is invariant. Splitting repeatedly gives irreducibles, with each multiplicity <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>D</mi><mo separator="true">,</mo><mi>ψ</mi><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><mi>ψ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> by orthonormality. Hence <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>=</mo><mi>R</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>D</mi><mo separator="true">,</mo><mi>R</mi><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∑</mo><mi>ψ</mi></msub><mi>ψ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>n</mi><mi>ψ</mi></msub></mrow></math>.</span> Exactly one factor has a simple zero and its representation has dimension one. This leaves the general holomorphy question open.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>What is the positive constant left after we divide by <span class="rh-nobreak"><math><mi>A</mi></math>?</span></dt>
 <dd>It is <span class="rh-nobreak"><math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>100</mn></mrow></math>.</span> An antiderivative in <a href="../12/#eq-main-lower">(12.1)</a> is <span class="rh-nobreak"><math><mrow><mi>t</mi><mi>/</mi><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn class="tml-med-pad">2</mn></msup></mrow></msqrt></mrow></math>.</span> Hence <span class="rh-nobreak"><math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mi>/</mi><msqrt><mn>10</mn></msqrt><mo>−</mo><mn>2</mn><mi>/</mi><msqrt><mn>5</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn><mo>&gt;</mo><mn>0</mn></mrow></math>.</span></dd>

@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -113,6 +113,7 @@
               <li><a href="#s26-2">26.2 Which terms to keep</a></li>
               <li><a href="#s26-3">26.3 Holding sets and scales</a></li>
               <li><a href="#s26-4">26.4 Widths and the effect of the extra labels</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Measuring a residue read on a bounded range of radii</span></a></li>
           <li class="rh-toc-note"><a href="../28/"><span class="rh-toc-number">28</span><span>Three estimates propagated through the circuit</span></a></li>
@@ -173,6 +174,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -262,7 +288,7 @@
 <p>Second, the increment in <span class="rh-nobreak"><math><mi>J</mi></math></span> for placing <span class="rh-nobreak"><math><mi>b</mi></math></span> at <span class="rh-nobreak"><math><mrow><mi>V</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mn>1,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> in <span class="rh-nobreak"><math><msub><mi>T</mi><mo form="prefix" stretchy="false">∗</mo></msub></math></span> differs by at most <span class="rh-nobreak"><math><mrow><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><msup><mi>B</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>120</mn></mrow></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> from its value before the splits. The <span class="rh-nobreak"><math><msub><mi>A</mi><mn>0</mn></msub></math></span> factor, if present, cancels. Apply Theorem <a href="../24/#thm-digit-mirror">24.1</a> and take <span class="rh-nobreak"><math><mi>n</mi></math></span> large enough to approximate its limit with error at most <span class="rh-nobreak"><math><msup><mi>B</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>120</mn></mrow></msup></math></span> per lane. The omitted tail has the same order. Writing <span class="rh-nobreak"><math><mrow><msub><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mo form="prefix" stretchy="false">+</mo></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>s</mi><mo>&gt;</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mi>r</mi><mo>&gt;</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math>,</span> we obtain</p>
 <div class="rh-numbered" id="eq-digit-b"><div><div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mrow><mi>J</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>T</mi><mo form="prefix" stretchy="false">∗</mo></msub><mtext> with </mtext><mi>b</mi><mtext> at </mtext><mi>V</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>J</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>T</mi><mo form="prefix" stretchy="false">∗</mo></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mi>n</mi></mfrac><mtext> </mtext><mo>≥</mo><mtext> </mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mo movablelimits="false">∫</mo><msub><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mo form="prefix" stretchy="false">+</mo></msub></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo>−</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>d</mi><mi>μ</mi><mo>−</mo><msub><mi>O</mi><mi>q</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>B</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>120</mn></mrow></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div><a class="rh-tag" href="#eq-digit-b" aria-label="Equation (26.4)">(26.4)</a></div>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>What does the filter demand of the output slope at stage four if the input slopes are <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>3</mn></mrow></math></span> and <span class="rh-nobreak"><math><mn>1</mn></math>?</span></dt>
 <dd>At the target fraction it is <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>4</mn><mo>=</mo><mn>0</mn></mrow></math>.</span> For those exact input slopes the allowed error in output slope is <span class="rh-nobreak"><math><mrow><mn>4</mn><mi>χ</mi></mrow></math>.</span> The test on whole bins asks whether some triple of slopes in them works.</dd>

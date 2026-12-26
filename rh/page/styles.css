@@ -125,11 +125,11 @@
 .rh-figure .fig-fill-surface { fill: var(--surface); }
 
 /* The questions and answers at the end of a page. */
-.rh-questions { margin: 1.6rem 0 0; padding: 1rem 1.25rem; border: 1px solid var(--line-strong); background: var(--surface); font-size: .95em; }
+.rh-questions { margin: 1.6rem 0 0; padding: .3rem 0; border-block: 1px solid var(--line-strong); font-size: .95em; }
 .rh-questions dl { margin: 0; }
-.rh-questions dt { margin: 0 0 .15rem; color: var(--ink); font-weight: 600; text-wrap: pretty; }
-.rh-questions dd { margin: 0 0 .85rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-.rh-questions dd:last-child { margin-bottom: 0; }
+.rh-questions dt { margin: 0 0 .25rem; padding-top: .75rem; color: var(--ink); font-weight: 600; text-wrap: pretty; }
+.rh-questions dt + dd { margin: 0; padding-bottom: .75rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.rh-questions dd + dt { border-top: 1px solid var(--line); }
 
 /* The notes before and after this one. */
 .rh-pager { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 1.6rem; font-size: .95em; }
@@ -237,7 +237,22 @@ math .tml-left { text-align: left; }
 .rh-table tbody th { font-weight: 400; }
 .rh-table td { min-width: 4.5em; }
 .rh-table td:nth-child(2) { min-width: 11em; }
-.rh-toc-sections a { display: block; }
+.rh-toc-sections a { display: block; position: relative; }
+.rh-toc-sections a[aria-current] { color: var(--blue-dark); }
+.rh-toc-sections a[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: .45em;
+  left: -1.15rem;
+  width: .36rem;
+  height: .36rem;
+  background: var(--blue);
+  transform: rotate(45deg);
+}
+.rh-toc-sections a[href$="questions"] { margin-top: .4rem; padding-top: .4rem; border-top: 1px solid var(--line-strong); }
+.rh-toc-sections a[href$="questions"][aria-current]::before { top: calc(.45em + .4rem); }
+.rh-pager a { display: flex; gap: .5rem; align-items: baseline; line-height: 1.35; text-wrap: pretty; }
+.rh-pager a span { color: var(--blue); }
 .rh-notes :is(p,li,dd,dt,h2,h3,figcaption), .rh-toc { overflow-wrap: anywhere; }
 @container (max-width: 38rem) {
   .rh-numbered { display: block; }

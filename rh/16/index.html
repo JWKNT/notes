@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -88,6 +88,7 @@
               <li><a href="#s16-8">16.8 Inserting one linear form at a time</a></li>
               <li><a href="#s16-9">16.9 The measure at large scale</a></li>
               <li><a href="#s16-10">16.10 Recovering a finite label from its powers</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
             </ol>
           </details>
@@ -179,6 +180,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -392,7 +418,7 @@
 <p>Now keep powers <span class="rh-nobreak"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>ℓ</mi><mo>−</mo><mn>1</mn></mrow></math></span> on the tap. Their Vandermonde matrix recovers <span class="rh-nobreak"><math><msub><mi>e</mi><mi>z</mi></msub></math>.</span> In <span class="rh-nobreak"><math><mi>N</mi></math></span> copies we can reassemble the power vectors from <span class="rh-nobreak"><math><mrow><mi>N</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ℓ</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mn>1</mn></mrow></math></span> possible degree totals. At total <span class="rh-nobreak"><math><mi>d</mi></math></span> the tap score is <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mi>B</mi><mi>d</mi><mi>/</mi><mi>t</mi></mrow></math>.</span> Removing it costs at most <span class="rh-nobreak"><math><mrow><mi>N</mi><mi>B</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ℓ</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>t</mi></mrow></math>,</span> or <span class="rh-nobreak"><math><mrow><mi>B</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ℓ</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>t</mi></mrow></math></span> per copy, by <a href="../15/#eq-sector-bound">(15.2)</a>.</p>
 <p>We will use this recovery twice in Section <a href="../20/">20</a>. The prime <span class="rh-nobreak"><math><mi>q</mi></math></span> gives the low residues. At a much larger split prime <span class="rh-nobreak"><math><mi>ℓ</mi></math></span> all the possible values in a prescribed box remain distinct on reduction. There the same calculation distinguishes exact labels.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>For a unit wire with charge <span class="rh-nobreak"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>3</mn></mrow></math></span> per degree, what mean degree wins in the limit?</dt>
 <dd>Here <span class="rh-nobreak"><math><mrow><mi>w</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow></math>,</span> so <span class="rh-nobreak"><math><mrow><mi>w</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>.</span> This is a degree per copy. Every individual copy still carries a whole number of powers.</dd>

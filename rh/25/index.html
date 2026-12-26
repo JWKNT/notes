@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -113,6 +113,7 @@
               <li><a href="#s25-3">25.3 Matching the ends of a wire</a></li>
               <li><a href="#s25-4">25.4 Fitting the wire and a prescribed tensor in one space</a></li>
               <li><a href="#s25-5">25.5 The lower bound for controlled vectors</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../26/"><span class="rh-toc-number">26</span><span>The filtered power</span></a></li>
           <li class="rh-toc-note"><a href="../27/"><span class="rh-toc-number">27</span><span>Measuring a residue read on a bounded range of radii</span></a></li>
@@ -174,6 +175,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -297,7 +323,7 @@
 <p>Apply the formula to <a href="#eq-digit-tangent-width">(25.2)</a>. At <span class="rh-nobreak"><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math></span> both sides are zero, so their right derivatives must be in the same order. The square root has derivative <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mi>γ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mi>/</mi><mi>‖</mi><mi>v</mi><mi>‖</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> at zero. Thus <span class="rh-nobreak"><math><mrow><mn>1</mn><mo>−</mo><mi>γ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>c</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mi>/</mi><mi>‖</mi><msup><mi>c</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mi>‖</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> a contradiction.</p>
 <p>Thus <span class="rh-nobreak"><math><mrow><msub><mi>∂</mi><mi>y</mi></msub><mi>ρ</mi><mo>≥</mo><mn>0</mn></mrow></math></span> almost everywhere in the upper half-plane. Indeed <span class="rh-nobreak"><math><mi>ρ</mi></math></span> vanishes at most at one point and is <span class="rh-nobreak"><math><mn>1</mn></math></span>-Lipschitz by the triangle inequality. We use the standard facts that a Lipschitz function is differentiable almost everywhere and that on a line its increments are integrals of its derivative. Fubini gives monotonicity on almost every vertical. Continuity extends it to all verticals and the axis. This proves the required contradiction and completes both lemmas.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why can we match the strings <span class="rh-nobreak"><math><mn>112</mn></math></span> and <span class="rh-nobreak"><math><mn>211</mn></math>,</span> but not <span class="rh-nobreak"><math><mn>112</mn></math></span> and <span class="rh-nobreak"><math><mn>221</mn></math>?</span></dt>
 <dd>The first pair has two ones and a two at each end. We can connect each occurrence to one of the same symbol. The last string lacks a second one, so no permutation will do.</dd>

@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -126,6 +126,7 @@
               <li><a href="#s31-3">31.3 Measuring a horizontal step by two directions</a></li>
               <li><a href="#s31-4">31.4 A finite set of directions</a></li>
               <li><a href="#s31-5">31.5 Displacement estimates along a path</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../32/"><span class="rh-toc-number">32</span><span>An ordered factorization for products of matrices</span></a></li>
           <li class="rh-toc-note"><a href="../33/"><span class="rh-toc-number">33</span><span>The integer correction</span></a></li>
@@ -174,6 +175,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -319,7 +345,7 @@
 <div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>v</mi><mo>≤</mo><mn>2</mn><mi>s</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Q</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>v</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mi>s</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Q</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn><mo>−</mo><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>v</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>2</mn><mi>v</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mtext>hence</mtext><mspace width="1em"></mspace><mi>s</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Q</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>v</mi><mi>/</mi><mn>4,8</mn><mi>v</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>.</mi></mrow></math></div>
 <p>A low signal can cover this band. The remaining problem is to use information about <em>total</em> displacement to earn tags at many <em>individual</em> steps.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>In the single-ray picture, if the anchor height is <span class="rh-nobreak"><math><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></math></span> and the horizontal step is <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>,</span> how far does the clock advance?</dt>
 <dd>It advances by <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow></math>.</span> Dividing by the fixed height converts a horizontal length into a difference of clock readings.</dd>

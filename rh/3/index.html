@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -54,6 +54,7 @@
               <li><a href="#s3-1">3.1 Integers, embeddings and norms</a></li>
               <li><a href="#s3-2">3.2 Ideals and reduction modulo a prime</a></li>
               <li><a href="#s3-3">3.3 The zeta function counts ideals</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../4/"><span class="rh-toc-number">4</span><span>Places, the product formula and Frobenius</span></a></li>
           <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>How a zero contributes to a count</span></a></li>
@@ -172,6 +173,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -247,7 +273,7 @@
 <div class="rh-numbered" id="eq-dlogzeta"><div><div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mo form="prefix" stretchy="false">−</mo><mfrac><msubsup><mi>ζ</mi><mi>F</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msubsup><msub><mi>ζ</mi><mi>F</mi></msub></mfrac><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>𝔭</mi></munder></mrow><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>ν</mi><mo>≥</mo><mn>1</mn></mrow></munder></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi><mi>𝔭</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>N</mi><mi>𝔭</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>ν</mi><mi>s</mi></mrow></msup><mi>.</mi></mrow></math></div></div><a class="rh-tag" href="#eq-dlogzeta" aria-label="Equation (3.3)">(3.3)</a></div>
 <p>On any closed half-plane <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>≥</mo><mn>1</mn><mo>+</mo><mi>ε</mi></mrow></math>,</span> the extra logarithm is absorbed by <span class="rh-nobreak"><math><mrow><msub><mi>O</mi><mi>ε</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>n</mi><mrow><mi>ε</mi><mi>/</mi><mn>2</mn></mrow></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> permitting termwise differentiation. The coefficient at a rational prime <span class="rh-nobreak"><math><mi>p</mi></math></span> counts prime ideals of norm <span class="rh-nobreak"><math><mi>p</mi></math></span> with weight <span class="rh-nobreak"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi></mrow></math>.</span></p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Which of the two reductions at five kills <span class="rh-nobreak"><math><mrow><mn>2</mn><mo>+</mo><mi>i</mi></mrow></math>?</span></dt>
 <dd>Substitution of <span class="rh-nobreak"><math><mrow><mi>i</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>2</mn></mrow></math></span> gives <span class="rh-nobreak"><math><mn>0</mn></math>.</span> Substitution of <span class="rh-nobreak"><math><mrow><mi>i</mi><mo>=</mo><mn>2</mn></mrow></math></span> gives <span class="rh-nobreak"><math><mn>4</mn></math>.</span> Testing only divisibility by the rational integer <span class="rh-nobreak"><math><mn>5</mn></math></span> would miss this distinction.</dd>

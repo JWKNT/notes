@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -118,6 +118,7 @@
               <li><a href="#s29-4">29.4 The two estimates</a></li>
               <li><a href="#s29-5">29.5 From a small change in depth to a finite read</a></li>
               <li><a href="#s29-6">29.6 Restricting the read to the required sector</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../30/"><span class="rh-toc-number">30</span><span>Why filtering preserves the required depth</span></a></li>
             </ol>
@@ -175,6 +176,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -290,7 +316,7 @@
 <div class="rh-numbered" id="eq-digit-joint"><div><div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><msub><mi>J</mi><mi>F</mi></msub><mi>n</mi></mfrac><mo>≥</mo><mi>τ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mo movablelimits="false">∫</mo><msub><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mo form="prefix" stretchy="false">+</mo></msub></msub><mi>F</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>μ</mi><mo>−</mo><msub><mi>O</mi><mi>q</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><msup><mi>B</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mi>τ</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo>−</mo><msub><mi>O</mi><mi>q</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div><a class="rh-tag" href="#eq-digit-joint" aria-label="Equation (29.8)">(29.8)</a></div>
 <p>Indeed <span class="rh-nobreak"><math><mrow><msub><mi>D</mi><mo form="prefix" stretchy="false">+</mo></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mo movablelimits="false">∫</mo><msub><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mo form="prefix" stretchy="false">+</mo></msub></msub><mi>s</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>μ</mi></mrow></math>,</span> and <span class="rh-nobreak"><math><mrow><mi>F</mi><mo>=</mo><mi>s</mi></mrow></math></span> on <span class="rh-nobreak"><math><mrow><mrow><mi mathvariant="normal">Ω</mi><mspace></mspace></mrow><mo>⊂</mo><msub><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow><mo form="prefix" stretchy="false">+</mo></msub></mrow></math>.</span> Since <span class="rh-nobreak"><math><mrow><mi>B</mi><mo>≥</mo><mi>R</mi></mrow></math></span> and <span class="rh-nobreak"><math><mrow><mi>τ</mi><mo>=</mo><msup><mi>R</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow></math>,</span> both errors are <span class="rh-nobreak"><math><mrow><msub><mi>O</mi><mi>q</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> This proves (iv) subject to Lemma <a href="#lem-digit-transfer">29.1</a>.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Which way do we bound the endpoints to get a lower bound on the slope of <span class="rh-nobreak"><math><mi>E</mi></math>?</span></dt>
 <dd>Use an upper bound at the left endpoint and a lower bound at the right. We subtract the left value from the right and divide by a positive number.</dd>

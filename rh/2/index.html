@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -47,6 +47,7 @@
               <li><a href="#s2-2">2.2 From rank to a nonzero determinant</a></li>
               <li><a href="#s2-3">2.3 How much divisibility a range of primes supplies</a></li>
               <li><a href="#s2-4">2.4 Why a power needs a filter</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
             </ol>
           </details>
@@ -173,6 +174,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -275,7 +301,7 @@
 <p>Deleting terms can spoil the identity <span class="rh-nobreak"><math><mrow><msup><mi>b</mi><mi>m</mi></msup><mo>≡</mo><mi>b</mi><mo lspace="0.2222em" rspace="0.2222em">mod</mo><mi>q</mi></mrow></math></span> used in the rank calculation. Part <a href="../21/#part">VI</a> explains how much of this identity must survive and how to handle the borrow in <span class="rh-nobreak"><math><mi>w</mi></math>.</span> Parts <a href="../23/#part">VII</a> and <a href="../31/#part">VIII</a> construct the filters that meet both the divisibility and the digit requirements.</p>
 <p>We next derive the prime excess needed in <a href="#eq-int-margin">(2.2)</a>. In a number field of degree <span class="rh-nobreak"><math><mi>d</mi></math></span> the main term and the log size per digit at each embedding both become <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>d</mi></mrow></math>.</span> The digit still has <span class="rh-nobreak"><math><mi>q</mi></math></span> possible values.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Take <span class="rh-nobreak"><math><mrow><mi>q</mi><mo>=</mo><mn>3</mn></mrow></math>,</span> <span class="rh-nobreak"><math><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow></math>,</span> <span class="rh-nobreak"><math><mrow><mi>u</mi><mo>=</mo><mn>2</mn></mrow></math></span> and <span class="rh-nobreak"><math><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> Which values of <span class="rh-nobreak"><math><mi>y</mi></math></span> remain?</dt>
 <dd>Each <span class="rh-nobreak"><math><mrow><mi>v</mi><mo>=</mo><mn>0,1,2</mn></mrow></math></span> works. The corresponding <span class="rh-nobreak"><math><mi>b</mi></math></span> is <span class="rh-nobreak"><math><mn>2,0,1</mn></math>,</span> respectively, since <span class="rh-nobreak"><math><mrow><mi>c</mi><mo>=</mo><mi>v</mi><mo>−</mo><mi>b</mi></mrow></math></span> modulo <span class="rh-nobreak"><math><mn>3</mn></math>.</span> Thus <span class="rh-nobreak"><math><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>v</mi></mrow></math></span> can equal <span class="rh-nobreak"><math><mn>2</mn></math>,</span> <span class="rh-nobreak"><math><mn>5</mn></math></span> or <span class="rh-nobreak"><math><mn>8</mn></math>.</span></dd>

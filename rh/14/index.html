@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -80,6 +80,7 @@
               <li><a href="#s14-2">14.2 The cost for any number of shares</a></li>
               <li><a href="#s14-3">14.3 Calculating with zero-cost reads</a></li>
               <li><a href="#s14-4">14.4 The marginal bound and the role of carries</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../15/"><span class="rh-toc-number">15</span><span>Counting powers by varying a score</span></a></li>
           <li class="rh-toc-note"><a href="../16/"><span class="rh-toc-number">16</span><span>A measure for the cost of powers</span></a></li>
@@ -173,6 +174,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -310,7 +336,7 @@
 <p>preserves addition, hence commutes with integer linear forms, even over the algebraic closure.</p>
 <p>Use all monomials of degree below <span class="rh-nobreak"><math><msup><mi>q</mi><mi class="tml-med-pad">N</mi></msup></math></span> in each of the <span class="rh-nobreak"><math><mi>e</mi></math></span> coordinates of <span class="rh-nobreak"><math><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>λ</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> for old forms and of <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> for new ones. Fixed polynomial substitution bounds the degree in each coordinate of <span class="rh-nobreak"><math><mi>y</mi></math></span> by <span class="rh-nobreak"><math><mrow><mi>C</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>q</mi><mi class="tml-med-pad">N</mi></msup><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Choose <span class="rh-nobreak"><math><mrow><msup><mi>q</mi><mi class="tml-med-pad">c</mi></msup><mo>&gt;</mo><mi>C</mi></mrow></math></span> and interpolate at <span class="rh-nobreak"><math><mrow><mi>y</mi><mo>=</mo><mi>u</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>λ</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>x</mi></mrow></math>.</span> The arguments become <span class="rh-nobreak"><math><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> and <span class="rh-nobreak"><math><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> respectively. Set <span class="rh-nobreak"><math><mrow><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mo>=</mo><mn>0</mn></mrow></math></span> as before and invert one Vandermonde matrix per coordinate.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Put all <span class="rh-nobreak"><math><mi>k</mi></math></span> shares on one polytope <span class="rh-nobreak"><math><mi>K</mi></math>.</span> What is the baseline?</dt>
 <dd>Choose the first <span class="rh-nobreak"><math><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math></span> shares freely. Their sum fixes the last one when the total must be zero. This gives a diagonal of size <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>G</mi><msup><mi>|</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></span> on <span class="rh-nobreak"><math><mi>K</mi></math>,</span> hence value <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>W</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>K</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>G</mi><mi>|</mi></mrow></math>.</span></dd>

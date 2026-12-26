@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -91,6 +91,7 @@
               <li><a href="#s18-2">18.2 Splitting at an arbitrarily small cost</a></li>
               <li><a href="#s18-3">18.3 A limiting algebra of failures</a></li>
               <li><a href="#s18-4">18.4 The product rule and its exception at zero</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Activation and the product formula</span></a></li>
           <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>From the prime excess to exact outputs</span></a></li>
@@ -173,6 +174,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -248,7 +274,7 @@
 <p><em>Recovering the sum.</em> The <span class="rh-nobreak"><math><msub><mi>R</mi><mi>i</mi></msub></math></span> bound tags but need not add to <span class="rh-nobreak"><math><mi>Q</mi></math>.</span> For the sum use the actual read <span class="rh-nobreak"><math><mrow><msub><mi>K</mi><mn>1</mn></msub><mo>∗</mo><msub><mi>K</mi><mn>2</mn></msub></mrow></math></span> on the product. Failure implies <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>K</mi><mn>1</mn></msub><mo>∗</mo><msub><mi>K</mi><mn>2</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mi>G</mi></mrow></math>.</span> Approximate <span class="rh-nobreak"><math><mi>Q</mi></math></span> by ordinary momenta with splits approaching the infimum. Compactness gives a pair <span class="rh-nobreak"><math><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Q</mi><mn>2</mn></msub><mo>=</mo><mi>Q</mi></mrow></math></span> in the closed relation, with each <span class="rh-nobreak"><math><mrow><msub><mi>K</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Q</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mi>G</mi></mrow></math></span> by nonnegativity. So <span class="rh-nobreak"><math><msub><mi>Q</mi><mi>i</mi></msub></math></span> and <span class="rh-nobreak"><math><msub><mi>R</mi><mi>i</mi></msub></math></span> lie in the same strict cell. Different limits would be separated by a linear coordinate at a nonzero finite threshold, and that cut occurs on a tail. Hence <span class="rh-nobreak"><math><msub><mi>Q</mi><mi>i</mi></msub></math></span> also tends to <span class="rh-nobreak"><math><msub><mi>P</mi><mi>i</mi></msub></math>,</span> giving <span class="rh-nobreak"><math><mrow><mi>P</mi><mo>=</mo><msub><mi>P</mi><mn>1</mn></msub><mo>+</mo><msub><mi>P</mi><mn>2</mn></msub></mrow></math></span> by closedness.</p>
 <p>Any <span class="rh-nobreak"><math><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>≠</mo><mn>0</mn></mrow></math></span> similarly forces a noncentral cell on a large set. Thus the tags add unless both <span class="rh-nobreak"><math><msub><mi>P</mi><mi>i</mi></msub></math></span> vanish, when their maximum suffices. This proves the product rule and contradicts the test.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>How can pointwise success give a single profile?</dt>
 <dd>Within one calculation, a certificate strictly above the continuous gap at a point stays above it in a neighborhood. These neighborhoods cover the compact target. Take a finite subcover and then the maximum of its certificates at the same tag.</dd>

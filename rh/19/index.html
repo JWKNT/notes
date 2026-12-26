@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -92,6 +92,7 @@
               <li><a href="#s19-2">19.2 Counting powers by a change of score</a></li>
               <li><a href="#s19-3">19.3 Dividing activation among facets</a></li>
               <li><a href="#s19-4">19.4 A surplus forces small activation</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../20/"><span class="rh-toc-number">20</span><span>From the prime excess to exact outputs</span></a></li>
             </ol>
@@ -173,6 +174,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -303,7 +329,7 @@
 <div class="rh-numbered" id="eq-small-scale"><div><div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>B</mi><mo>≪</mo><mfrac><mrow><mi>S</mi><mi>U</mi><mo>+</mo><mi>n</mi><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>r</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow><mi>r</mi></mfrac><mi>.</mi></mrow></math></div></div><a class="rh-tag" href="#eq-small-scale" aria-label="Equation (19.7)">(19.7)</a></div>
 <p>The factor <span class="rh-nobreak"><math><mi>S</mi></math></span> cancels the <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mi>S</mi></mrow></math></span> in the new degree bound. Only the old contribution retains it. Taking <span class="rh-nobreak"><math><mrow><mi>R</mi><mo>=</mo><mn>0</mn></mrow></math></span> for each old sensor gives <span class="rh-nobreak"><math><mrow><mi>U</mi><mo>=</mo><msub><mo movablelimits="false">∑</mo><mpadded lspace="0"><mi>old</mi></mpadded></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>h</mi><mi>z</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><msub><mi>s</mi><mrow><mn>0</mn><mo separator="true">,</mo><mi>z</mi></mrow></msub></mrow></math></span> as a valid bound before we choose <span class="rh-nobreak"><math><mi>S</mi></math>,</span> however small.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>If <span class="rh-nobreak"><math><mrow><mi>a</mi><mo>=</mo><mn>8</mn></mrow></math>,</span> <span class="rh-nobreak"><math><mrow><mi>b</mi><mo>=</mo><mn>3</mn></mrow></math></span> and the row degree is <span class="rh-nobreak"><math><mn>9</mn></math>,</span> how many powers of <span class="rh-nobreak"><math><mi>z</mi></math></span> enter?</dt>
 <dd>The term is <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msup><mi>Y</mi><mn>9</mn></msup><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo>+</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>8</mn></msup><msup><mi>Y</mi><mn>3</mn></msup></mrow></math>.</span> We must take six copies of <span class="rh-nobreak"><math><mi>Y</mi></math></span> from the bracket, leaving two powers of <span class="rh-nobreak"><math><mi>z</mi></math>.</span> The coefficient is <span class="rh-nobreak"><math><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>8</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>28</mn></mrow></math>,</span> which shows why the size estimate also tracks <span class="rh-nobreak"><math><mi>a</mi></math>.</span></dd>

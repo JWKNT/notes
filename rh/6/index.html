@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -62,6 +62,7 @@
               <li><a href="#s6-6">6.6 The residues for a single class</a></li>
               <li><a href="#s6-7">6.7 Adding the classes back together</a></li>
               <li><a href="#s6-8">6.8 An explicit formula in logarithmic coordinates</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>From a dominant zero to common intervals</span></a></li>
             </ol>
@@ -177,6 +178,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -304,7 +330,7 @@
 <p>We use the classical estimates for primitive Hecke functions [<a href="../40/#ref-OAI">OAI, §3.2, equation (3.8)</a>], [<a href="../40/#ref-LO">LO, §5</a>]. They have no zeros on <span class="rh-nobreak"><math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>w</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> In <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>≤</mo><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>w</mi><mo>≤</mo><mn>0</mn></mrow></math></span> their logarithmic derivatives can have poles only at <span class="rh-nobreak"><math><mn>0</mn></math>,</span> and on the new line they grow at most polynomially. This gives the bound with fixed <span class="rh-nobreak"><math><mi>B</mi></math>.</span></p>
 <p>Up to height <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>Y</mi></mrow></math></span> there are <span class="rh-nobreak"><math><mrow><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>Y</mi><mi>A</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> zeros for some <span class="rh-nobreak"><math><mi>A</mi></math>.</span> Within <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>Y</mi><mo separator="true">,</mo><mi>Y</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math></span> exclude heights within <span class="rh-nobreak"><math><msup><mi>Y</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>A</mi><mo>−</mo><mn>2</mn></mrow></msup></math></span> of their imaginary parts. This removes length <span class="rh-nobreak"><math><mrow><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>Y</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn></mrow></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Do the same at negative heights. On remaining horizontal sides the logarithmic derivatives grow at most polynomially, while <span class="rh-nobreak"><math><mover><mi>W</mi><mo stretchy="true" class="tml-hat-1" style="math-depth:0;">ˆ</mo></mover></math></span> decays faster than any inverse power by integration by parts. Hence the horizontal integrals vanish in the limit. The same decay and zero count give absolute convergence of the zero sum.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why divide the indicator of <span class="rh-nobreak"><math><mi>C</mi></math></span> by <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>C</mi><mi>|</mi></mrow></math>?</span></dt>
 <dd>The class contains <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>C</mi><mi>|</mi></mrow></math></span> of the <span class="rh-nobreak"><math><mi>d</mi></math></span> elements, and each of those gets weight <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mi>|</mi><mi>C</mi><mi>|</mi></mrow></math>.</span> The mean is therefore <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mi>d</mi></mrow></math></span> whatever the size of <span class="rh-nobreak"><math><mi>C</mi></math>.</span></dd>

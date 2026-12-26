@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -131,6 +131,7 @@
               <li><a href="#s35-4">35.4 Commuting matrices on the levels</a></li>
               <li><a href="#s35-5">35.5 How far a known pad can move the clock</a></li>
               <li><a href="#s35-6">35.6 Returning to the digit</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>Returning to the critical strip</span></a></li>
             </ol>
@@ -175,6 +176,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -276,7 +302,7 @@
 <p>In <a href="../33/#eq-packet-correction">(33.4)</a> we reduce the <em>integer</em> <span class="rh-nobreak"><math><mrow><msub><mi>β</mi><mi>j</mi></msub><mi>/</mi><msup><mi>γ</mi><msub><mi>d</mi><mo form="prefix" stretchy="false">∗</mo></msub></msup></mrow></math></span> modulo <span class="rh-nobreak"><math><msup><mi>α</mi><mi>N</mi></msup></math></span> as a whole, since <span class="rh-nobreak"><math><mi>γ</mi></math></span> has no inverse here. The permutation entries are known on profiles dominating <span class="rh-nobreak"><math><mrow><mn>1000</mn><mi>|</mi><mi>s</mi><mi>|</mi></mrow></math>,</span> so the identity <span class="rh-nobreak"><math><mrow><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub><mo>∗</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub><mo>=</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></mrow></math></span> carries the same knowledge through all the permutations and sums. We conclude that <span class="rh-nobreak"><math><mrow><mi>z</mi><mo>−</mo><msub><mi>β</mi><mi>j</mi></msub><mi>o</mi><mo lspace="0.2222em" rspace="0.2222em">mod</mo><msup><mi>α</mi><mi>N</mi></msup></mrow></math></span> is known on <span class="rh-nobreak"><math><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></math></span> and hence on <span class="rh-nobreak"><math><mrow><mi>F</mi><mo>≤</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">+</mo></msub></mrow></math>.</span> Every step used a finite set of identities and the rules of Theorem <a href="../14/#thm-knowledge">14.2</a>, so the conclusion persists when the other digits are added.</p>
 <p>This verifies the last condition needed for Theorem <a href="../31/#thm-high-digit">31.2</a>.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Suppose a sum of confined pieces is known on <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math>.</span> How do we know each piece on <span class="rh-nobreak"><math><msub><mi>H</mi><mn>0</mn></msub></math>?</span></dt>
 <dd>Inside its open cell, all the other pieces have large support, so we can subtract them from the sum. Outside the cell, including on the boundary, the piece itself has large support. Taking the better bound in each direction covers the whole plane.</dd>

@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -138,6 +138,7 @@
             <ul class="rh-toc-sections">
               <li><a href="#sC-1">C.1 A pair of linear maps</a></li>
               <li><a href="#sC-2">C.2 The same calculation with a dimension bound</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../40/"><span class="rh-toc-number">D</span><span>Dependencies and notation</span></a></li>
             </ol>
@@ -171,6 +172,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -225,7 +251,7 @@
 <div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>r</mi><mo fence="false" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>|</mi><mi class="mathcal">𝒞</mi><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mi>|</mi><mo>−</mo><mn>1</mn><mo fence="false" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>≤</mo><mi>a</mi><mi>r</mi><mo>+</mo><mi>b</mi><mi>Q</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>|</mi><mi class="mathcal">𝒞</mi><mo form="prefix" stretchy="false">(</mo><mi>k</mi><mo form="postfix" stretchy="false">)</mo><mi>|</mi><mo>≤</mo><mn>1</mn><mo>+</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>r</mi><mo>=</mo><mi>Q</mi><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mi>g</mi><mo>+</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mi>r</mi><mi>.</mi></mrow></math></div>
 <p>The main term <span class="rh-nobreak"><math><mi>Q</mi></math></span> and the error of order <span class="rh-nobreak"><math><msqrt><mi>Q</mi></msqrt></math></span> have come from two different constraints on the same space. The small-map kernel provided vanishing and the other map provided injectivity and multiplicity. Over the integers the local congruence changes with <span class="rh-nobreak"><math><mi>p</mi></math>.</span> There is no single power map on characteristic-zero coefficients with all these properties. This is the precise point at which the argument of the main text needs a comparison over many places.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>For <span class="rh-nobreak"><math><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow></math></span> and <span class="rh-nobreak"><math><mrow><mi>Q</mi><mo>=</mo><mn>4</mn></mrow></math>,</span> which basis vectors collide?</dt>
 <dd>Under <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Ψ</mi><mspace></mspace></mrow></math>,</span> both <span class="rh-nobreak"><math><msub><mi>e</mi><mn>1,0</mn></msub></math></span> and <span class="rh-nobreak"><math><msub><mi>e</mi><mn>0,2</mn></msub></math></span> give <span class="rh-nobreak"><math><msup><mi>t</mi><mn class="tml-med-pad">2</mn></msup></math>.</span> Under <span class="rh-nobreak"><math><mrow><mi mathvariant="normal">Φ</mi><mspace></mspace></mrow></math></span> they give <span class="rh-nobreak"><math><msup><mi>t</mi><mn class="tml-med-pad">2</mn></msup></math></span> and <span class="rh-nobreak"><math><msup><mi>t</mi><mn class="tml-med-pad">8</mn></msup></math>.</span> Their difference is the polynomial in the opening example.</dd>

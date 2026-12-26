@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -94,6 +94,7 @@
               <li><a href="#s20-3">20.3 Building the high sensors in three stages</a></li>
               <li><a href="#s20-4">20.4 Recovering exact labels before reduction</a></li>
               <li><a href="#s20-5">20.5 The arithmetic bound</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
             </ol>
           </details>
@@ -174,6 +175,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -286,7 +312,7 @@
 <p>This proves Theorem <a href="../12/#thm-upper">12.1</a>. Uniformity in <span class="rh-nobreak"><math><mi>X</mi></math></span> is needed only after the pressure limits.</p>
 <p>It remains to find an admissible family whose exact outputs outweigh both deductions in <a href="../10/#eq-excess-split">(10.2)</a>.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why have a middle stage if the first cores can already supply new ones?</dt>
 <dd>At first the cost per new batch may only be bounded by a factor <span class="rh-nobreak"><math><msup><mi>m</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>c</mi></mrow></msup></math></span> times <span class="rh-nobreak"><math><mi>n</mi></math></span> for some small <span class="rh-nobreak"><math><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>.</span> That pays for any fixed multiple of <span class="rh-nobreak"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>m</mi></mrow></math></span> batches. Making this multiple large enough brings the next factor down to <span class="rh-nobreak"><math><msup><mi>m</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>3</mn></mrow></msup></math>,</span> enough to pay for order <span class="rh-nobreak"><math><msup><mi>m</mi><mn>2</mn></msup></math></span> batches.</dd>

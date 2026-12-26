@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -54,6 +54,7 @@
             <ul class="rh-toc-sections">
               <li><a href="#s4-1">4.1 Absolute values and their weights</a></li>
               <li><a href="#s4-2">4.2 Symmetries and Frobenius</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../5/"><span class="rh-toc-number">5</span><span>How a zero contributes to a count</span></a></li>
           <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>The prime sum and the zeros that contribute to it</span></a></li>
@@ -171,6 +172,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -227,7 +253,7 @@
 <div class="rh-numbered" id="eq-conj"><div><div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>h</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>p</mi></msup><mo>≡</mo><mi>x</mi><mo></mo><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mpadded lspace="0"><mi>mod</mi></mpadded><mspace width="0.3333em"></mspace><msub><mi>𝔭</mi><mi>v</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div><a class="rh-tag" href="#eq-conj" aria-label="Equation (4.1)">(4.1)</a></div>
 <p>We choose the action <span class="rh-nobreak"><math><mi>h</mi></math></span> once and count primes where this equation is available. It remains to show that a strip zero of <span class="rh-nobreak"><math><msub><mi>ζ</mi><mi>F</mi></msub></math></span> persists in the normal closure, as a zero of <span class="rh-nobreak"><math><msub><mi>ζ</mi><mi>K</mi></msub></math>.</span> Section <a href="../6/#s6-7">6.7</a> proves this by summing over Frobenius classes.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>How does the product formula work for <span class="rh-nobreak"><math><mrow><mn>12</mn><mi>/</mi><mn>5</mn></mrow></math></span> in <span class="rh-nobreak"><math><mi>ℚ</mi></math>?</span></dt>
 <dd>The nontrivial finite factors are <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>,</span> <span class="rh-nobreak"><math><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></math></span> and <span class="rh-nobreak"><math><mn>5</mn></math>.</span> Their product is <span class="rh-nobreak"><math><mrow><mn>5</mn><mi>/</mi><mn>12</mn></mrow></math>,</span> which cancels the ordinary absolute value.</dd>

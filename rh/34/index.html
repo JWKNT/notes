@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -130,6 +130,7 @@
               <li><a href="#s34-4">34.4 Excluding the slow and kept terms</a></li>
               <li><a href="#s34-5">34.5 Comparing the actual splits with the linear cuts</a></li>
               <li><a href="#s34-6">34.6 Recovering the adjusted packet</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../35/"><span class="rh-toc-number">35</span><span>Why the correction can be read for free</span></a></li>
           <li class="rh-toc-note"><a href="../36/"><span class="rh-toc-number">36</span><span>Returning to the critical strip</span></a></li>
@@ -175,6 +176,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -265,7 +291,7 @@
 <p>Multiply by <span class="rh-nobreak"><math><mrow><msub><mi>β</mi><mi>j</mi></msub><msub><mi>c</mi><mi>b</mi></msub></mrow></math>,</span> sum over bits and apply <a href="#eq-high-localization">(34.1)</a>. This gives <span class="rh-nobreak"><math><mrow><mover><mi>w</mi><mo stretchy="true" style="math-depth:0;">~</mo></mover><msub><mo>≡</mo><mi>w</mi></msub><mn>0</mn></mrow></math>.</span> Elsewhere in <span class="rh-nobreak"><math><mrow><mn>0.9</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mn>1.1</mn></mrow></math>,</span> including the boundary rays and infinite points, the seed excludes <span class="rh-nobreak"><math><mi>w</mi></math></span> and the end-cell walls exclude each <span class="rh-nobreak"><math><msub><mi>R</mi><mi>e</mi></msub></math></span> separately.</p>
 <p>Every entry of a seed permutation has copies on a polytope containing <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">±</mo><mn>1000</mn><mi>D</mi></mrow></math>.</span> Its last spectrum therefore lies in <span class="rh-nobreak"><math><mrow><mi>|</mi><mi>s</mi><mi>|</mi><mo>≤</mo><mi>G</mi><mi>/</mi><mn>1000</mn></mrow></math>.</span> In a product contributing at <span class="rh-nobreak"><math><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow></math></span> the adjusted packet would have to contribute in <span class="rh-nobreak"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo>−</mo><mi>G</mi><mi>/</mi><mn>1000,1</mn><mo>+</mo><mi>G</mi><mi>/</mi><mn>1000</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>⊂</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0.9,1.1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math>.</span> This has just been ruled out. Restoring the fixed signs and summing proves the tag condition for <span class="rh-nobreak"><math><mrow><mi>h</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> in every lane and every allowed test.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why cut a low signal into three pieces before making matrices out of the pieces?</dt>
 <dd>Matrices built from signals obey <span class="rh-nobreak"><math><mrow><msub><mi>T</mi><mi>u</mi></msub><msub><mi>T</mi><mi>v</mi></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub></mrow></math>,</span> so they commute. The window argument uses that commutation to move a chosen letter to either end. Cutting blocks out of the finished matrices can destroy it.</dd>

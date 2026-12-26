@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -67,6 +67,7 @@
               <li><a href="#s9-1">9.1 Two outputs that coincide modulo a prime</a></li>
               <li><a href="#s9-2">9.2 Adding the savings at different primes</a></li>
               <li><a href="#s9-3">9.3 Taking a derivative at the collapsed array</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../10/"><span class="rh-toc-number">10</span><span>The gain from copying exact outputs</span></a></li>
           <li class="rh-toc-note"><a href="../11/"><span class="rh-toc-number">11</span><span>A test for multiplicity</span></a></li>
@@ -172,6 +173,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -247,7 +273,7 @@
 <p><strong>The two uses of a prime.</strong></p>
 <p>At the fixed prime <span class="rh-nobreak"><math><mi>q</mi></math></span> choose one <span class="rh-nobreak"><math><mi class="mathcal">𝒫</mi></math></span> at <span class="rh-nobreak"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math></span> and take its initial slope to fix <span class="rh-nobreak"><math><mi>J</mi></math></span> over <span class="rh-nobreak"><math><msub><mi>𝔽</mi><mi>q</mi></msub></math>.</span> We can now construct the array using <span class="rh-nobreak"><math><mi>H</mi></math></span> and <span class="rh-nobreak"><math><mi>J</mi></math>.</span> At each varying prime <span class="rh-nobreak"><math><mi>p</mi></math></span> in the count we must bound <em>every</em> permitted <span class="rh-nobreak"><math><mi class="mathcal">𝒫</mi></math></span> on the same array. Only then can the savings be added in <a href="#eq-adelic">(9.2)</a>.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Do differences of <span class="rh-nobreak"><math><mn>5</mn></math></span> and <span class="rh-nobreak"><math><mn>25</mn></math></span> give the same answer at <span class="rh-nobreak"><math><mn>5</mn></math>?</span></dt>
 <dd>At positive distance <span class="rh-nobreak"><math><mi>w</mi></math></span> the local values differ. Replacing <span class="rh-nobreak"><math><mn>5</mn></math></span> by <span class="rh-nobreak"><math><mn>25</mn></math></span> replaces <span class="rh-nobreak"><math><msup><mn>5</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>λ</mi><mi>/</mi><mi>w</mi></mrow></msup></math></span> by its square inside the logarithm, making the value smaller. The initial slopes agree, since both reductions have rank one.</dd>

@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -56,6 +56,7 @@
               <li><a href="#s5-1">5.1 Continuation, zeros and poles</a></li>
               <li><a href="#s5-2">5.2 A line integral that selects a range</a></li>
               <li><a href="#s5-3">5.3 Moving the line</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../6/"><span class="rh-toc-number">6</span><span>The prime sum and the zeros that contribute to it</span></a></li>
           <li class="rh-toc-note"><a href="../7/"><span class="rh-toc-number">7</span><span>From a dominant zero to common intervals</span></a></li>
@@ -172,6 +173,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -266,7 +292,7 @@
 <div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mo form="prefix" stretchy="false">−</mo><mover><mi>W</mi><mo stretchy="true" class="tml-hat-1" style="math-depth:0;">ˆ</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ρ</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>e</mi><mrow class="tml-sml-pad"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>β</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>t</mi></mrow></msup><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>i</mi><mi>γ</mi><mi>t</mi></mrow></msup><mi>.</mi></mrow></math></div>
 <p>For real <span class="rh-nobreak"><math><mi>W</mi></math></span> and <span class="rh-nobreak"><math><mrow><mi>γ</mi><mo>≠</mo><mn>0</mn></mrow></math>,</span> adding the conjugate term gives a real wave of amplitude <span class="rh-nobreak"><math><mrow><mn>2</mn><mi>|</mi><mover><mi>W</mi><mo stretchy="true" class="tml-hat-1" style="math-depth:0;">ˆ</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ρ</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><msup><mi>X</mi><mrow class="tml-med-pad"><mi>β</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>.</span> Section <a href="../6/">6</a> chooses <span class="rh-nobreak"><math><mi>D</mi></math></span> to count primes with a prescribed Frobenius action. Section <a href="../7/">7</a> chooses <span class="rh-nobreak"><math><mi>W</mi></math></span> to make one contribution dominate despite possible cancellation, without assuming that a rightmost zero exists.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>If <span class="rh-nobreak"><math><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>−</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>3</mn></msup><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> with <span class="rh-nobreak"><math><mi>g</mi></math></span> analytic and <span class="rh-nobreak"><math><mrow><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≠</mo><mn>0</mn></mrow></math>,</span> what residue does <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><msup><mi>L</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mi>/</mi><mi>L</mi></mrow></math></span> have?</dt>
 <dd>The factor <span class="rh-nobreak"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>−</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>3</mn></msup></math></span> contributes <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>3</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>−</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> The quotient <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><msup><mi>g</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mi>/</mi><mi>g</mi></mrow></math></span> is analytic there, so the residue is <span class="rh-nobreak"><math><mrow><mo form="prefix" stretchy="false">−</mo><mn>3</mn></mrow></math>.</span></dd>

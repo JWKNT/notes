@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -92,6 +92,7 @@
               <li><a href="#s17-4">17.4 The valuation from one Frobenius congruence</a></li>
               <li><a href="#s17-5">17.5 Adding the tags of two factors</a></li>
               <li><a href="#s17-6">17.6 Savings on part of a profile</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
           <li class="rh-toc-note"><a href="../18/"><span class="rh-toc-number">18</span><span>Turning a universal tag test into finite calculations</span></a></li>
           <li class="rh-toc-note"><a href="../19/"><span class="rh-toc-number">19</span><span>Activation and the product formula</span></a></li>
@@ -175,6 +176,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -308,7 +334,7 @@
 <div class="rh-numbered" id="eq-local-envelope"><div><div class="ui-equation" data-scroll-region data-scroll-noun="of the formula" aria-label="Formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi class="mathcal">𝒩</mi><mi class="mathcal">𝒫</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">+</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><msub><mi class="mathcal">𝒩</mi><mi>H</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>z</mi></munder></mrow><mo movablelimits="false">∫</mo><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>E</mi><mi>z</mi><mo form="prefix" stretchy="false" class="tml-med-pad">+</mo></msubsup><mo>−</mo><msub><mi>B</mi><mi>z</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo></msub><mspace width="0.1667em"></mspace><mi>d</mi><msub><mi>ν</mi><mi>t</mi></msub><mo>+</mo><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div><a class="rh-tag" href="#eq-local-envelope" aria-label="Equation (17.6)">(17.6)</a></div>
 <p>For each <span class="rh-nobreak"><math><mi>z</mi></math></span> with plus requests let <span class="rh-nobreak"><math><msubsup><mi>f</mi><mi>z</mi><mo form="prefix" stretchy="false" class="tml-lrg-pad">+</mo></msubsup></math></span> be their maximum before adjoining zero. At tag <span class="rh-nobreak"><math><mi>j</mi></math></span> the portion we can cover is <span class="rh-nobreak"><math><mrow><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>f</mi><mi>z</mi><mo form="prefix" stretchy="false" class="tml-lrg-pad">+</mo></msubsup><mo separator="true">,</mo><msub><mi>L</mi><mrow><mi>z</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub><mo separator="true">,</mo><msubsup><mi>E</mi><mi>z</mi><mo form="prefix" stretchy="false" class="tml-med-pad">−</mo></msubsup><mo>+</mo><mi>j</mi><msub><mi>β</mi><mi>p</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Decomposing its negative into convex clauses gives a maximum of minima of affine functions. Perturb down by at most <span class="rh-nobreak"><math><mi>ε</mi></math></span> to give strict gaps and unique lowest pieces at zero. Add these simple masks to the minus family. By Theorem <a href="#thm-local-saving">17.1</a>, their local cost is covered by lowering them by <span class="rh-nobreak"><math><mrow><mi>j</mi><msub><mi>β</mi><mi>p</mi></msub></mrow></math>.</span> They now lie below <span class="rh-nobreak"><math><msubsup><mi>E</mi><mi>z</mi><mo form="prefix" stretchy="false" class="tml-med-pad">−</mo></msubsup></math></span> and add zero normalized geometric cost. By the mask theorem the remaining local requests cost at most the integral in <a href="#eq-local-envelope">(17.6)</a> plus <span class="rh-nobreak"><math><mrow><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ε</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> uniformly in <span class="rh-nobreak"><math><mi class="mathcal">𝒫</mi></math></span> and <span class="rh-nobreak"><math><mi>t</mi></math>,</span> since the positive parts avoid zero. Let <span class="rh-nobreak"><math><mrow><mi>t</mi><mo>→</mo><mi>∞</mi></mrow></math></span> before <span class="rh-nobreak"><math><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow></math></span> [<a href="../40/#ref-OAI">OAI, Corollary 9.4</a>].</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>A mask has tap total <span class="rh-nobreak"><math><mn>11</mn></math>,</span> row totals <span class="rh-nobreak"><math><mn>2</mn></math></span> and <span class="rh-nobreak"><math><mn>5</mn></math>,</span> and three tags. What marker degree does it contribute?</dt>
 <dd>The rows account for seven factors, leaving four powers of the signal. Each power contributes three markers, giving degree <span class="rh-nobreak"><math><mn>12</mn></math>.</span> The desired valuation for this contribution is at least <span class="rh-nobreak"><math><mrow><mn>12</mn><msub><mi>d</mi><mi>p</mi></msub></mrow></math>.</span></dd>

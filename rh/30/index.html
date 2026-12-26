@@ -21,7 +21,7 @@
     <script src="https://jehlp.net/site-theme/v2/theme.js?v=20261009-reading-folio"></script>
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261108-justify">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css?v=20261108-margin">
-    <link rel="stylesheet" href="../styles.css?v=47e6d9afbe">
+    <link rel="stylesheet" href="../styles.css?v=f837d30f73">
     <script src="https://jehlp.net/site-theme/v2/components.js?v=20261108-margin" defer></script>
   </head>
   <body data-site-tone="blue">
@@ -118,6 +118,7 @@
               <li><a href="#s30-3">30.3 Restricting a node to one interval</a></li>
               <li><a href="#s30-4">30.4 Which identities survive the symbolic splits</a></li>
               <li><a href="#s30-5">30.5 Recovering a power, then a genuine signal</a></li>
+              <li><a href="#questions">Questions and answers</a></li>
             </ul></li>
             </ol>
           </details>
@@ -174,6 +175,31 @@
               const item = current();
               if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
+            // The single-file edition also uses this script. Its links include
+            // the chapter number, so read the visible chapter on each change.
+            let active;
+            let queued = false;
+            function trackSection() {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(() => {
+                queued = false;
+                const links = [...current()?.querySelectorAll('.rh-toc-sections a') || []];
+                const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const next = end ? links.at(-1) : links.findLast(link => {
+                  const heading = document.getElementById(link.hash.slice(1));
+                  return heading && heading.getBoundingClientRect().top <= innerHeight / 4;
+                });
+                if (next === active) return;
+                active?.removeAttribute('aria-current');
+                active = next;
+                active?.setAttribute('aria-current', 'location');
+              });
+            }
+            addEventListener('scroll', trackSection, { passive: true });
+            addEventListener('resize', trackSection);
+            addEventListener('hashchange', trackSection);
+            addEventListener('load', trackSection);
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
             details.addEventListener('keydown', event => {
@@ -306,7 +332,7 @@
 <div class="rh-qed" aria-label="End of proof">□</div>
 <p>This proves the low case of Theorem <a href="../26/#thm-filtered">26.1</a> and the read bound for both cases. At a high position we must still supply <span class="rh-nobreak"><math><mi>m</mi></math></span> tags while preserving the residue increment. We will use the fraction of horizontal momentum contributed by the first factor of each seed packet.</p>
 </section>
-<aside class="rh-questions" aria-label="Questions and answers">
+<aside class="rh-questions" id="questions" aria-label="Questions and answers">
 <dl>
 <dt>Why use the same affine piece for both factors?</dt>
 <dd>The two expressions <span class="rh-nobreak"><math><mrow><msub><mi>A</mi><mn>1</mn></msub><mi>s</mi><mo>+</mo><mi>i</mi><msub><mi>C</mi><mi>ℓ</mi></msub></mrow></math></span> and <span class="rh-nobreak"><math><mrow><msub><mi>A</mi><mn>1</mn></msub><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo>+</mo><mi>j</mi><msub><mi>C</mi><mi>ℓ</mi></msub></mrow></math></span> add to <span class="rh-nobreak"><math><mrow><msub><mi>A</mi><mn>1</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>+</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo>+</mo><mi>j</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>C</mi><mi>ℓ</mi></msub></mrow></math>.</span> The tilt is linear too. Thus any extra depth in one factor carries over unchanged when the other meets its line.</dd>
