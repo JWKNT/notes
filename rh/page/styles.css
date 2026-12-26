@@ -262,12 +262,27 @@ math .tml-left { text-align: left; }
 .rh-notes .rh-table { margin-block: 1.25rem; }
 .rh-table table { width: 100%; font-size: .92em; line-height: 1.35; border-collapse: collapse; }
 .rh-table :is(td,th) { padding: .55em .5em; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
-.rh-table :first-child:is(td,th) { padding-left: 0; }
-.rh-table :last-child:is(td,th) { padding-right: 0; }
 .rh-table thead th { border-block: 1px solid var(--line-strong); font-weight: 600; }
 .rh-table tbody th { font-weight: 400; }
 .rh-table td { min-width: 4.5em; }
 .rh-table td:nth-child(2) { min-width: 11em; }
+.rh-table th[scope="row"] { color: var(--blue-dark); font-weight: 600; }
+.rh-table thead th { background: var(--surface); }
+.rh-table :is(td,th):first-child { padding-left: .6em; }
+.rh-table :is(td,th):last-child { padding-right: .6em; }
+.rh-table tr:has(:nth-child(5)) td:nth-child(2) { min-width: 5em; }
+@media screen and (hover: hover) {
+  .rh-table tbody tr:is(:hover, :focus-within) { background: var(--surface-blue); }
+}
+@container (min-width: 72rem) {
+  .rh-notes .rh-table {
+    clear: right;
+    width: calc(100% + var(--rh-gap) + var(--rh-margin));
+    max-width: none;
+  }
+  .rh-table :is(td,th) { padding-block: .65em; }
+  .rh-table th[scope="row"] { padding-right: 1.2em; }
+}
 .rh-toc-sections a { display: block; position: relative; }
 .rh-toc-sections a[aria-current] { color: var(--blue-dark); }
 .rh-toc-sections a[aria-current]::before {
