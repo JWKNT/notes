@@ -93,9 +93,7 @@ const allNotes = contents
     (whole, label) => {
       const number = Number(whole.match(/href="(\d+)\//)?.[1] || FIRST);
       return `<li class="rh-toc-note" data-note="${number}"><a href="#${number}">${label}</a>${sections(number)}</li>`;
-    })
-  // The name of a part leads to the first note of the part.
-  .replace(/(<a class="rh-toc-part-name" href=")([^"]*)(")/g, (whole, before, href, after) => `${before}#${(href.match(/(\d+)\/$/) || [0, FIRST])[1]}${after}`);
+    });
 if ((allNotes.match(/data-note=/g) || []).length !== numbers.length) throw new Error('The list of notes did not convert');
 
 const first = `(function () { var m = /^#(\\d+)/.exec(location.hash); document.getElementById('rh-route').textContent = '.rh-anchor, .rh-chapter:not([data-note="' + (m ? m[1] : ${FIRST}) + '"]) { display: none; }'; })();`;
@@ -106,12 +104,6 @@ const router = `(() => {
   const toc = document.querySelector('.rh-toc');
   const details = toc.querySelector('details');
   const compact = () => getComputedStyle(details.querySelector('summary')).display !== 'none';
-  let wasCompact = compact();
-  new ResizeObserver(() => requestAnimationFrame(() => {
-    if (compact() === wasCompact) return;
-    wasCompact = compact();
-    details.open = !wasCompact;
-  })).observe(toc);
   const places = new Map();
   let current = null, clicked = false;
   function show(first) {
@@ -132,6 +124,7 @@ const router = `(() => {
       }
       document.title = chapters.get(to.note).dataset.title;
       current = to.note;
+      toc.querySelector('.is-current').closest('details').open = true;
       if (compact()) details.open = false;
       else {
         const here = toc.querySelector('.is-current');
@@ -178,8 +171,10 @@ html = replaceOnce(html, /<script src="[^"]*theme\.js[^"]*"><\/script>/, `<scrip
 html = replaceOnce(html, /\s*<link rel="stylesheet" href="[^"]*base\.css[^"]*">\s*<link rel="stylesheet" href="[^"]*components\.css[^"]*">\s*<link rel="stylesheet" href="[^"]*styles\.css[^"]*">/,
   `\n    <style>\n${styles}\n    </style>\n    <style id="rh-route"></style>\n    <script>${first}</script>`);
 html = replaceOnce(html, /\s*<script src="[^"]*components\.js[^"]*" defer><\/script>/, '');
-html = replaceOnce(html, /<h1 class="site-title"><a href="[^"]*">/, `<h1 class="site-title"><a href="#${FIRST}">`);
-html = replaceOnce(html, /<summary>Contents<\/summary>\n[\s\S]*?\n        <\/details>\s*<script>[\s\S]*?<\/script>/, `<summary>Contents</summary>\n${allNotes}\n        </details>`);
+html = replaceOnce(html, /<img class="site-mark" src="[^"]+"/, `<img class="site-mark" src="${dataUri(await theme('marks/notes.png'), 'png')}"`);
+const title = between(html, '<h1 class="site-title">', '</h1>');
+html = replaceOnce(html, /<h1 class="site-title">[^<]+<\/h1>/, `<h1 class="site-title"><a href="#${FIRST}">${title}</a></h1>`);
+html = replaceOnce(html, /<summary>Contents<\/summary>\n[\s\S]*?\n        <\/details>/, `<summary>Contents</summary>\n${allNotes}\n        </details>`);
 html = replaceOnce(html, /(<main id="notes" class="prose rh-notes" tabindex="-1">)\n[\s\S]*?\n(      <\/main>)/, `<main id="notes" class="prose rh-notes" tabindex="-1">\n${numbers.map(chapter).join('\n')}\n      </main>`);
 html = replaceOnce(html, /\n  <\/body>/, `\n    <script>${router}</script>\n    <script>${(await theme('components.js')).toString('utf8')}</script>\n  </body>`);
 

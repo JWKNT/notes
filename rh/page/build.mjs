@@ -289,9 +289,6 @@ for (const source of sources) {
   pages.push(page);
 }
 
-// The Mathematics symbol from the homepage, drawn black. The theme inverts it in dark mode.
-const MARK = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="rotate(-18 32 32)" fill="none" stroke="#000"><path d="M32 32C22 13 5 15 5 32S22 51 32 32 59 13 59 32 42 51 32 32Z" stroke-width="2.3" transform="translate(1 5)" opacity=".45"/><path d="M32 32C22 13 5 15 5 32S22 51 32 32 59 13 59 32 42 51 32 32Z" stroke-width="3.6"/></g></svg>')}`;
-
 function render(page, index) {
   const root = page.path ? '../' : '';
   // The list of notes: groups, then notes; only the note in view shows its sections.
@@ -308,7 +305,15 @@ function render(page, index) {
         : '';
       return `          <li class="rh-toc-note${current ? ' is-current' : ''}"><a href="${hrefTo(page.number, other.number)}"${current ? ' aria-current="page"' : ''}><span class="rh-toc-number">${other.label}</span><span>${escapeHtml(other.title)}</span></a>${sections}</li>`;
     }).join('\n');
-    return `        <li class="rh-toc-part">${group.name ? `\n          <a class="rh-toc-part-name" href="${hrefTo(page.number, group.notes[0].number)}">${escapeHtml(group.name)}</a>` : ''}\n          <ol>\n${notes}\n          </ol>\n        </li>`;
+    const range = [group.notes[0].label, group.notes.at(-1).label].join('–');
+    return `        <li class="rh-toc-part">
+          <details${group.notes.includes(page) ? ' open' : ''}>
+            <summary><span class="rh-toc-range">${range}</span> ${escapeHtml(group.name)}</summary>
+            <ol>
+${notes}
+            </ol>
+          </details>
+        </li>`;
   }).join('\n');
   const previous = pages[index - 1];
   const next = pages[index + 1];
@@ -345,13 +350,14 @@ function render(page, index) {
   <body data-site-tone="blue">
     <a class="skip-link" href="#notes">Skip to the notes</a>
     <header class="site-header site-header--identity">
-      <div class="site-brand"><img class="site-mark" src="${MARK}" width="32" height="32" alt=""><h1 class="site-title"><a href="${root || './'}">${TITLE}</a></h1></div>
+      <div class="site-brand"><img class="site-mark" src="${THEME}marks/notes.png" width="32" height="32" alt=""><h1 class="site-title">${root ? `<a href="${root}">${TITLE}</a>` : TITLE}</h1></div>
       <nav aria-label="Site links"><span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span></nav>
     </header>
     <div class="rh-reader"><div class="rh-shell">
       <nav class="rh-toc" aria-label="Contents">
         <details open>
           <summary>Contents</summary>
+          <button class="rh-toc-expand" type="button" hidden>Show all chapters</button>
           <ol>
 ${toc}
           </ol>
@@ -361,13 +367,26 @@ ${toc}
             const toc = document.currentScript.parentElement;
             const details = toc.querySelector('details');
             const summary = details.querySelector('summary');
+            const parts = [...details.querySelectorAll('details')];
+            const expand = details.querySelector('button');
+            const current = () => toc.querySelector('.is-current');
+            function updateLabel() {
+              expand.textContent = parts.every(part => part.open) ? 'Show current part only' : 'Show all chapters';
+            }
+            expand.hidden = false;
+            expand.addEventListener('click', () => {
+              const showAll = !parts.every(part => part.open);
+              parts.forEach(part => { part.open = showAll || part.contains(current()); });
+            });
+            parts.forEach(part => part.addEventListener('toggle', updateLabel));
             let compact;
             function fitContents() {
               const folded = getComputedStyle(summary).display !== 'none';
               if (folded === compact) return;
               compact = folded;
               details.open = !compact;
-              if (!compact) toc.scrollTop = toc.querySelector('.is-current').offsetTop - toc.clientHeight / 3;
+              const item = current();
+              if (!compact && item?.closest('details').open) toc.scrollTop = item.offsetTop - toc.clientHeight / 3;
             }
             fitContents();
             new ResizeObserver(() => requestAnimationFrame(fitContents)).observe(toc);
