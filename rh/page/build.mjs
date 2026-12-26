@@ -202,7 +202,10 @@ async function parse(source, number) {
         continue;
       }
       const style = ['lemma', 'proposition', 'corollary'].includes(kind) ? 'theorem' : kind;
-      current().push(`<div class="rh-box rh-box--${style}"${anchor ? ` id="${anchor}"` : ''} role="note">\n<p class="rh-box-head"><span class="rh-box-kind">${BOXES[kind]}</span>${title ? ` <span class="rh-box-title">${inline(title)}</span>` : ''}</p>\n${blocks.join('\n')}\n</div>`);
+      const numbered = style === 'theorem' && title?.match(/^(\d+\.\d+)(?:\s+(.+))?$/);
+      const kindLabel = BOXES[kind] + (numbered ? ` ${numbered[1]}` : '');
+      const name = numbered ? numbered[2] : title;
+      current().push(`<div class="rh-box rh-box--${style}"${anchor ? ` id="${anchor}"` : ''} role="note">\n<p class="rh-box-head"><span class="rh-box-kind">${kindLabel}</span>${name ? ` <span class="rh-box-title">${inline(name)}</span>` : ''}</p>\n${blocks.join('\n')}\n</div>`);
     }
     else if (open) {
       if (box) throw new Error(`Note ${number}: a box inside a box`);

@@ -327,3 +327,41 @@ math .tml-left { text-align: left; }
   .rh-list { padding-left: .95rem; }
   .rh-pager { display: grid; }
 }
+
+/* A statement and its source stay on the same line of the argument. Give
+   long equations the full text measure and let the label set a minimum height. */
+@media screen {
+  @container (min-width: 72rem) {
+    .rh-box--theorem {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--rh-margin);
+      column-gap: var(--rh-gap);
+      clear: right;
+      width: calc(100% + var(--rh-gap) + var(--rh-margin));
+      padding: 1rem 0;
+      background: none;
+      border: 0;
+      border-block: 1px solid var(--line-strong);
+    }
+    .rh-box--theorem > * { grid-column: 1; min-width: 0; }
+    .rh-box--theorem > .rh-box-head {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .rh-box--theorem .rh-box-kind {
+      display: block;
+      margin-bottom: .25rem;
+      color: var(--blue-dark);
+      font-size: 1.15em;
+      letter-spacing: .025em;
+    }
+    .rh-box--theorem .rh-box-title { margin-left: 0; font-size: 1.05em; font-weight: 400; }
+    .rh-notes .rh-box--theorem > :nth-child(2) { margin-top: 0; }
+    .rh-notes .rh-box--theorem > :last-child { margin-bottom: 0; }
+    .rh-box--theorem:has(+ .rh-box--theorem) { margin-bottom: 0; }
+    .rh-box--theorem + .rh-box--theorem { margin-top: 0; border-top: 0; }
+  }
+}
